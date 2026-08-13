@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ChapterPage } from "@/components/ChapterPage";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -8,5 +7,5 @@ export const Route = createFileRoute("/about")({
       { name: "description", content: "Chapter 01: from Tirupur to Gothenburg, and the five marks along the way." },
     ],
   }),
-  component: () => <ChapterPage page="about" />,
+  component: () => null,
 });

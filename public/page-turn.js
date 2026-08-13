@@ -154,11 +154,23 @@
        has finished on its own terms. */
     blocks.forEach(function (b) { b.style.opacity = '0'; });
     blocks.forEach(function (b, i) {
+      /* End on what the block ALREADY says, not on absolutes. A filling animation
+         outranks the inline style for as long as it exists, so a keyframe of
+         transform:none does not merely animate to the untransformed state — it holds the
+         block there permanently, discarding whatever the page authored. Selected Work
+         sets its masthead to scaleX(0.78) to fit 'SELECTED WORK' into the column
+         (work.html:87); flattened to 1.0 it is 864px of text in a 710px page and the K is
+         clipped off. filter:blur(0) does the same to the og-ink breathing. */
+      var base = b.style.transform || '';
       var a = b.animate([
-        { opacity: 0, transform: 'translateY(15px)', filter: 'blur(5px)' },
-        { opacity: 1, transform: 'none', filter: 'blur(0)' }
+        { opacity: 0, transform: ('translateY(15px) ' + base).trim(), filter: 'blur(5px)' },
+        { opacity: 1, transform: base || 'none', filter: 'blur(0)' }
       ], { duration: 620, delay: 60 + i * 52, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)', fill: 'both' });
-      var clear = function () { b.style.opacity = ''; };
+      /* Then get out of the way entirely. Because the last keyframe is the authored
+         value, cancelling changes nothing on screen — but it hands transform and filter
+         back to the stylesheet, so CSS animations the block owns (og-ink) resume instead
+         of being pinned at the end state for the life of the page. */
+      var clear = function () { b.style.opacity = ''; a.cancel(); };
       if (a.finished && a.finished.then) a.finished.then(clear, clear);
       else a.onfinish = clear;
     });
@@ -357,9 +369,14 @@
 
   /* The cover is a front board, not a spread: the whole sheet lifts on its left edge
      and the chapter is revealed underneath. Same clock, shadows and landing as the
-     page turn, so opening the issue reads as one gesture with the rest of it. */
-  function openCover(fromDoc, sheet, href) {
-    if (window !== TOP && TOP.PageTurn) return TOP.PageTurn.openCover(fromDoc, sheet, href);
+     page turn, so opening the issue reads as one gesture with the rest of it.
+
+     The colophon is a single sheet too, and it is the BACK cover — so leaving it is the
+     same board gesture mirrored: hinged on the right, swinging the other way. Without
+     that, going back from the colophon to Let's Build lifted from the left and read as
+     opening the front of the issue while travelling backwards through it. */
+  function openCover(fromDoc, sheet, href, backwards) {
+    if (window !== TOP && TOP.PageTurn) return TOP.PageTurn.openCover(fromDoc, sheet, href, backwards);
     if (TOP._turning && Date.now() - TOP._turning < 5000) return;
     clearStage();
     TOP._turning = Date.now();
@@ -375,14 +392,22 @@
     var scX = box.width / W;
     var scY = box.height / H;
 
-    var ov = el('position:fixed;inset:0;z-index:60;pointer-events:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 100% at 50% 0%, #241a13, #100c09 70%);perspective:2600px;perspective-origin:30% 46%;', null, D);
+    /* Every left/right term below is mirrored together when the board swings the other
+       way: the hinge, the rotation sign, the light on both faces, the shadow it casts on
+       the paper underneath, and the eye position. Mirroring only some of them is what
+       makes a reversed turn read as lit from the wrong side. */
+    var m = backwards ? -1 : 1;
+    var deg = function (d) { return (m * d) + 'deg'; };
+    var side = function (fwdDeg) { return (backwards ? 360 - fwdDeg : fwdDeg) + 'deg'; };
+
+    var ov = el('position:fixed;inset:0;z-index:60;pointer-events:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 100% at 50% 0%, #241a13, #100c09 70%);perspective:2600px;perspective-origin:' + (backwards ? 70 : 30) + '% 46%;', null, D);
     var stage = el('position:relative;width:' + W + 'px;height:' + H + 'px;flex:none;transform:scale(' + scX + ', ' + scY + ');transform-style:preserve-3d;', ov, D);
 
     // bare paper waiting under the board
-    el('position:absolute;inset:0;background:#e5d2b2;background-image:radial-gradient(120% 90% at 80% 0%, rgba(255,246,228,0.5), rgba(0,0,0,0) 62%);box-shadow:inset 0 0 90px rgba(74,46,20,0.22), 0 42px 60px rgba(0,0,0,0.6);', stage, D);
-    var cast = el('position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg, rgba(18,11,5,0.72), rgba(18,11,5,0.12) 62%, rgba(18,11,5,0) 100%);', stage, D);
+    el('position:absolute;inset:0;background:#e5d2b2;background-image:radial-gradient(120% 90% at ' + (backwards ? 20 : 80) + '% 0%, rgba(255,246,228,0.5), rgba(0,0,0,0) 62%);box-shadow:inset 0 0 90px rgba(74,46,20,0.22), 0 42px 60px rgba(0,0,0,0.6);', stage, D);
+    var cast = el('position:absolute;inset:0;pointer-events:none;background:linear-gradient(' + side(90) + ', rgba(18,11,5,0.72), rgba(18,11,5,0.12) 62%, rgba(18,11,5,0) 100%);', stage, D);
 
-    var board = el('position:absolute;inset:0;transform-style:preserve-3d;transform-origin:left center;will-change:transform;', stage, D);
+    var board = el('position:absolute;inset:0;transform-style:preserve-3d;transform-origin:' + (backwards ? 'right' : 'left') + ' center;will-change:transform;', stage, D);
     var faceFront = el('position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(0.6px);box-shadow:0 0 0 1px rgba(60,40,20,0.25), 0 18px 40px rgba(0,0,0,0.34);background:#e8dcc2;', board, D);
     var shot = D.importNode(sheet, true);
     shot.style.transform = 'none';
@@ -393,19 +418,19 @@
     shot.style.width = W + 'px';
     shot.style.height = H + 'px';
     faceFront.appendChild(shot);
-    var frontShade = el('position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg, rgba(24,15,7,0.75), rgba(24,15,7,0.05) 70%);opacity:0;', faceFront, D);
+    var frontShade = el('position:absolute;inset:0;pointer-events:none;background:linear-gradient(' + side(90) + ', rgba(24,15,7,0.75), rgba(24,15,7,0.05) 70%);opacity:0;', faceFront, D);
     var faceBack = el('position:absolute;inset:0;overflow:hidden;background:#ddcdad;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(180deg) translateZ(0.6px);box-shadow:inset 0 0 80px rgba(74,46,20,0.3);', board, D);
-    var backShade = el('position:absolute;inset:0;pointer-events:none;background:linear-gradient(270deg, rgba(24,15,7,0.7), rgba(24,15,7,0.05) 70%);opacity:0.9;', faceBack, D);
+    var backShade = el('position:absolute;inset:0;pointer-events:none;background:linear-gradient(' + side(270) + ', rgba(24,15,7,0.7), rgba(24,15,7,0.05) 70%);opacity:0.9;', faceBack, D);
 
     D.body.appendChild(ov);
     armGuard(ov, href);
 
     var a = board.animate([
       { transform: 'rotateY(0deg) translateZ(0px)' },
-      { transform: 'rotateY(-30deg) translateZ(16px)', offset: 0.22 },
-      { transform: 'rotateY(-92deg) translateZ(34px)', offset: 0.52 },
-      { transform: 'rotateY(-152deg) translateZ(14px)', offset: 0.82 },
-      { transform: 'rotateY(-180deg) translateZ(0px)' }
+      { transform: 'rotateY(' + deg(-30) + ') translateZ(16px)', offset: 0.22 },
+      { transform: 'rotateY(' + deg(-92) + ') translateZ(34px)', offset: 0.52 },
+      { transform: 'rotateY(' + deg(-152) + ') translateZ(14px)', offset: 0.82 },
+      { transform: 'rotateY(' + deg(-180) + ') translateZ(0px)' }
     ], { duration: DUR, easing: EASE, fill: 'forwards' });
     frontShade.animate([{ opacity: 0 }, { opacity: 0.16, offset: 0.2 }, { opacity: 0.9 }], { duration: DUR, easing: EASE, fill: 'forwards' });
     backShade.animate([{ opacity: 0.95 }, { opacity: 0.5, offset: 0.6 }, { opacity: 0 }], { duration: DUR, easing: EASE, fill: 'forwards' });
@@ -554,7 +579,10 @@
         if (reduced) { window.location.href = href; return; }
         try {
           // leaving a single sheet, the board lifts; leaving a spread, a leaf turns
-          if (!document.querySelector('[data-spread]') && sheet) TOP.PageTurn.openCover(document, sheet, href);
+          // A single sheet is either the front cover being opened or the colophon being
+          // left. Same board, mirrored — so the direction the link already declares has
+          // to travel with it, or leaving the back cover lifts from the front-cover edge.
+          if (!document.querySelector('[data-spread]') && sheet) TOP.PageTurn.openCover(document, sheet, href, backwards);
           else if (a.hasAttribute('data-cover') || isCover(href)) TOP.PageTurn.closeCover(document, href);
           else TOP.PageTurn.navigate(document, href, backwards);
         }

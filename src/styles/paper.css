@@ -1,0 +1,65 @@
+/* The paper the whole issue is printed on.
+
+   Every chapter used to carry its own copy of this block inside its <helmet>, because
+   every chapter was its own document. As chapters move into the app document they share
+   this one instead.
+
+   It is also load-bearing for the turn: page-turn.js clones a chapter's spread into the
+   app document (importNode, page-turn.js:189) to build the leaf. A clone inherits THIS
+   document's styles, so without the box-sizing rule below the cloned sheet reflows the
+   instant the overlay goes up, and without the keyframes its grain and sweeps freeze
+   mid-turn.
+
+   Only keyframes that are byte-identical across every chapter live here. og-sweep does
+   NOT: skills/contact use a plain translate, experience/work use a skewed fade, so it is
+   namespaced per chapter (sk-sweep in skills.css) and must never be hoisted. */
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: #6d1220;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #14100e;
+}
+
+@keyframes og-fibre {
+  from { background-position: 0 0, 0 0 }
+  to { background-position: 0 240px, 180px 0 }
+}
+
+@keyframes og-grain {
+  0%, 100% { background-position: 0 0, 0 0; opacity: 0.5 }
+  50% { background-position: 3px 2px, 2px 3px; opacity: 0.62 }
+}
+
+@keyframes og-drift {
+  0% { transform: translate(0,0); opacity: 0 }
+  12% { opacity: 0.8 }
+  88% { opacity: 0.5 }
+  100% { transform: translate(46px,-150px); opacity: 0 }
+}
+
+@keyframes og-breathe {
+  0%, 100% { opacity: 0.5 }
+  50% { opacity: 1 }
+}
+
+@keyframes og-ink {
+  0%, 100% { filter: blur(0) }
+  50% { filter: blur(0.45px) }
+}
+
+@keyframes og-arrow {
+  0%, 100% { transform: translateX(0) }
+  50% { transform: translateX(7px) }
+}
+
+@keyframes og-pulse {
+  0%, 100% { opacity: 0.22 }
+  50% { opacity: 0.9 }
+}

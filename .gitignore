@@ -7,3 +7,14 @@ src/routeTree.gen.ts
 .env
 .env.*
 !.env.example
+
+# Screen recordings shared for debugging. Large binaries — the one that prompted this
+# entry was 67.8MB, against a repo of 27MB. GitHub warns over 50MB and hard-rejects 100MB.
+Claude reference video/
+*.mp4
+
+# Probe output under tools/ — screenshots, pixel diffs, extracted video frames.
+.pixdiff/
+.flashprobe/
+.artifacts/
+tsconfig.tsbuildinfo

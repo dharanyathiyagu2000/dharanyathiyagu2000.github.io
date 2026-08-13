@@ -1,0 +1,40 @@
+/* Keyframes belonging to this chapter alone. The shared paper ambience lives in
+   src/styles/paper.css.
+
+   sk-sweep is og-sweep renamed. It MUST NOT be hoisted into paper.css: skills.html:24 and
+   contact.html:26 define og-sweep as a plain translate, while work.html:48 and
+   experience.html:42 define it as a skewed fade. Two chapters' worth of that name in one
+   stylesheet means the last one wins and Skills' light sweep silently becomes Work's. */
+
+@keyframes sk-sweep {
+  from { transform: translateX(-40%) }
+  to { transform: translateX(620%) }
+}
+
+@keyframes tk-tick {
+  0%, 100% { transform: scaleY(1) }
+  50% { transform: scaleY(0.4) }
+}
+
+@keyframes tk-halo {
+  0%, 100% { opacity: 0.18; transform: scale(1) }
+  50% { opacity: 0.5; transform: scale(1.12) }
+}
+
+@keyframes tk-spin {
+  to { transform: rotate(360deg) }
+}
+
+@keyframes tk-stamp {
+  0%, 100% { transform: rotate(-8deg) scale(1) }
+  50% { transform: rotate(-8deg) scale(1.04) }
+}
+
+@keyframes tk-thread {
+  to { stroke-dashoffset: -22 }
+}
+
+@keyframes tk-cursor {
+  0%, 45% { opacity: 1 }
+  46%, 100% { opacity: 0 }
+}

@@ -8,6 +8,19 @@
       name="description"
       content="A portfolio set as a magazine: five chapters on fullstack, event-driven and ML engineering."
     />
+    <!-- Byte-identical to the link every chapter carries in its <helmet> (skills.html:14-16),
+         so the two share one HTTP cache entry. Once the app document is the issue root it
+         clones chapter spreads into itself, and a clone with no faces loaded reflows to a
+         fallback for the whole 1180ms of the turn. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Oswald:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;display=swap">
+    <!-- Deliberately NOT /support.js: it boots on DOMContentLoaded, hunts for <x-dc>, and
+         pulls React, ReactDOM and @babel/standalone from unpkg (support.js:1143-1147). It
+         belongs only inside chapter documents. -->
+    <script src="/sheet-fit.js"></script>
+    <script src="/pointer-hub.js"></script>
+    <script src="/image-slot.js"></script>
     <style>
       html, body, #root { margin: 0; padding: 0; height: 100%; background: #17110d; overflow: hidden; }
     </style>

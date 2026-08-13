@@ -25,7 +25,11 @@ jobs:
           node-version: 20
           cache: npm
 
+      # Playwright is a devDependency for the probes under tools/ and downloads ~150MB of
+      # browser binaries on install. The build does not run them, so skip that entirely.
       - run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
 
       # vite build only: the TanStack Router plugin generates routeTree.gen.ts
       # during the build, so `tsc -b` cannot run before it in a fresh checkout.
