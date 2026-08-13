@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/support.js"></script>
+<script src="/sheet-fit.js"></script>
+<script src="/pointer-hub.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" />
+<style>
+  html, body { margin: 0; padding: 0; background: #1b1512; overflow: hidden; }
+  * { box-sizing: border-box; }
+  a { color: #6d1220; text-decoration: none; }
+  a:hover { color: #14100e; }
+  @keyframes mg-rule { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+  @keyframes mg-ruleY { from { transform: scaleY(0) } to { transform: scaleY(1) } }
+  @keyframes mg-rise { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: translateY(0) } }
+  @keyframes mg-fade { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes mg-bleed { 0% { clip-path: inset(0 100% 0 0); filter: blur(7px) } 60% { filter: blur(2px) } 100% { clip-path: inset(0 -2% 0 0); filter: blur(0) } }
+  @keyframes mg-figure { from { opacity: 0; transform: translateY(52px) scale(1.03) } to { opacity: 1; transform: translateY(0) scale(1) } }
+  @keyframes mg-pop { 0% { opacity: 0; transform: scale(0.55) rotate(-18deg) } 62% { opacity: 1; transform: scale(1.09) rotate(4deg) } 100% { opacity: 1; transform: scale(1) rotate(0deg) } }
+  @keyframes mg-spin { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }
+  @keyframes mg-float { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-3px) } }
+  @keyframes mg-arrow-r { 0%, 100% { transform: translateX(0) } 50% { transform: translateX(7px) } }
+  @keyframes mg-arrow-l { 0%, 100% { transform: translateX(0) } 50% { transform: translateX(-7px) } }
+  @keyframes mg-wave { 0% { transform: rotate(-8deg) } 100% { transform: rotate(7deg) } }
+  @keyframes mg-breathe { 0%, 100% { opacity: 0.55 } 50% { opacity: 1 } }
+  @keyframes mg-sweep { 0% { transform: translateX(-60%) skewX(-8deg) } 100% { transform: translateX(160%) skewX(-8deg) } }
+  @keyframes mg-grain { 0%, 100% { background-position: 0 0, 0 0; opacity: 0.5 } 50% { background-position: 3px 2px, 2px 3px; opacity: 0.62 } }
+  @keyframes mg-mote-a { 0% { transform: translate(0, 0); opacity: 0 } 12% { opacity: 0.5 } 88% { opacity: 0.45 } 100% { transform: translate(38px, -190px); opacity: 0 } }
+  @keyframes mg-mote-b { 0% { transform: translate(0, 0); opacity: 0 } 15% { opacity: 0.38 } 85% { opacity: 0.3 } 100% { transform: translate(-46px, -230px); opacity: 0 } }
+  @keyframes mg-mote-c { 0% { transform: translate(0, 0); opacity: 0 } 18% { opacity: 0.3 } 82% { opacity: 0.26 } 100% { transform: translate(18px, -150px); opacity: 0 } }
+  @keyframes mg-roller { 0% { transform: translateX(-30%); opacity: 0 } 8% { opacity: 1 } 92% { opacity: 1 } 100% { transform: translateX(130%); opacity: 0 } }
+  @keyframes mg-fibre { from { background-position: 0 0, 0 0 } to { background-position: 0 240px, 180px 0 } }
+  @keyframes mg-ink-breathe { 0%, 100% { filter: blur(0) } 50% { filter: blur(0.5px) } }
+  @keyframes mg-bars { from { transform: scaleY(0.2) } to { transform: scaleY(1) } }
+</style>
+<script src="/page-turn.js"></script>
+</helmet>
+
+<template id="__bundler_thumbnail" data-bg-color="#e5d2b2">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#e5d2b2" />
+    <rect x="120" y="200" width="960" height="120" fill="#6d1220" />
+    <rect x="120" y="380" width="960" height="8" fill="#24170f" />
+    <rect x="120" y="450" width="300" height="18" fill="#4d0f18" />
+    <rect x="120" y="500" width="220" height="18" fill="#3a2a20" />
+    <rect x="780" y="450" width="300" height="18" fill="#4d0f18" />
+    <rect x="780" y="500" width="220" height="18" fill="#3a2a20" />
+    <rect x="480" y="440" width="240" height="220" fill="#4d0f18" />
+  </svg>
+</template>
+
+<div data-fitwrap style="position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #1b1512;">
+  <div data-stage style="position: relative; width: 1672px; height: 941px; flex: none; transform-origin: center center; overflow: hidden; background: #e5d2b2; background-image: radial-gradient(120% 90% at 50% 0%, rgba(255,246,228,0.55), rgba(0,0,0,0) 62%), radial-gradient(80% 60% at 8% 100%, rgba(96,64,32,0.16), rgba(0,0,0,0) 70%), radial-gradient(70% 60% at 96% 96%, rgba(96,64,32,0.14), rgba(0,0,0,0) 72%); box-shadow: inset 0 0 120px rgba(74,46,20,0.28), inset 0 0 26px rgba(74,46,20,0.2), 0 34px 70px rgba(0,0,0,0.55), 0 0 0 1px rgba(20,14,10,0.6);">
+
+    <div aria-hidden="true" style="position: absolute; left: 50px; right: 54px; top: 9px; bottom: 9px; pointer-events: none; z-index: 5; border-top: 3px solid rgba(28,20,16,0.62); border-bottom: 3px solid rgba(28,20,16,0.62);"></div>
+    <div aria-hidden="true" style="position: absolute; left: 54px; right: 58px; top: 13px; bottom: 13px; pointer-events: none; z-index: 5; border-top: 1px solid rgba(28,20,16,0.34); border-bottom: 1px solid rgba(28,20,16,0.34);"></div>
+
+    <div aria-hidden="true" data-binding style="position: absolute; left: 0; top: 0; bottom: 0; width: 46px; pointer-events: none; z-index: 7;">
+      <span style="position: absolute; left: 0; top: 0; bottom: 0; width: 46px; background: linear-gradient(90deg, rgba(60,38,16,0.22), rgba(60,38,16,0.05) 55%, rgba(60,38,16,0.14)); "></span>
+      <span style="position: absolute; left: 45px; top: 0; bottom: 0; width: 1px; background: rgba(28,20,16,0.35);"></span>
+      <span style="position: absolute; left: 3px; top: 13px; width: 40px; height: 26px; border-radius: 50%; border: 4px solid; border-color: #d8d1c3 #a49b8d #6f675c #b6ad9e; transform: rotate(-13deg); box-shadow: 0 1px 2px rgba(20,14,10,0.35);"></span>
+      <span style="position: absolute; left: 27px; top: 20px; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4a3a2c, #17110d 70%); box-shadow: inset 0 1px 1px rgba(0,0,0,0.6), 0 1px 0 rgba(255,246,226,0.5);"></span>
+      <span style="position: absolute; left: 3px; top: 70px; width: 40px; height: 26px; border-radius: 50%; border: 4px solid; border-color: #d8d1c3 #a49b8d #6f675c #b6ad9e; transform: rotate(-13deg); box-shadow: 0 1px 2px rgba(20,14,10,0.35);"></span>
+      <span style="position: absolute; left: 27px; top: 77px; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4a3a2c, #17110d 70%); box-shadow: inset 0 1px 1px rgba(0,0,0,0.6), 0 1px 0 rgba(255,246,226,0.5);"></span>
+      <span style="position: absolute; left: 3px; top: 127px; width: 40px; height: 26px; border-radius: 50%; border: 4px solid; border-color: #d8d1c3 #a49b8d #6f675c #b6ad9e; transform: rotate(-13deg); box-shadow: 0 1px 2px rgba(20,14,10,0.35);"></span>
+      <span style="position: absolute; left: 27px; top: 134px; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4a3a2c, #17110d 70%); box-shadow: inset 0 1px 1px rgba(0,0,0,0.6), 0 1px 0 rgba(255,246,226,0.5);"></span>
+      <span style="position: absolute; left: 3px; top: 184px; width: 40px; height: 26px; border-radius: 50%; border: 4px solid; border-color: #d8d1c3 #a49b8d #6f675c #b6ad9e; transform: rotate(-13deg); box-shadow: 0 1px 2px rgba(20,14,10,0.35);"></span>
+      <span style="position: absolute; left: 27px; top: 191px; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4a3a2c, #17110d 70%); box-shadow: inset 0 1px 1px rgba(0,0,0,0.6), 0 1px 0 rgba(255,246,226,0.5);"></span>
+      <span style="position: absolute; left: 3px; top: 241px; width: 40px; height: 26px; border-radius: 50%; border: 4px solid; border-color: #d8d1c3 #a49b8d #6f675c #b6ad9e; transform: rotate(-13deg); box-shadow: 0 1px 2px rgba(20,14,10,0.35);"></span>
+      <span style="position: absolute; left: 27px; top: 248px; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4a3a2c, #17110d 70%); box-shadow: inset 0 1px 1px rgba(0,0,0,0.6), 0 1px 0 rgba(255,246,226,0.5);"></span>
+      <span style="position: absolute; left: 3px; top: 298px; width: 40px; height: 26px; border-radius: 50%; border: 4px solid; border-color: #d8d1c3 #a49b8d #6f675c #b6ad9e; transform: rotate(-13deg); box-shadow: 0 1px 2px rgba(20,14,10,0.35);"></span>
+      <span style="position: absolute; left: 27px; top: 305px; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4a3a2c, #17110d 70%); box-shadow: inset 0 1px 1px rgba(0,0,0,0.6), 0 1px 0 rgba(255,246,226,0.5);"></span>
+      <span style="position: absolute; left: 3px; top: 355px; width: 40px; height: 26px; border-radius: 50%; border: 4px solid; border-color: #d8d1c3 #a49b8d #6f675c #b6ad9e; transform: rotate(-13deg); box-shadow: 0 1px 2px rgba(20,14,10,0.35);"></span>
+      <span style="position: absolute; left: 27px; top: 362px; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4a3a2c, #17110d 70%); box-shadow: inset 0 1px 1px rgba(0,0,0,0.6), 0 1px 0 rgba(255,246,226,0.5);"></span>
+      <span style="position: absolute; left: 3px; top: 412px; width: 40px; height: 26px; border-radius: 50%; border: 4px solid; border-color: #d8d1c3 #a49b8d #6f675c #b6ad9e; transform: rotate(-13deg); box-shadow: 0 1px 2px rgba(20,14,10,0.35);"></span>
+      <span style="position: absolute; left: 27px; top: 419px; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4a3a2c, #17110d 70%); box-shadow: inset 0 1px 1px rgba(0,0,0,0.6), 0 1px 0 rgba(255,246,226,0.5);"></span>
+      <span style="position: absolute; left: 3px; top: 469px; width: 40px; height: 26px; border-radius: 50%; border: 4px solid; border-color: #d8d1c3 #a49b8d #6f675c #b6ad9e; transform: rotate(-13deg); box-shadow: 0 1px 2px rgba(20,14,10,0.35);"></span>
+      <span style="position: absolute; left: 27px; top: 476px; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4a3a2c, #17110d 70%); box-shadow: inset 0 1px 1px rgba(0,0,0,0.6), 0 1px 0 rgba(255,246,226,0.5);"></span>
+      <span style="position: absolute; left: 3px; top: 526px; width: 40px; height: 26px; border-radius: 50%; border: 4px solid; border-color: #d8d1c3 #a49b8d #6f675c #b6ad9e; transform: rotate(-13deg); box-shadow: 0 1px 2px rgba(20,14,10,0.35);"></span>
+      <span style="position: absolute; left: 27px; top: 533px; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4a3a2c, #17110d 70%); box-shadow: inset 0 1px 1px rgba(0,0,0,0.6), 0 1px 0 rgba(255,246,226,0.5);"></span>
+      <span style="position: absolute; left: 3px; top: 583px; width: 40px; height: 26px; border-radius: 50%; border: 4px solid; border-color: #d8d1c3 #a49b8d #6f675c #b6ad9e; transform: rotate(-13deg); box-shadow: 0 1px 2px rgba(20,14,10,0.35);"></span>
+      <span style="position: absolute; left: 27px; top: 590px; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4a3a2c, #17110d 70%); box-shadow: inset 0 1px 1px rgba(0,0,0,0.6), 0 1px 0 rgba(255,246,226,0.5);"></span>
+      <span style="position: absolute; left: 3px; top: 640px; width: 40px; height: 26px; border-radius: 50%; border: 4px solid; border-color: #d8d1c3 #a49b8d #6f675c #b6ad9e; transform: rotate(-13deg); box-shadow: 0 1px 2px rgba(20,14,10,0.35);"></span>
+      <span style="position: absolute; left: 27px; top: 647px; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4a3a2c, #17110d 70%); box-shadow: inset 0 1px 1px rgba(0,0,0,0.6), 0 1px 0 rgba(255,246,226,0.5);"></span>
+      <span style="position: absolute; left: 3px; top: 697px; width: 40px; height: 26px; border-radius: 50%; border: 4px solid; border-color: #d8d1c3 #a49b8d #6f675c #b6ad9e; transform: rotate(-13deg); box-shadow: 0 1px 2px rgba(20,14,10,0.35);"></span>
+      <span style="position: absolute; left: 27px; top: 704px; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4a3a2c, #17110d 70%); box-shadow: inset 0 1px 1px rgba(0,0,0,0.6), 0 1px 0 rgba(255,246,226,0.5);"></span>
+      <span style="position: absolute; left: 3px; top: 754px; width: 40px; height: 26px; border-radius: 50%; border: 4px solid; border-color: #d8d1c3 #a49b8d #6f675c #b6ad9e; transform: rotate(-13deg); box-shadow: 0 1px 2px rgba(20,14,10,0.35);"></span>
+      <span style="position: absolute; left: 27px; top: 761px; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4a3a2c, #17110d 70%); box-shadow: inset 0 1px 1px rgba(0,0,0,0.6), 0 1px 0 rgba(255,246,226,0.5);"></span>
+      <span style="position: absolute; left: 3px; top: 811px; width: 40px; height: 26px; border-radius: 50%; border: 4px solid; border-color: #d8d1c3 #a49b8d #6f675c #b6ad9e; transform: rotate(-13deg); box-shadow: 0 1px 2px rgba(20,14,10,0.35);"></span>
+      <span style="position: absolute; left: 27px; top: 818px; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4a3a2c, #17110d 70%); box-shadow: inset 0 1px 1px rgba(0,0,0,0.6), 0 1px 0 rgba(255,246,226,0.5);"></span>
+      <span style="position: absolute; left: 3px; top: 868px; width: 40px; height: 26px; border-radius: 50%; border: 4px solid; border-color: #d8d1c3 #a49b8d #6f675c #b6ad9e; transform: rotate(-13deg); box-shadow: 0 1px 2px rgba(20,14,10,0.35);"></span>
+      <span style="position: absolute; left: 27px; top: 875px; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4a3a2c, #17110d 70%); box-shadow: inset 0 1px 1px rgba(0,0,0,0.6), 0 1px 0 rgba(255,246,226,0.5);"></span>
+    </div>
+
+    <div aria-hidden="true" data-pagestack style="position: absolute; right: 0; top: 0; bottom: 0; width: 48px; pointer-events: none; z-index: 6;">
+      <span style="position: absolute; right: 2px; top: 6px; bottom: 6px; width: 9px; background: linear-gradient(90deg, rgba(20,14,10,0.3) 0 1px, #f2e6cc 1px, #f2e6cc 78%, rgba(255,248,230,0.9) 100%); box-shadow: -2px 0 4px rgba(20,14,10,0.16);"></span>
+      <span style="position: absolute; right: 9px; top: 12px; bottom: 12px; width: 9px; background: linear-gradient(90deg, rgba(20,14,10,0.3) 0 1px, #e9dabb 1px, #e9dabb 78%, rgba(255,248,230,0.9) 100%); box-shadow: -2px 0 4px rgba(20,14,10,0.16);"></span>
+      <span style="position: absolute; right: 16px; top: 18px; bottom: 18px; width: 9px; background: linear-gradient(90deg, rgba(20,14,10,0.3) 0 1px, #dfcdab 1px, #dfcdab 78%, rgba(255,248,230,0.9) 100%); box-shadow: -2px 0 4px rgba(20,14,10,0.16);"></span>
+      <span style="position: absolute; right: 23px; top: 24px; bottom: 24px; width: 9px; background: linear-gradient(90deg, rgba(20,14,10,0.3) 0 1px, #d3c09d 1px, #d3c09d 78%, rgba(255,248,230,0.9) 100%); box-shadow: -2px 0 4px rgba(20,14,10,0.16);"></span>
+      <span style="position: absolute; right: 30px; top: 30px; bottom: 30px; width: 9px; background: linear-gradient(90deg, rgba(20,14,10,0.3) 0 1px, #c6b28e 1px, #c6b28e 78%, rgba(255,248,230,0.9) 100%); box-shadow: -2px 0 4px rgba(20,14,10,0.16);"></span>
+      <span style="position: absolute; right: 39px; top: 0; bottom: 0; width: 18px; background: linear-gradient(90deg, rgba(0,0,0,0), rgba(60,38,16,0.2));"></span>
+    </div>
+
+
+
+    <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; opacity: 0.5; mix-blend-mode: multiply; background-image: repeating-linear-gradient(0deg, rgba(120,84,42,0.055) 0 1px, rgba(0,0,0,0) 1px 3px), repeating-linear-gradient(90deg, rgba(120,84,42,0.05) 0 1px, rgba(0,0,0,0) 1px 4px); animation: mg-grain 9s ease-in-out infinite, mg-fibre 90s linear infinite;"></div>
+
+    <div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;">
+      <span data-sweep style="position: absolute; top: 0; bottom: 0; left: 0; width: 34%; background: linear-gradient(100deg, rgba(255,246,226,0) 0%, rgba(255,249,232,0.85) 45%, rgba(255,246,226,0) 100%); mix-blend-mode: soft-light; transition: opacity 1.2s ease; animation: mg-sweep 19s linear 1.5s infinite;"></span>
+      <span data-sweep style="position: absolute; top: 0; bottom: 0; left: 0; width: 20%; background: linear-gradient(100deg, rgba(120,80,40,0) 0%, rgba(120,80,40,0.13) 50%, rgba(120,80,40,0) 100%); mix-blend-mode: multiply; transition: opacity 1.2s ease; animation: mg-sweep 27s linear 7s infinite;"></span>
+      <span data-sweep style="position: absolute; left: -20%; right: -20%; top: 0; height: 44%; background: radial-gradient(60% 100% at 50% 0%, rgba(255,247,226,0.5), rgba(255,247,226,0) 72%); mix-blend-mode: soft-light; transition: opacity 1.2s ease; animation: mg-breathe 13s ease-in-out infinite;"></span>
+    </div>
+
+    <div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 5;">
+      <span style="position: absolute; left: 12%; top: 62%; width: 3px; height: 3px; border-radius: 50%; background: rgba(90,58,28,0.5); animation: mg-mote-a 17s linear 0s infinite;"></span>
+      <span style="position: absolute; left: 23%; top: 78%; width: 2px; height: 2px; border-radius: 50%; background: rgba(90,58,28,0.45); animation: mg-mote-b 23s linear 2.5s infinite;"></span>
+      <span style="position: absolute; left: 34%; top: 55%; width: 4px; height: 4px; border-radius: 50%; background: rgba(255,246,224,0.75); animation: mg-mote-c 19s linear 4s infinite;"></span>
+      <span style="position: absolute; left: 46%; top: 84%; width: 2px; height: 2px; border-radius: 50%; background: rgba(90,58,28,0.5); animation: mg-mote-a 25s linear 1.2s infinite;"></span>
+      <span style="position: absolute; left: 57%; top: 66%; width: 3px; height: 3px; border-radius: 50%; background: rgba(255,246,224,0.7); animation: mg-mote-b 21s linear 6s infinite;"></span>
+      <span style="position: absolute; left: 68%; top: 88%; width: 2px; height: 2px; border-radius: 50%; background: rgba(90,58,28,0.42); animation: mg-mote-c 27s linear 3.4s infinite;"></span>
+      <span style="position: absolute; left: 76%; top: 58%; width: 3px; height: 3px; border-radius: 50%; background: rgba(90,58,28,0.45); animation: mg-mote-a 20s linear 7.5s infinite;"></span>
+      <span style="position: absolute; left: 88%; top: 74%; width: 2px; height: 2px; border-radius: 50%; background: rgba(255,246,224,0.65); animation: mg-mote-b 29s linear 5s infinite;"></span>
+      <span style="position: absolute; left: 94%; top: 46%; width: 3px; height: 3px; border-radius: 50%; background: rgba(90,58,28,0.4); animation: mg-mote-c 24s linear 9.5s infinite;"></span>
+      <span style="position: absolute; left: 6%; top: 40%; width: 2px; height: 2px; border-radius: 50%; background: rgba(90,58,28,0.4); animation: mg-mote-b 31s linear 11s infinite;"></span>
+    </div>
+
+    <div aria-hidden="true" style="position: absolute; left: 24px; right: 26px; top: 17px; height: 2px; background: rgba(28,20,16,0.62); transform-origin: left; animation: mg-rule 0.85s cubic-bezier(0.16,1,0.3,1) 0.05s both;"></div>
+
+    <div style="position: absolute; left: 96px; right: 96px; top: 26px; display: flex; align-items: center; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 15px; letter-spacing: 0.24em; color: #241a15; white-space: nowrap; animation: mg-fade 0.7s ease 0.2s both;">
+      <span data-top>PORTFOLIO</span>
+      <span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #4a2418;"></span>
+      <span data-top>VOL. 01</span>
+      <span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #4a2418;"></span>
+      <span data-top>THE ENGINEERING EDITION</span>
+      <span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #4a2418;"></span>
+      <span data-top>GOTHENBURG</span>
+    </div>
+
+    <div aria-hidden="true" style="position: absolute; left: 56px; right: 52px; top: 58px; height: 2px; background: rgba(28,20,16,0.6); transform-origin: right; animation: mg-rule 0.85s cubic-bezier(0.16,1,0.3,1) 0.12s both;"></div>
+
+    <h1 data-mast style="position: absolute; left: 56px; width: 1960px; top: 96px; transform: scaleX(0.8); transform-origin: left top; margin: 0; font-family: 'Anton', sans-serif; font-size: 212px; line-height: 1; letter-spacing: -0.004em; white-space: nowrap; color: #6d1220; text-shadow: 0 1px 0 rgba(255,240,215,0.35); animation: mg-bleed 1.15s cubic-bezier(0.22,1,0.3,1) 0.18s both, mg-ink-breathe 11s ease-in-out 2s infinite;">DHARANYA THIYAGARAJAN</h1>
+
+    <div aria-hidden="true" style="position: absolute; left: 56px; right: 52px; top: 303px; height: 5px; background: #24170f; transform-origin: left; animation: mg-rule 0.9s cubic-bezier(0.16,1,0.3,1) 0.55s both;"></div>
+    <div aria-hidden="true" style="position: absolute; left: 56px; right: 52px; top: 310px; height: 2px; background: #24170f; transform-origin: right; animation: mg-rule 0.9s cubic-bezier(0.16,1,0.3,1) 0.62s both;"></div>
+
+    <div data-figure-cell style="position: absolute; left: 434px; top: 250px; width: 740px; height: 580px; perspective: 1500px; perspective-origin: 50% 34%; mask-image: linear-gradient(180deg, #000 0 88%, rgba(0,0,0,0) 100%); -webkit-mask-image: linear-gradient(180deg, #000 0 88%, rgba(0,0,0,0) 100%); overflow: hidden; z-index: 1; animation: mg-figure 1.1s cubic-bezier(0.16,1,0.3,1) 0.6s both;">
+      <div data-figure style="position: absolute; left: 0; top: 0; width: 740px; height: 934px; animation: mg-float 7.5s ease-in-out 1.8s infinite;">
+        <img data-cast src="/assets/wave/rest.png" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; filter: brightness(0) blur(16px); opacity: 0.3; transform: translate(14px, 18px); will-change: transform;" />
+        <div data-tilt style="position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform;">
+          <img data-rest src="/assets/wave/rest.png" alt="Illustrated portrait of Dharanya Thiyagarajan in an oxblood suit" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill;" />
+          <img data-blink-rest src="/assets/wave/lid-rest.png" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; opacity: 0; pointer-events: none; transition: opacity 0.045s linear;" />
+          <img data-upbody src="/assets/wave/body-up.png" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; opacity: 0;" />
+          <img data-blink-up src="/assets/wave/lid-up.png" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; opacity: 0; pointer-events: none; transition: opacity 0.045s linear;" />
+          <img data-hand src="/assets/wave/hand.png" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; opacity: 0; transform-origin: 26.2% 35.3%;" />
+          <img data-sheen src="/assets/wave/rest.png" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; opacity: 0.24; mix-blend-mode: screen; filter: brightness(2.2) saturate(0.4) contrast(0.9); pointer-events: none; -webkit-mask-image: linear-gradient(105deg, rgba(0,0,0,0) 22%, #000 46%, rgba(0,0,0,0) 68%); mask-image: linear-gradient(105deg, rgba(0,0,0,0) 22%, #000 46%, rgba(0,0,0,0) 68%);" />
+          <img data-core src="/assets/wave/rest.png" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; opacity: 0.24; mix-blend-mode: multiply; filter: brightness(0.6) saturate(0.85); pointer-events: none; -webkit-mask-image: linear-gradient(285deg, rgba(0,0,0,0) 30%, #000 72%); mask-image: linear-gradient(285deg, rgba(0,0,0,0) 30%, #000 72%);" />
+        </div>
+      </div>
+    </div>
+
+    <div data-col style="position: absolute; left: 48px; top: 312px; width: 272px; z-index: 2; display: flex; flex-direction: column; gap: 12px; animation: mg-rise 0.75s cubic-bezier(0.16,1,0.3,1) 0.7s both;">
+      <span aria-hidden="true" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.05em; color: rgba(40,26,18,0.6);">//////////////</span>
+      <span data-badge style="align-self: flex-end; padding: 5px 11px 4px; background: #3c1017; color: #f0e2c8; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 12px; letter-spacing: 0.16em; transition: transform 0.25s cubic-bezier(0.16,1,0.3,1), background 0.25s ease;" style-hover="transform: translateY(-2px) rotate(-1deg); background: #14100e;">THE BUILD ISSUE</span>
+      <p style="margin: 6px 0 0; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 0.055em; color: #2c1e16; white-space: nowrap;">A PORTFOLIO IN FIVE CHAPTERS</p>
+      <span aria-hidden="true" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.05em; color: rgba(40,26,18,0.55);">////////</span>
+
+      <div data-chap data-href="about.html" style="position: relative; margin-top: 6px; padding: 12px 4px 12px 2px; border-top: 1px solid rgba(28,20,16,0.5); display: flex; align-items: center; gap: 12px; cursor: pointer; overflow: hidden;">
+        <span data-wash aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(109,18,32,0.13), rgba(109,18,32,0.02)); transform: scaleX(0); transform-origin: left; transition: transform 0.42s cubic-bezier(0.16,1,0.3,1);"></span>
+        <span data-num style="font-family: 'Anton', sans-serif; font-size: 42px; line-height: 0.8; color: #6d1220; transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);">01</span>
+        <span aria-hidden="true" style="width: 1px; height: 40px; background: rgba(28,20,16,0.42);"></span>
+        <span data-shift style="display: flex; flex-direction: column; gap: 3px; transition: transform 0.32s cubic-bezier(0.16,1,0.3,1);">
+          <span style="font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 23px; letter-spacing: 0.015em; color: #4d0f18; white-space: nowrap;">THE ORIGIN</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #3a2a20;">ABOUT</span>
+        </span>
+        <span data-arrow aria-hidden="true" style="margin-left: auto; font-family: 'Oswald', sans-serif; font-size: 24px; color: #4d0f18; transition: transform 0.34s cubic-bezier(0.16,1,0.3,1);">&#8594;</span>
+      </div>
+
+      <div data-chap data-href="experience.html" style="position: relative; padding: 12px 4px 12px 2px; border-top: 1px solid rgba(28,20,16,0.5); border-bottom: 1px solid rgba(28,20,16,0.5); display: flex; align-items: center; gap: 12px; cursor: pointer; overflow: hidden;">
+        <span data-wash aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(109,18,32,0.13), rgba(109,18,32,0.02)); transform: scaleX(0); transform-origin: left; transition: transform 0.42s cubic-bezier(0.16,1,0.3,1);"></span>
+        <span data-num style="font-family: 'Anton', sans-serif; font-size: 42px; line-height: 0.8; color: #6d1220; transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);">02</span>
+        <span aria-hidden="true" style="width: 1px; height: 40px; background: rgba(28,20,16,0.42);"></span>
+        <span data-shift style="display: flex; flex-direction: column; gap: 3px; transition: transform 0.32s cubic-bezier(0.16,1,0.3,1);">
+          <span style="font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 23px; letter-spacing: 0.015em; color: #4d0f18; white-space: nowrap;">FIELD NOTES</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #3a2a20;">EXPERIENCE</span>
+        </span>
+        <span data-arrow aria-hidden="true" style="margin-left: auto; font-family: 'Oswald', sans-serif; font-size: 24px; color: #4d0f18; transition: transform 0.34s cubic-bezier(0.16,1,0.3,1);">&#8594;</span>
+      </div>
+
+      <p style="margin: 22px 0 0; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px; letter-spacing: 0.14em; color: #2c1e16; white-space: nowrap;">FULL-STACK &#8226; CLOUD &#8226; ML &#8226; 3D</p>
+    </div>
+
+    <div data-col style="position: absolute; left: 48px; top: 762px; width: 272px; z-index: 2; display: flex; flex-direction: column; gap: 10px; animation: mg-rise 0.75s cubic-bezier(0.16,1,0.3,1) 0.9s both;">
+      <span style="font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 0.09em; color: #2c1e16;">ISSUE 01 / 2026</span>
+      <div data-bars aria-hidden="true" style="height: 58px; width: 186px; transform-origin: bottom; background-image: repeating-linear-gradient(90deg, #191310 0 2px, rgba(0,0,0,0) 2px 5px, #191310 5px 9px, rgba(0,0,0,0) 9px 11px, #191310 11px 12px, rgba(0,0,0,0) 12px 16px, #191310 16px 19px, rgba(0,0,0,0) 19px 22px); animation: mg-bars 0.6s cubic-bezier(0.16,1,0.3,1) 1s both;"></div>
+      <div style="display: flex; align-items: baseline; gap: 26px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.1em; color: #241a15; white-space: nowrap;">
+        <span>9780123 456789</span>
+        <span style="letter-spacing: 0.16em;">SEK 00</span>
+      </div>
+    </div>
+
+    <div aria-hidden="true" data-drift="0.6" style="position: absolute; left: 350px; top: 430px; width: 1px; height: 370px; background: repeating-linear-gradient(180deg, rgba(28,20,16,0.5) 0 5px, rgba(0,0,0,0) 5px 11px); transform-origin: top; animation: mg-ruleY 0.9s cubic-bezier(0.16,1,0.3,1) 0.95s both;"></div>
+    <div aria-hidden="true" data-drift="0.6" style="position: absolute; left: 1292px; top: 430px; width: 1px; height: 370px; background: repeating-linear-gradient(180deg, rgba(28,20,16,0.5) 0 5px, rgba(0,0,0,0) 5px 11px); transform-origin: bottom; animation: mg-ruleY 0.9s cubic-bezier(0.16,1,0.3,1) 0.95s both;"></div>
+
+    <div data-col style="position: absolute; left: 374px; top: 316px; width: 244px; z-index: 2; animation: mg-rise 0.75s cubic-bezier(0.16,1,0.3,1) 0.78s both;">
+      <p data-quote style="margin: 0; font-family: 'EB Garamond', serif; font-style: italic; font-size: 41px; line-height: 1.16; color: #241a15; white-space: nowrap;">&#8220;Always learning.<br />Always building.&#8221;</p>
+    </div>
+
+    <div aria-hidden="true" data-drift="1.1" style="position: absolute; left: 366px; top: 444px; width: 26px; height: 26px; border-left: 1px solid rgba(28,20,16,0.55); border-top: 1px solid rgba(28,20,16,0.55); animation: mg-fade 0.6s ease 1.1s both;"></div>
+    <span aria-hidden="true" style="position: absolute; left: 400px; top: 436px; font-family: 'Oswald', sans-serif; font-size: 22px; color: rgba(28,20,16,0.6); animation: mg-arrow-r 3.6s ease-in-out 1.6s infinite;">&#8594;</span>
+
+    <div data-col style="position: absolute; left: 374px; top: 470px; width: 246px; z-index: 2; display: flex; flex-direction: column; gap: 16px; animation: mg-rise 0.75s cubic-bezier(0.16,1,0.3,1) 0.86s both;">
+      <h2 data-head style="margin: 0; font-family: 'Anton', sans-serif; font-size: 55px; line-height: 0.98; white-space: nowrap; letter-spacing: 0.006em; color: #14100e; transition: letter-spacing 0.4s cubic-bezier(0.16,1,0.3,1), color 0.4s ease;" style-hover="letter-spacing: 0.028em; color: #6d1220;">ENGINEERING<br />IDEAS</h2>
+      <p style="margin: 0; width: 214px; font-family: 'EB Garamond', serif; font-style: italic; font-size: 18px; line-height: 1.35; color: #33241b;">Turning complex requirements into clear, reliable products.</p>
+      <div data-box style="width: 168px; padding: 13px 14px 10px; border: 1px solid rgba(28,20,16,0.6); transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), border-color 0.3s ease, box-shadow 0.3s ease;" style-hover="transform: translate(-2px, -2px); border-color: #6d1220; box-shadow: 4px 4px 0 rgba(28,20,16,0.16);">
+        <p style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 16px; line-height: 1.42; letter-spacing: 0.06em; color: #241a15;">DESIGNING<br />RELIABLE DIGITAL<br />PRODUCTS</p>
+        <span aria-hidden="true" style="display: block; margin-top: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: rgba(40,26,18,0.6);">//////////</span>
+      </div>
+    </div>
+
+    <div data-col style="position: absolute; left: 990px; top: 322px; width: 292px; z-index: 2; display: flex; flex-direction: column; gap: 9px; animation: mg-rise 0.75s cubic-bezier(0.16,1,0.3,1) 0.82s both;">
+      <div style="display: flex; align-items: baseline; gap: 8px;">
+        <span style="font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 0.075em; color: #2c1e16; white-space: nowrap;">FROM COMPLEXITY TO CLARITY</span>
+        <span aria-hidden="true" style="flex: 1; height: 1px; background: repeating-linear-gradient(90deg, rgba(28,20,16,0.6) 0 2px, rgba(0,0,0,0) 2px 6px); animation: mg-breathe 5s ease-in-out 2s infinite;"></span>
+      </div>
+      <div aria-hidden="true" style="height: 1px; background: rgba(28,20,16,0.42); transform-origin: left; animation: mg-rule 0.7s cubic-bezier(0.16,1,0.3,1) 1s both;"></div>
+      <p style="margin: 2px 0 0; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 17px; line-height: 1.32; letter-spacing: 0.055em; color: #241a15;">PRODUCT THINKING /<br />ENGINEERING DEPTH</p>
+      <div aria-hidden="true" style="height: 1px; background: rgba(28,20,16,0.42); transform-origin: right; animation: mg-rule 0.7s cubic-bezier(0.16,1,0.3,1) 1.06s both;"></div>
+      <p style="margin: 2px 0 0; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 14px; letter-spacing: 0.13em; color: #2c1e16; white-space: nowrap;">SYSTEMS &#8226; STORIES &#8226; SOLUTIONS</p>
+    </div>
+
+    <span aria-hidden="true" style="position: absolute; left: 1228px; top: 436px; font-family: 'Oswald', sans-serif; font-size: 22px; color: rgba(28,20,16,0.6); z-index: 2; animation: mg-arrow-l 3.6s ease-in-out 1.6s infinite;">&#8592;</span>
+    <div aria-hidden="true" data-drift="1.1" style="position: absolute; left: 1264px; top: 444px; width: 26px; height: 26px; border-right: 1px solid rgba(28,20,16,0.55); border-bottom: 1px solid rgba(28,20,16,0.55); animation: mg-fade 0.6s ease 1.1s both;"></div>
+
+    <div data-col style="position: absolute; left: 1010px; top: 470px; width: 272px; z-index: 2; display: flex; flex-direction: column; align-items: flex-end; gap: 16px; text-align: right; animation: mg-rise 0.75s cubic-bezier(0.16,1,0.3,1) 0.9s both;">
+      <h2 data-head style="margin: 0; font-family: 'Anton', sans-serif; font-size: 55px; line-height: 0.98; white-space: nowrap; letter-spacing: 0.006em; color: #14100e; transition: letter-spacing 0.4s cubic-bezier(0.16,1,0.3,1), color 0.4s ease;" style-hover="letter-spacing: 0.028em; color: #6d1220;">INTO<br />IMPACT</h2>
+      <p style="margin: 0; width: 208px; font-family: 'EB Garamond', serif; font-style: italic; font-size: 18px; line-height: 1.35; color: #33241b;">Thoughtful engineering with measurable outcomes.</p>
+      <div data-box style="width: 178px; padding: 13px 14px 10px; border: 1px solid rgba(28,20,16,0.6); text-align: left; transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), border-color 0.3s ease, box-shadow 0.3s ease;" style-hover="transform: translate(2px, -2px); border-color: #6d1220; box-shadow: -4px 4px 0 rgba(28,20,16,0.16);">
+        <p style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 16px; line-height: 1.42; letter-spacing: 0.06em; color: #241a15;">CURIOUS<br />BY NATURE.<br />PRECISE BY<br />PRACTICE.</p>
+        <span aria-hidden="true" style="display: block; margin-top: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: rgba(40,26,18,0.6);">//////////</span>
+      </div>
+    </div>
+
+    <div style="position: absolute; left: 1316px; top: 316px; width: 278px; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between;">
+      <div data-badge-burst style="position: relative; width: 118px; height: 118px; animation: mg-pop 0.8s cubic-bezier(0.2,1.3,0.35,1) 1.05s both;">
+        <span aria-hidden="true" style="position: absolute; inset: 0; background: #4d0f18; clip-path: polygon(50.0% 0.0%, 54.9% 9.3%, 62.0% 1.5%, 64.5% 11.7%, 73.2% 5.7%, 73.3% 16.3%, 83.2% 12.6%, 80.7% 22.8%, 91.1% 21.6%, 86.3% 30.9%, 96.8% 32.3%, 89.8% 40.2%, 99.6% 44.0%, 91.0% 50.0%, 99.6% 56.0%, 89.8% 59.8%, 96.8% 67.7%, 86.3% 69.1%, 91.1% 78.4%, 80.7% 77.2%, 83.2% 87.4%, 73.3% 83.7%, 73.2% 94.3%, 64.5% 88.3%, 62.0% 98.5%, 54.9% 90.7%, 50.0% 100.0%, 45.1% 90.7%, 38.0% 98.5%, 35.5% 88.3%, 26.8% 94.3%, 26.7% 83.7%, 16.8% 87.4%, 19.3% 77.2%, 8.9% 78.4%, 13.7% 69.1%, 3.2% 67.7%, 10.2% 59.8%, 0.4% 56.0%, 9.0% 50.0%, 0.4% 44.0%, 10.2% 40.2%, 3.2% 32.3%, 13.7% 30.9%, 8.9% 21.6%, 19.3% 22.8%, 16.8% 12.6%, 26.7% 16.3%, 26.8% 5.7%, 35.5% 11.7%, 38.0% 1.5%, 45.1% 9.3%); animation: mg-spin 46s linear 1.9s infinite;"></span>
+        <span style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; color: #f2e5cb; text-align: center;">
+          <span style="font-family: 'Anton', sans-serif; font-size: 34px; line-height: 0.9;">5</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 11px; letter-spacing: 0.14em;">CHAPTERS</span>
+        </span>
+      </div>
+      <div data-badge-round style="margin-top: 22px; width: 122px; height: 122px; border-radius: 50%; background: #4d0f18; border: 2px solid #f2e5cb; box-shadow: 0 0 0 1px #4d0f18; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #f2e5cb; text-align: center; animation: mg-pop 0.8s cubic-bezier(0.2,1.3,0.35,1) 1.18s both; transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);" style-hover="transform: scale(1.06) rotate(-3deg);">
+        <span style="font-family: 'Anton', sans-serif; font-size: 34px; line-height: 0.9;">4+</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 11px; line-height: 1.35; letter-spacing: 0.1em;">YEARS /<br />BUILDING</span>
+      </div>
+    </div>
+
+    <div data-col style="position: absolute; left: 1316px; top: 452px; width: 278px; z-index: 2; display: flex; flex-direction: column; gap: 10px; animation: mg-rise 0.75s cubic-bezier(0.16,1,0.3,1) 0.94s both;">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 14px;">
+        <p style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 15px; line-height: 1.35; letter-spacing: 0.06em; color: #2c1e16; white-space: nowrap;">BUILT TO LEARN<br />READY TO EVOLVE</p>
+        <span aria-hidden="true" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.04em; color: rgba(40,26,18,0.55);">////////</span>
+      </div>
+
+      <div data-chap data-href="work.html" style="position: relative; padding: 11px 4px 11px 2px; border-top: 1px solid rgba(28,20,16,0.5); display: flex; align-items: center; gap: 12px; cursor: pointer; overflow: hidden;">
+        <span data-wash aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(109,18,32,0.13), rgba(109,18,32,0.02)); transform: scaleX(0); transform-origin: left; transition: transform 0.42s cubic-bezier(0.16,1,0.3,1);"></span>
+        <span data-num style="font-family: 'Anton', sans-serif; font-size: 42px; line-height: 0.8; color: #6d1220; transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);">03</span>
+        <span aria-hidden="true" style="width: 1px; height: 40px; background: rgba(28,20,16,0.42);"></span>
+        <span data-shift style="display: flex; flex-direction: column; gap: 3px; transition: transform 0.32s cubic-bezier(0.16,1,0.3,1);">
+          <span style="font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 23px; letter-spacing: 0.015em; color: #4d0f18; white-space: nowrap;">SELECTED WORK</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #3a2a20;">PROJECTS</span>
+        </span>
+        <span data-arrow aria-hidden="true" style="margin-left: auto; font-family: 'Oswald', sans-serif; font-size: 24px; color: #4d0f18; transition: transform 0.34s cubic-bezier(0.16,1,0.3,1);">&#8594;</span>
+      </div>
+
+      <div data-chap data-href="skills.html" style="position: relative; padding: 11px 4px 11px 2px; border-top: 1px solid rgba(28,20,16,0.5); display: flex; align-items: center; gap: 12px; cursor: pointer; overflow: hidden;">
+        <span data-wash aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(109,18,32,0.13), rgba(109,18,32,0.02)); transform: scaleX(0); transform-origin: left; transition: transform 0.42s cubic-bezier(0.16,1,0.3,1);"></span>
+        <span data-num style="font-family: 'Anton', sans-serif; font-size: 42px; line-height: 0.8; color: #6d1220; transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);">04</span>
+        <span aria-hidden="true" style="width: 1px; height: 40px; background: rgba(28,20,16,0.42);"></span>
+        <span data-shift style="display: flex; flex-direction: column; gap: 3px; transition: transform 0.32s cubic-bezier(0.16,1,0.3,1);">
+          <span style="font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 23px; letter-spacing: 0.015em; color: #4d0f18; white-space: nowrap;">THE TOOLKIT</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #3a2a20;">SKILLS</span>
+        </span>
+        <span data-arrow aria-hidden="true" style="margin-left: auto; font-family: 'Oswald', sans-serif; font-size: 24px; color: #4d0f18; transition: transform 0.34s cubic-bezier(0.16,1,0.3,1);">&#8594;</span>
+      </div>
+
+      <div data-chap data-href="contact.html" style="position: relative; padding: 11px 4px 11px 2px; border-top: 1px solid rgba(28,20,16,0.5); border-bottom: 1px solid rgba(28,20,16,0.5); display: flex; align-items: center; gap: 12px; cursor: pointer; overflow: hidden;">
+        <span data-wash aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(109,18,32,0.13), rgba(109,18,32,0.02)); transform: scaleX(0); transform-origin: left; transition: transform 0.42s cubic-bezier(0.16,1,0.3,1);"></span>
+        <span data-num style="font-family: 'Anton', sans-serif; font-size: 42px; line-height: 0.8; color: #6d1220; transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);">05</span>
+        <span aria-hidden="true" style="width: 1px; height: 40px; background: rgba(28,20,16,0.42);"></span>
+        <span data-shift style="display: flex; flex-direction: column; gap: 3px; transition: transform 0.32s cubic-bezier(0.16,1,0.3,1);">
+          <span style="font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 23px; letter-spacing: 0.015em; color: #4d0f18; white-space: nowrap;">LET&#8217;S BUILD</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #3a2a20;">CONTACT</span>
+        </span>
+        <span data-arrow aria-hidden="true" style="margin-left: auto; font-family: 'Oswald', sans-serif; font-size: 24px; color: #4d0f18; transition: transform 0.34s cubic-bezier(0.16,1,0.3,1);">&#8594;</span>
+      </div>
+    </div>
+
+    <div data-col style="position: absolute; left: 1316px; top: 762px; width: 278px; z-index: 2; display: flex; flex-direction: column; gap: 14px; animation: mg-rise 0.75s cubic-bezier(0.16,1,0.3,1) 1.02s both;">
+      <div data-ticket style="padding: 9px 0 8px; border: 1px solid rgba(28,20,16,0.65); box-shadow: inset 0 0 0 3px #e5d2b2, inset 0 0 0 4px rgba(28,20,16,0.4); text-align: center; transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);" style-hover="transform: translateY(-2px);">
+        <span style="font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 18px; letter-spacing: 0.11em; color: #241a15;">GOTHENBURG &#8226; 2026</span>
+      </div>
+      <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.11em; color: #2c1e16; white-space: nowrap;">FEATURES / WORK / NOTES / CONTACT</p>
+      <div style="display: flex; align-items: center; gap: 22px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.11em; color: #2c1e16; white-space: nowrap;">
+        <span>P. 00 / 56</span>
+        <span aria-hidden="true" style="letter-spacing: 0.02em; color: #191310;">|||||||</span>
+      </div>
+    </div>
+
+    <div style="position: absolute; left: 0; right: 0; top: 836px; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 34px; animation: mg-rise 0.8s cubic-bezier(0.16,1,0.3,1) 1.1s both;">
+      <span aria-hidden="true" style="font-family: 'Oswald', sans-serif; font-weight: 400; font-size: 40px; line-height: 1; color: #3a2a22; animation: mg-arrow-r 3.4s ease-in-out 1.9s infinite;">&#10230;</span>
+      <h2 data-kicker style="margin: 0; font-family: 'Anton', sans-serif; font-size: 60px; line-height: 1; letter-spacing: 0.055em; color: #14100e; white-space: nowrap; text-shadow: 0 0 22px rgba(229,210,178,0.95), 0 0 8px rgba(229,210,178,0.9); transition: letter-spacing 0.45s cubic-bezier(0.16,1,0.3,1), color 0.45s ease;" style-hover="letter-spacing: 0.085em; color: #6d1220;">SOFTWARE ENGINEER</h2>
+      <span aria-hidden="true" style="font-family: 'Oswald', sans-serif; font-weight: 400; font-size: 40px; line-height: 1; color: #3a2a22; animation: mg-arrow-l 3.4s ease-in-out 1.9s infinite;">&#10229;</span>
+    </div>
+
+    <div style="position: absolute; left: 0; right: 0; top: 906px; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 20px; animation: mg-fade 0.9s ease 1.4s both;">
+      <span aria-hidden="true" style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; color: rgba(40,26,18,0.6); animation: mg-breathe 3.8s ease-in-out infinite;">&#12336;&#12336;</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 15px; letter-spacing: 0.3em; color: #3a2a20; white-space: nowrap; animation: mg-breathe 3.8s ease-in-out infinite;">SCROLL TO EXPLORE</span>
+      <span aria-hidden="true" style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; color: rgba(40,26,18,0.6); animation: mg-breathe 3.8s ease-in-out infinite;">&#12336;&#12336;</span>
+    </div>
+
+
+
+    <div data-roller aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 0; width: 26%; pointer-events: none; z-index: 3; opacity: 0; background: linear-gradient(96deg, rgba(52,30,10,0) 0%, rgba(52,30,10,0.16) 42%, rgba(52,30,10,0.2) 55%, rgba(52,30,10,0) 100%); mix-blend-mode: multiply; box-shadow: 0 0 60px rgba(52,30,10,0.12);"></div>
+
+
+    <div aria-hidden="true" data-drift="0.9" style="position: absolute; left: 1596px; top: 20px; width: 30px; height: 30px; border: 1px solid rgba(40,26,18,0.55); border-radius: 50%; animation: mg-fade 0.6s ease 1.5s both;">
+      <span style="position: absolute; left: 50%; top: -8px; width: 1px; height: 46px; background: rgba(40,26,18,0.55);"></span>
+      <span style="position: absolute; top: 50%; left: -8px; height: 1px; width: 46px; background: rgba(40,26,18,0.55);"></span>
+    </div>
+    <div aria-hidden="true" data-drift="1.4" style="position: absolute; left: 292px; top: 780px; width: 24px; height: 24px; border: 1px solid rgba(40,26,18,0.5); border-radius: 50%; animation: mg-fade 0.6s ease 1.55s both;">
+      <span style="position: absolute; left: 50%; top: -7px; width: 1px; height: 38px; background: rgba(40,26,18,0.5);"></span>
+      <span style="position: absolute; top: 50%; left: -7px; height: 1px; width: 38px; background: rgba(40,26,18,0.5);"></span>
+    </div>
+    <div aria-hidden="true" data-drift="1.2" style="position: absolute; left: 1560px; top: 882px; width: 24px; height: 24px; border: 1px solid rgba(40,26,18,0.5); border-radius: 50%; animation: mg-fade 0.6s ease 1.6s both;">
+      <span style="position: absolute; left: 50%; top: -7px; width: 1px; height: 38px; background: rgba(40,26,18,0.5);"></span>
+      <span style="position: absolute; top: 50%; left: -7px; height: 1px; width: 38px; background: rgba(40,26,18,0.5);"></span>
+    </div>
+
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;waveSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.62,&quot;min&quot;:0.3,&quot;max&quot;:1.2,&quot;step&quot;:0.02,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Motion&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    const root = this.el || document;
+    const stage = root.querySelector('[data-stage]');
+
+    // the contents list opens the issue: each row goes to its chapter
+    root.querySelectorAll('[data-chap][data-href]').forEach((row) => {
+      const href = row.getAttribute('data-href');
+      row.setAttribute('role', 'link');
+      row.setAttribute('tabindex', '0');
+      // the cover lifts like a front board onto the chapter beneath it
+      const open = () => {
+        if (window.PageTurn) window.PageTurn.openCover(document, stage, href);
+        else window.location.href = href;
+      };
+      row.addEventListener('click', open);
+      row.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      // give the browser a head start while the reader is still deciding
+      // render the chapter offscreen while the reader is still deciding
+      row.addEventListener('pointerenter', () => {
+        if (row._pre || !window.PageTurn) return;
+        row._pre = true;
+        window.PageTurn.preload(href);
+      });
+    });
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    /* The crosshair, its hover swell and the pointer listeners all belong to
+       /pointer-hub.js now, so every chapter carries the identical mark. What stays here
+       is only what is specific to this sheet: the hub reports viewport pixels, and every
+       rig on the cover works in sheet coordinates (0-1672 x 0-941), so the reading is
+       converted once, here, and published to the rigs that were already subscribing.
+       The stage box is measured once and held until the sheet is refitted. */
+    this._hub = window.PointerHub.init({ root });
+    const ptr = { x: 836, y: 470 };
+    const onMove = [];
+    const onLeave = [];
+    let box = null;
+    this._dropBox = () => { box = null; };
+    window.addEventListener('resize', this._dropBox);
+    if (stage) {
+      this._hub.onMove((p) => {
+        if (!box) box = stage.getBoundingClientRect();
+        if (!box.width || !box.height) { box = null; return; }
+        ptr.x = (p.x - box.left) * 1672 / box.width;
+        ptr.y = (p.y - box.top) * 941 / box.height;
+        for (let i = 0; i < onMove.length; i++) onMove[i]();
+      });
+      this._hub.onLeave(() => { for (let i = 0; i < onLeave.length; i++) onLeave[i](); });
+    }
+
+    // the spread is a fixed sheet of paper: scale it to whatever window it lands in
+    const fit = () => {
+      if (!stage) return;
+      stage.style.transform = window.SheetFit.scale(1672, 941);
+    };
+    fit();
+    this._fit = fit;
+    window.addEventListener('resize', fit);
+
+    // masthead is set to the measure, edge to edge
+    this._fitMast = (el) => {
+      const target = 1960;
+      let size = 206;
+      el.style.fontSize = size + 'px';
+      for (let i = 0; i < 24; i++) {
+        const w = el.scrollWidth;
+        if (Math.abs(w - target) < 2) break;
+        size = size * (target / w);
+        el.style.fontSize = size + 'px';
+      }
+    };
+    const mast = root.querySelector('[data-mast]');
+    if (mast) this._fitMast(mast);
+
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fit(); if (mast) this._fitMast(mast); });
+
+    // chapter rows: ink wash sweeps, numeral swells, arrow travels
+    root.querySelectorAll('[data-chap]').forEach((row) => {
+      const wash = row.querySelector('[data-wash]');
+      const num = row.querySelector('[data-num]');
+      const shift = row.querySelector('[data-shift]');
+      const arrow = row.querySelector('[data-arrow]');
+      const on = () => {
+        if (wash) wash.style.transform = 'scaleX(1)';
+        if (num) num.style.transform = 'scale(1.12) translateX(2px)';
+        if (shift) shift.style.transform = 'translateX(7px)';
+        if (arrow) arrow.style.transform = 'translateX(9px)';
+      };
+      const off = () => {
+        if (wash) wash.style.transform = 'scaleX(0)';
+        if (num) num.style.transform = 'none';
+        if (shift) shift.style.transform = 'none';
+        if (arrow) arrow.style.transform = 'none';
+      };
+      row.addEventListener('pointerenter', on);
+      row.addEventListener('pointerleave', off);
+      row.addEventListener('focus', on);
+      row.addEventListener('blur', off);
+    });
+
+    const cast = root.querySelector('[data-cast]');
+    const sheen = root.querySelector('[data-sheen]');
+    const core = root.querySelector('[data-core]');
+
+    // she waves back: the body holds still, only the hand turns at the wrist
+    const rest = root.querySelector('[data-rest]');
+    const bodyUp = root.querySelector('[data-upbody]');
+    const hand = root.querySelector('[data-hand]');
+    const figCell = root.querySelector('[data-figure-cell]');
+    if (!reduced && rest && bodyUp && hand && figCell) {
+      const speed = this.props.waveSpeed ?? 0.62;
+      this._waving = false;
+      // hit-test her actual silhouette, not the box around her
+      const hit = document.createElement('canvas');
+      hit.width = 789; hit.height = 996;
+      const hctx = hit.getContext('2d');
+      const probe = new Image();
+      probe.onload = () => { hctx.drawImage(probe, 0, 0); this._hitReady = true; };
+      probe.src = '/assets/wave/rest.png';
+      this._onHer = (e) => {
+        if (!this._hitReady) return false;
+        const r = figCell.getBoundingClientRect();
+        const sc = r.width / 740;
+        const lx = (e.clientX - r.left) / sc;
+        const ly = (e.clientY - r.top) / sc;
+        if (lx < 0 || ly < 0 || lx > 740 || ly > 580) return false;
+        const px = Math.round(lx * 789 / 740);
+        const py = Math.round(ly * 996 / 934);
+        if (px < 0 || py < 0 || px > 788 || py > 995) return false;
+        return hctx.getImageData(px, py, 1, 1).data[3] > 40;
+      };
+      const raise = () => {
+        if (this._waving) return;
+        this._waving = true;
+        rest.style.opacity = '0';
+        bodyUp.style.opacity = '1';
+        hand.style.opacity = '1';
+        hand.style.animation = 'mg-wave ' + speed + 's cubic-bezier(0.45,0,0.55,1) infinite alternate';
+      };
+      const lower = () => {
+        if (!this._waving) return;
+        this._waving = false;
+        rest.style.opacity = '1';
+        bodyUp.style.opacity = '0';
+        hand.style.opacity = '0';
+        hand.style.animation = 'none';
+      };
+      figCell.addEventListener('pointermove', (e) => { if (this._onHer(e)) raise(); else lower(); });
+      figCell.addEventListener('pointerleave', lower);
+    }
+
+    // the portrait behaves like a lit model: it turns toward the cursor and the light moves with it
+    const tilt = root.querySelector('[data-tilt]');
+    if (!reduced && tilt && stage) {
+      const t = { x: 0, y: 0 };
+      const c = { x: 0, y: 0 };
+      onMove.push(() => {
+        t.x = Math.max(-1, Math.min(1, (ptr.x - 804) / 560));
+        t.y = Math.max(-1, Math.min(1, (ptr.y - 470) / 430));
+      });
+      onLeave.push(() => { t.x = 0; t.y = 0; });
+
+      /* The spotlight, loupe and halftone are the hub's now — same elements, same
+         opacities, same follow, on every chapter. The cover used to drive them itself
+         with its own values (a brighter spotlight, a loupe that hid while the portrait
+         waved, a slow idle drift), which is precisely the divergence that made this
+         page's cursor feel unlike the others'. What stays here is only what belongs to
+         the cover: the portrait's tilt, the press run and the drifting register marks. */
+      const drifters = Array.from(root.querySelectorAll('[data-drift]')).map((el) => ({ el, k: parseFloat(el.getAttribute('data-drift')) || 1 }));
+
+      // press run: a roller crosses the sheet and the registration slips a hair
+      const roller = root.querySelector('[data-roller]');
+      this._slip = { x: 0, y: 0 };
+      // idle: the sheet keeps breathing on its own, and louder
+      const sweeps = Array.from(root.querySelectorAll('[data-sweep]'));
+      this._idle = true;
+      const goIdle = () => {
+        this._idle = true;
+        sweeps.forEach((el) => { el.style.opacity = '1'; });
+      };
+      const goLive = () => {
+        this._idle = false;
+        clearTimeout(this._idleT);
+        sweeps.forEach((el) => { el.style.opacity = '0.55'; });
+        this._idleT = setTimeout(goIdle, 2600);
+      };
+      onMove.push(goLive);
+      onLeave.push(() => { clearTimeout(this._idleT); this._idleT = setTimeout(goIdle, 700); });
+
+      const pressRun = () => {
+        if (roller) {
+          roller.style.animation = 'none';
+          void roller.offsetWidth;
+          roller.style.animation = 'mg-roller 3.4s linear both';
+        }
+        this._slip = { x: (Math.random() - 0.5) * 3.4, y: (Math.random() - 0.5) * 2.6 };
+        this._slipBack = setTimeout(() => { this._slip = { x: 0, y: 0 }; }, 380);
+        this._press = setTimeout(pressRun, 19000 + Math.random() * 5000);
+      };
+      this._press = setTimeout(pressRun, 7000);
+      const frame = () => {
+        c.x += (t.x - c.x) * 0.075;
+        c.y += (t.y - c.y) * 0.075;
+        tilt.style.transform = 'rotateY(' + (c.x * 7.5) + 'deg) rotateX(' + (-c.y * 4.5) + 'deg) translate3d(' + (c.x * 7) + 'px, ' + (c.y * 4) + 'px, 0)';
+        if (cast) cast.style.transform = 'translate(' + (14 - c.x * 30) + 'px, ' + (18 - c.y * 10) + 'px)';
+        if (sheen) {
+          const a = 105 + c.x * 55;
+          const m = 'linear-gradient(' + a + 'deg, rgba(0,0,0,0) 22%, #000 46%, rgba(0,0,0,0) 68%)';
+          sheen.style.webkitMaskImage = m;
+          sheen.style.maskImage = m;
+          sheen.style.opacity = String(0.22 + c.x * 0.06);
+        }
+        if (core) {
+          const a2 = 285 + c.x * 55;
+          const m2 = 'linear-gradient(' + a2 + 'deg, rgba(0,0,0,0) 30%, #000 72%)';
+          core.style.webkitMaskImage = m2;
+          core.style.maskImage = m2;
+        }
+        // left to itself, the portrait keeps looking slowly around the sheet
+        if (this._idle) {
+          const tms = performance.now() / 1000;
+          t.x = Math.sin(tms / 7.5) * 0.45;
+          t.y = Math.sin(tms / 5.1 + 1.2) * 0.3;
+        }
+        for (const d of drifters) {
+          d.el.style.transform = 'translate(' + (-c.x * 9 * d.k + this._slip.x) + 'px, ' + (-c.y * 6 * d.k + this._slip.y) + 'px)';
+        }
+        this._raf = requestAnimationFrame(frame);
+      };
+      this._raf = requestAnimationFrame(frame);
+    }
+
+    // she blinks the whole time, on whichever pose is showing
+    const blinkRest = root.querySelector('[data-blink-rest]');
+    const blinkUp = root.querySelector('[data-blink-up]');
+    if (!reduced && blinkRest && blinkUp) {
+      const lid = (v) => {
+        blinkRest.style.opacity = this._waving ? '0' : String(v);
+        blinkUp.style.opacity = this._waving ? String(v) : '0';
+      };
+      const shut = () => {
+        lid(0.4);
+        this._b1 = setTimeout(() => lid(0.82), 45);
+        this._b2 = setTimeout(() => lid(0.45), 120);
+        this._b3 = setTimeout(() => lid(0), 165);
+        this._blinkTimer = setTimeout(shut, 1500 + Math.random() * 2100);
+      };
+      this._blinkTimer = setTimeout(shut, 1200);
+    }
+
+    // headlines wet and spread under the cursor, then dry back
+    root.querySelectorAll('[data-head], [data-kicker], [data-mast]').forEach((el) => {
+      const wet = () => {
+        el.style.transition = 'filter 0.28s ease, text-shadow 0.28s ease, letter-spacing 0.4s cubic-bezier(0.16,1,0.3,1), color 0.4s ease';
+        el.style.filter = 'blur(0.7px)';
+        el.style.textShadow = '0 0 7px rgba(109,18,32,0.42), 0 0 1.5px rgba(109,18,32,0.55)';
+      };
+      const dry = () => {
+        el.style.transition = 'filter 0.9s cubic-bezier(0.16,1,0.3,1), text-shadow 0.9s cubic-bezier(0.16,1,0.3,1), letter-spacing 0.4s cubic-bezier(0.16,1,0.3,1), color 0.4s ease';
+        el.style.filter = 'blur(0)';
+        el.style.textShadow = el.hasAttribute('data-mast') ? '0 1px 0 rgba(255,240,215,0.35)' : 'none';
+      };
+      el.addEventListener('pointerenter', wet);
+      el.addEventListener('pointerleave', dry);
+    });
+
+    /* The registration mark, its hover swell and the hiding of the system cursor are all
+       handled by /pointer-hub.js — see the hub set up above. Nothing left to do here. */
+  }
+
+  componentWillUnmount() {
+    clearTimeout(this._press); clearTimeout(this._slipBack); clearTimeout(this._idleT);
+    if (this._fit) window.removeEventListener('resize', this._fit);
+    if (this._dropBox) window.removeEventListener('resize', this._dropBox);
+    if (this._hub) this._hub.destroy();
+    if (this._raf) cancelAnimationFrame(this._raf);
+    clearTimeout(this._blinkTimer); clearTimeout(this._b1); clearTimeout(this._b2); clearTimeout(this._b3);
+  }
+
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

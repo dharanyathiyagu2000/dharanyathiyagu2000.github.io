@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/support.js"></script>
+<script src="/sheet-fit.js"></script>
+<script src="/pointer-hub.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Oswald:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;display=swap">
+<script src="/image-slot.js"></script>
+<script src="/page-turn.js"></script>
+<style>
+  html, body { margin: 0; padding: 0; background: #17110d; overflow: hidden; }
+  * { box-sizing: border-box; }
+  a { color: #6d1220; text-decoration: none; }
+  a:hover { color: #14100e; }
+  @keyframes og-fibre { from { background-position: 0 0, 0 0 } to { background-position: 0 240px, 180px 0 } }
+  @keyframes og-grain { 0%, 100% { background-position: 0 0, 0 0; opacity: 0.5 } 50% { background-position: 3px 2px, 2px 3px; opacity: 0.62 } }
+  @keyframes og-roller { 0% { transform: translateX(-30%); opacity: 0 } 8% { opacity: 1 } 92% { opacity: 1 } 100% { transform: translateX(130%); opacity: 0 } }
+  @keyframes og-arrow { 0%, 100% { transform: translateX(0) } 50% { transform: translateX(7px) } }
+  @keyframes og-ink { 0%, 100% { filter: blur(0) } 50% { filter: blur(0.45px) } }
+  @keyframes og-breathe { 0%, 100% { opacity: 0.5 } 50% { opacity: 1 } }
+  @keyframes og-in { 0% { transform: translateX(0); opacity: 0 } 15% { opacity: 1 } 85% { opacity: 1 } 100% { transform: translateX(28px); opacity: 0 } }
+  @keyframes og-q1 { 0% { transform: translate(0,0); opacity: 0 } 12% { opacity: 1 } 88% { opacity: 1 } 100% { transform: translate(42px,-49px); opacity: 0 } }
+  @keyframes og-q2 { 0% { transform: translate(0,0); opacity: 0 } 12% { opacity: 1 } 88% { opacity: 1 } 100% { transform: translate(42px,-1px); opacity: 0 } }
+  @keyframes og-q3 { 0% { transform: translate(0,0); opacity: 0 } 12% { opacity: 1 } 88% { opacity: 1 } 100% { transform: translate(42px,47px); opacity: 0 } }
+  @keyframes og-o1 { 0% { transform: translate(0,0); opacity: 0 } 12% { opacity: 1 } 88% { opacity: 1 } 100% { transform: translate(40px,49px); opacity: 0 } }
+  @keyframes og-o2 { 0% { transform: translate(0,0); opacity: 0 } 12% { opacity: 1 } 88% { opacity: 1 } 100% { transform: translate(40px,1px); opacity: 0 } }
+  @keyframes og-o3 { 0% { transform: translate(0,0); opacity: 0 } 12% { opacity: 1 } 88% { opacity: 1 } 100% { transform: translate(40px,-47px); opacity: 0 } }
+  @keyframes og-march { to { stroke-dashoffset: -18 } }
+  @keyframes og-pulse { 0%, 100% { opacity: 0.22 } 50% { opacity: 0.9 } }
+  @keyframes og-spin { to { transform: rotate(360deg) } }
+  @keyframes og-blip { 0%, 62%, 100% { opacity: 0.16 } 72% { opacity: 1 } }
+  @keyframes og-scroll { to { transform: translateX(-186px) }  }
+  @keyframes og-sweep { 0% { transform: translateX(-60%) skewX(-14deg); opacity: 0 } 12% { opacity: 0.55 } 60% { opacity: 0.35 } 100% { transform: translateX(160%) skewX(-14deg); opacity: 0 } }
+  @keyframes og-glow { 0%, 100% { transform: translate(0,0) scale(1); opacity: 0.55 } 33% { transform: translate(40px,-14px) scale(1.25); opacity: 0.85 } 66% { transform: translate(-30px,12px) scale(1.1); opacity: 0.6 } }
+  @keyframes og-flicker { 0%, 100% { text-shadow: 0 0 14px rgba(255,170,90,0.5), 0 0 34px rgba(214,74,40,0.32) } 50% { text-shadow: 0 0 22px rgba(255,190,120,0.75), 0 0 52px rgba(214,74,40,0.45) } }
+  @keyframes og-scanline { to { background-position: 0 8px } }
+  @keyframes og-drift { 0% { transform: translate(0,0); opacity: 0 } 12% { opacity: 0.5 } 88% { opacity: 0.35 } 100% { transform: translate(60px,-120px); opacity: 0 } }
+  @keyframes og-sway { 0%, 100% { transform: rotate(-2deg) } 50% { transform: rotate(2deg) } }
+  @keyframes og-fill { 0% { transform: scaleY(0.2) } 50% { transform: scaleY(1) } 100% { transform: scaleY(0.35) } }
+</style>
+</helmet>
+
+<div data-fitwrap="" style="position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(120% 100% at 50% 0%, #241a13, #100c09 70%);">
+  <sc-if value="{{ isIndex }}" hint-placeholder-val="{{ true }}">
+  <div data-spread="" style="position: relative; width: 1796px; height: 1010px; padding: 0 48px; flex: none; transform-origin: center center; display: flex; background: #e5d2b2; background-image: linear-gradient(90deg, rgba(70,44,20,0.2), rgba(0,0,0,0) 3.2%), linear-gradient(270deg, rgba(70,44,20,0.2), rgba(0,0,0,0) 3.2%); box-shadow: inset 0 0 90px rgba(74,46,20,0.2), 0 42px 60px rgba(0,0,0,0.6); will-change: transform;">
+
+    <div data-page="" style="position: relative; width: 850px; height: 100%; overflow: hidden; background: #e5d2b2; background-image: radial-gradient(120% 90% at 20% 0%, rgba(255,246,228,0.55), rgba(0,0,0,0) 62%), linear-gradient(90deg, rgba(255,250,238,0.3), rgba(0,0,0,0) 30%), linear-gradient(270deg, rgba(70,44,20,0.26), rgba(0,0,0,0) 16%); box-shadow: inset 0 0 90px rgba(74,46,20,0.22);">
+      <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5; mix-blend-mode: multiply; background-image: repeating-linear-gradient(0deg, rgba(120,84,42,0.055) 0 1px, rgba(0,0,0,0) 1px 3px), repeating-linear-gradient(90deg, rgba(120,84,42,0.05) 0 1px, rgba(0,0,0,0) 1px 4px); animation: og-grain 9s ease-in-out infinite, og-fibre 90s linear infinite;"></div>
+      <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;">
+        <span style="position: absolute; top: 0; bottom: 0; left: 0; width: 34%; background: linear-gradient(100deg, rgba(255,246,226,0) 0%, rgba(255,249,232,0.85) 45%, rgba(255,246,226,0) 100%); mix-blend-mode: soft-light; animation: og-sweep 19s linear 1.5s infinite;"></span>
+        <span style="position: absolute; top: 0; bottom: 0; left: 0; width: 20%; background: linear-gradient(100deg, rgba(120,80,40,0) 0%, rgba(120,80,40,0.13) 50%, rgba(120,80,40,0) 100%); mix-blend-mode: multiply; animation: og-sweep 27s linear 7s infinite;"></span>
+        <span style="position: absolute; left: -20%; right: -20%; top: 0; height: 44%; background: radial-gradient(60% 100% at 50% 0%, rgba(255,247,226,0.5), rgba(255,247,226,0) 72%); mix-blend-mode: soft-light; animation: og-breathe 13s ease-in-out infinite;"></span>
+      </div>
+      <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 6; overflow: hidden; pointer-events: none;">
+        <span style="position: absolute; left: 14%; top: 66%; width: 3px; height: 3px; border-radius: 50%; background: rgba(90,58,28,0.5); animation: og-drift 17s linear 0s infinite;"></span>
+        <span style="position: absolute; left: 29%; top: 82%; width: 2px; height: 2px; border-radius: 50%; background: rgba(90,58,28,0.45); animation: og-drift 23s linear 2.5s infinite;"></span>
+        <span style="position: absolute; left: 44%; top: 58%; width: 4px; height: 4px; border-radius: 50%; background: rgba(255,246,224,0.7); animation: og-drift 19s linear 4s infinite;"></span>
+        <span style="position: absolute; left: 62%; top: 88%; width: 2px; height: 2px; border-radius: 50%; background: rgba(90,58,28,0.48); animation: og-drift 25s linear 1.2s infinite;"></span>
+        <span style="position: absolute; left: 78%; top: 71%; width: 3px; height: 3px; border-radius: 50%; background: rgba(255,246,224,0.65); animation: og-drift 21s linear 6s infinite;"></span>
+        <span style="position: absolute; left: 90%; top: 92%; width: 2px; height: 2px; border-radius: 50%; background: rgba(90,58,28,0.4); animation: og-drift 29s linear 9.5s infinite;"></span>
+      </div>
+      <div data-roller="" aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 0; width: 30%; z-index: 3; pointer-events: none; opacity: 0; background: linear-gradient(96deg, rgba(52,30,10,0) 0%, rgba(52,30,10,0.16) 42%, rgba(52,30,10,0.2) 55%, rgba(52,30,10,0) 100%); mix-blend-mode: multiply;"></div>
+
+      <div style="position: absolute; left: 56px; right: 74px; top: 30px; display: flex; align-items: baseline; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 12px; letter-spacing: 0.24em; color: #241a15; white-space: nowrap; z-index: 4;">
+        <span>06</span>
+        <span>THE ENGINEERING EDITION · CHAPTER 02</span>
+      </div>
+      <div data-rule aria-hidden="true" style="position: absolute; left: 56px; right: 74px; top: 52px; height: 2px; background: rgba(28,20,16,0.6); transform-origin: left; z-index: 4;"></div>
+
+      <div style="position: absolute; left: 56px; right: 74px; top: 74px; z-index: 4;">
+        <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 12px; letter-spacing: 0.22em; color: #6d1220;">CHAPTER 02 · RECORD OF WORK</p>
+        <h1 data-head style="margin: 10px 0 0; width: 900px; font-family: 'Anton', sans-serif; font-size: 148px; line-height: 0.86; color: #6d1220; white-space: nowrap; transform: scaleX(0.78); transform-origin: left top; text-shadow: 0 1px 0 rgba(255,240,215,0.35); animation: og-ink 11s ease-in-out 2s infinite;">FIELD NOTES</h1>
+        <p style="margin: 18px 0 0; width: 700px; font-family: 'EB Garamond', serif; font-style: italic; font-size: 27px; line-height: 1.22; color: #241a15;">Three posts, four years, one long argument that reliability is a feature</p>
+      </div>
+
+      <div data-rule aria-hidden="true" style="position: absolute; left: 56px; right: 74px; top: 306px; height: 1px; background: rgba(28,20,16,0.45); transform-origin: right; z-index: 4;"></div>
+
+
+      <div data-card onClick="{{ openEssdi }}" data-reveal style="cursor: pointer; position: absolute; left: 56px; right: 74px; top: 316px; display: flex; gap: 22px; align-items: flex-start; padding: 12px 14px 10px 6px; overflow: hidden; z-index: 4;">
+        <span data-card-wash aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(120deg, rgba(109,18,32,0.10), rgba(109,18,32,0.01) 60%); transform: scaleX(0); transform-origin: left; transition: transform 0.55s cubic-bezier(0.16,1,0.3,1);"></span>
+        <p data-head style="position: relative; margin: 0; flex: none; width: 92px; font-family: 'Anton', sans-serif; font-size: 62px; line-height: 0.86; color: #6d1220;">01</p>
+        <div style="position: relative; flex: 1; min-width: 0;">
+          <p data-head style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 0.01em; line-height: 1; color: #14100e;">ESSDI INFOTECH CORPORATION</p>
+          <p style="margin: 7px 0 0; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 11px; letter-spacing: 0.16em; line-height: 1.5; color: rgba(40,26,18,0.72);">LEAD SOFTWARE ENGINEER — REMOTE · NOV 2025 – PRESENT · GOTHENBURG, SWEDEN</p>
+          <p style="margin: 12px 0 0; font-family: 'EB Garamond', serif; font-size: 17.5px; line-height: 1.36; color: #241a15; text-wrap: pretty;">An early-stage startup, a blank repository and five associate engineers. The current post: turning stakeholder intent into a shipped React and TypeScript product.</p>
+          <div style="margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+            <span style="display: flex; gap: 12px; align-items: stretch;">
+              <span aria-hidden="true" style="flex: none; width: 3px; background: #6d1220;"></span>
+              <span style="font-family: 'EB Garamond', serif; font-style: italic; font-size: 17.5px; line-height: 1.3; color: #6d1220;">Leads a team of five associate software engineers.</span>
+            </span>
+            <span data-next style="flex: none; display: flex; align-items: center; gap: 10px;">
+              <span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10.5px; letter-spacing: 0.2em; color: #6d1220; white-space: nowrap;">OPEN STORY</span>
+              <span aria-hidden="true" style="width: 34px; height: 1px; background: #6d1220;"></span>
+              <span aria-hidden="true" style="font-family: 'Oswald', sans-serif; font-size: 15px; color: #6d1220;">→</span>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div data-rule aria-hidden="true" style="position: absolute; left: 56px; right: 74px; top: 522px; height: 1px; background: rgba(28,20,16,0.4); transform-origin: left; z-index: 4;"></div>
+
+      <div data-card onClick="{{ openOptumSe }}" data-reveal style="cursor: pointer; position: absolute; left: 56px; right: 74px; top: 538px; display: flex; gap: 22px; align-items: flex-start; padding: 12px 14px 10px 6px; overflow: hidden; z-index: 4;">
+        <span data-card-wash aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(120deg, rgba(109,18,32,0.10), rgba(109,18,32,0.01) 60%); transform: scaleX(0); transform-origin: left; transition: transform 0.55s cubic-bezier(0.16,1,0.3,1);"></span>
+        <p data-head style="position: relative; margin: 0; flex: none; width: 92px; font-family: 'Anton', sans-serif; font-size: 62px; line-height: 0.86; color: #6d1220;">02</p>
+        <div style="position: relative; flex: 1; min-width: 0;">
+          <p data-head style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 0.01em; line-height: 1; color: #14100e;">OPTUM GLOBAL SOLUTIONS</p>
+          <p style="margin: 7px 0 0; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 11px; letter-spacing: 0.16em; line-height: 1.5; color: rgba(40,26,18,0.72);">SOFTWARE ENGINEER · OCT 2023 – NOV 2025 · INDIA</p>
+          <p style="margin: 12px 0 0; font-family: 'EB Garamond', serif; font-size: 17.5px; line-height: 1.36; color: #241a15; text-wrap: pretty;">Two years on SAMx Renewal — a large-scale healthcare insurance renewal platform — building the pipeline and the dashboard that moved ten thousand groups a month.</p>
+          <div style="margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+            <span style="display: flex; gap: 12px; align-items: stretch;">
+              <span aria-hidden="true" style="flex: none; width: 3px; background: #6d1220;"></span>
+              <span style="font-family: 'EB Garamond', serif; font-style: italic; font-size: 17.5px; line-height: 1.3; color: #6d1220;">Event-driven renewal pipeline: from frequent failures to a 98%+ batch success rate.</span>
+            </span>
+            <span data-next style="flex: none; display: flex; align-items: center; gap: 10px;">
+              <span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10.5px; letter-spacing: 0.2em; color: #6d1220; white-space: nowrap;">OPEN STORY</span>
+              <span aria-hidden="true" style="width: 34px; height: 1px; background: #6d1220;"></span>
+              <span aria-hidden="true" style="font-family: 'Oswald', sans-serif; font-size: 15px; color: #6d1220;">→</span>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div data-rule aria-hidden="true" style="position: absolute; left: 56px; right: 74px; top: 744px; height: 1px; background: rgba(28,20,16,0.4); transform-origin: right; z-index: 4;"></div>
+
+      <div data-card onClick="{{ openOptumAssoc }}" data-reveal style="cursor: pointer; position: absolute; left: 56px; right: 74px; top: 760px; display: flex; gap: 22px; align-items: flex-start; padding: 12px 14px 10px 6px; overflow: hidden; z-index: 4;">
+        <span data-card-wash aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(120deg, rgba(109,18,32,0.10), rgba(109,18,32,0.01) 60%); transform: scaleX(0); transform-origin: left; transition: transform 0.55s cubic-bezier(0.16,1,0.3,1);"></span>
+        <p data-head style="position: relative; margin: 0; flex: none; width: 92px; font-family: 'Anton', sans-serif; font-size: 62px; line-height: 0.86; color: #6d1220;">03</p>
+        <div style="position: relative; flex: 1; min-width: 0;">
+          <p data-head style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 0.01em; line-height: 1; color: #14100e;">OPTUM GLOBAL SOLUTIONS</p>
+          <p style="margin: 7px 0 0; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 11px; letter-spacing: 0.16em; line-height: 1.5; color: rgba(40,26,18,0.72);">ASSOCIATE SOFTWARE ENGINEER · JUL 2022 – SEP 2023 · INDIA</p>
+          <p style="margin: 12px 0 0; font-family: 'EB Garamond', serif; font-size: 17.5px; line-height: 1.36; color: #241a15; text-wrap: pretty;">The first year on the platform: UI components, backend services, integrations, and the operational dashboards that made the system's health visible.</p>
+          <div style="margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+            <span style="display: flex; gap: 12px; align-items: stretch;">
+              <span aria-hidden="true" style="flex: none; width: 3px; background: #6d1220;"></span>
+              <span style="font-family: 'EB Garamond', serif; font-style: italic; font-size: 17.5px; line-height: 1.3; color: #6d1220;">Built the operational dashboards that gave engineering and business a shared view.</span>
+            </span>
+            <span data-next style="flex: none; display: flex; align-items: center; gap: 10px;">
+              <span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10.5px; letter-spacing: 0.2em; color: #6d1220; white-space: nowrap;">OPEN STORY</span>
+              <span aria-hidden="true" style="width: 34px; height: 1px; background: #6d1220;"></span>
+              <span aria-hidden="true" style="font-family: 'Oswald', sans-serif; font-size: 15px; color: #6d1220;">→</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div data-rule aria-hidden="true" style="position: absolute; left: 56px; right: 74px; bottom: 44px; height: 2px; background: rgba(28,20,16,0.6); transform-origin: left; z-index: 4;"></div>
+      <p style="position: absolute; left: 56px; bottom: 18px; margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: rgba(40,26,18,0.8); z-index: 4;">GOTHENBURG · 2026</p>
+      <a data-next data-cover href="index.html" title="Back to the cover" style="position: absolute; left: 214px; bottom: 12px; z-index: 8; display: flex; align-items: center; gap: 9px; padding: 4px 10px 4px 8px; border: 1px solid rgba(28,20,16,0.5); background: rgba(255,248,230,0.42);">
+        <span aria-hidden="true" style="font-family: 'Oswald', sans-serif; font-size: 15px; line-height: 1; color: #4d0f18;">&#8592;</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 9.5px; letter-spacing: 0.2em; color: #4d0f18; white-space: nowrap;">COVER</span>
+      </a>
+      <a data-next data-prev href="about.html" title="Previous chapter" style="position: absolute; left: 306px; bottom: 12px; z-index: 8; display: flex; align-items: center; gap: 9px; padding: 4px 10px 4px 8px; border: 1px solid rgba(28,20,16,0.5); background: rgba(255,248,230,0.42);">
+        <span aria-hidden="true" style="font-family: 'Oswald', sans-serif; font-size: 15px; line-height: 1; color: #4d0f18;">&#8592;</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 9.5px; letter-spacing: 0.2em; color: #4d0f18; white-space: nowrap;">01 THE ORIGIN</span>
+      </a>
+      <span aria-hidden="true" style="position: absolute; left: 46px; top: 700px; z-index: 7; transform: rotate(-90deg); transform-origin: left bottom; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.28em; color: rgba(40,26,18,0.5); white-space: nowrap;">FILED IN REVERSE ORDER</span>
+
+      <div data-pagestack-l="" aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 26px; z-index: 6; pointer-events: none;">
+        <span style="position: absolute; left: 0px; top: 5px; bottom: 5px; width: 7px; background: linear-gradient(270deg, rgba(20,14,10,0.3) 0 1px, #efe2c6 1px, #efe2c6 78%, rgba(255,248,230,0.9));"></span>
+        <span style="position: absolute; left: 6px; top: 11px; bottom: 11px; width: 7px; background: linear-gradient(270deg, rgba(20,14,10,0.28) 0 1px, #e4d4b4 1px, #e4d4b4 80%, rgba(255,248,230,0.8));"></span>
+        <span style="position: absolute; left: 12px; top: 17px; bottom: 17px; width: 7px; background: linear-gradient(270deg, rgba(20,14,10,0.26) 0 1px, #d7c49f 1px, #d7c49f 80%, rgba(255,248,230,0.7));"></span>
+      </div>
+    </div>
+
+    <div data-gutter="" aria-hidden="true" style="position: relative; width: 20px; height: 100%; z-index: 8; background: linear-gradient(90deg, rgba(30,18,8,0.55), rgba(30,18,8,0.9) 45%, rgba(30,18,8,0.55)); background-image: radial-gradient(ellipse 9px 12px at 50% 50%, rgba(0,0,0,0) 42%, #d8d1c3 46%, #8e867a 66%, rgba(0,0,0,0) 72%), linear-gradient(90deg, rgba(30,18,8,0.5), rgba(30,18,8,0.92) 45%, rgba(30,18,8,0.5)); background-size: 20px 58px, 100% 100%; background-repeat: repeat-y, no-repeat;"></div>
+
+    <div data-page="" style="position: relative; width: 850px; height: 100%; overflow: hidden; background: #e5d2b2; background-image: radial-gradient(120% 90% at 80% 0%, rgba(255,246,228,0.5), rgba(0,0,0,0) 62%), linear-gradient(270deg, rgba(255,250,238,0.28), rgba(0,0,0,0) 30%), linear-gradient(90deg, rgba(70,44,20,0.26), rgba(0,0,0,0) 16%); box-shadow: inset 0 0 90px rgba(74,46,20,0.22);">
+      <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5; mix-blend-mode: multiply; background-image: repeating-linear-gradient(0deg, rgba(120,84,42,0.055) 0 1px, rgba(0,0,0,0) 1px 3px), repeating-linear-gradient(90deg, rgba(120,84,42,0.05) 0 1px, rgba(0,0,0,0) 1px 4px); animation: og-grain 9s ease-in-out infinite, og-fibre 90s linear infinite;"></div>
+      <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;">
+        <span style="position: absolute; top: 0; bottom: 0; left: 0; width: 34%; background: linear-gradient(100deg, rgba(255,246,226,0) 0%, rgba(255,249,232,0.85) 45%, rgba(255,246,226,0) 100%); mix-blend-mode: soft-light; animation: og-sweep 19s linear 1.5s infinite;"></span>
+        <span style="position: absolute; top: 0; bottom: 0; left: 0; width: 20%; background: linear-gradient(100deg, rgba(120,80,40,0) 0%, rgba(120,80,40,0.13) 50%, rgba(120,80,40,0) 100%); mix-blend-mode: multiply; animation: og-sweep 27s linear 7s infinite;"></span>
+        <span style="position: absolute; left: -20%; right: -20%; top: 0; height: 44%; background: radial-gradient(60% 100% at 50% 0%, rgba(255,247,226,0.5), rgba(255,247,226,0) 72%); mix-blend-mode: soft-light; animation: og-breathe 13s ease-in-out infinite;"></span>
+      </div>
+      <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 6; overflow: hidden; pointer-events: none;">
+        <span style="position: absolute; left: 14%; top: 66%; width: 3px; height: 3px; border-radius: 50%; background: rgba(90,58,28,0.5); animation: og-drift 17s linear 0s infinite;"></span>
+        <span style="position: absolute; left: 29%; top: 82%; width: 2px; height: 2px; border-radius: 50%; background: rgba(90,58,28,0.45); animation: og-drift 23s linear 2.5s infinite;"></span>
+        <span style="position: absolute; left: 44%; top: 58%; width: 4px; height: 4px; border-radius: 50%; background: rgba(255,246,224,0.7); animation: og-drift 19s linear 4s infinite;"></span>
+        <span style="position: absolute; left: 62%; top: 88%; width: 2px; height: 2px; border-radius: 50%; background: rgba(90,58,28,0.48); animation: og-drift 25s linear 1.2s infinite;"></span>
+        <span style="position: absolute; left: 78%; top: 71%; width: 3px; height: 3px; border-radius: 50%; background: rgba(255,246,224,0.65); animation: og-drift 21s linear 6s infinite;"></span>
+        <span style="position: absolute; left: 90%; top: 92%; width: 2px; height: 2px; border-radius: 50%; background: rgba(90,58,28,0.4); animation: og-drift 29s linear 9.5s infinite;"></span>
+      </div>
+      <div data-roller="" aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 0; width: 30%; z-index: 3; pointer-events: none; opacity: 0; background: linear-gradient(96deg, rgba(52,30,10,0) 0%, rgba(52,30,10,0.16) 42%, rgba(52,30,10,0.2) 55%, rgba(52,30,10,0) 100%); mix-blend-mode: multiply;"></div>
+
+      <div style="position: absolute; left: 74px; right: 56px; top: 30px; display: flex; align-items: baseline; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 12px; letter-spacing: 0.24em; color: #241a15; white-space: nowrap; z-index: 4;">
+        <span>FIELD NOTES · RECOMMENDATION</span>
+        <span>07</span>
+      </div>
+      <div data-rule aria-hidden="true" style="position: absolute; left: 74px; right: 56px; top: 52px; height: 2px; background: rgba(28,20,16,0.6); transform-origin: right; z-index: 4;"></div>
+
+
+      <div style="position: absolute; left: 74px; right: 56px; top: 74px; bottom: 118px; z-index: 4; display: flex; flex-direction: column;">
+        <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 12px; letter-spacing: 0.22em; color: #6d1220;">ON THE RECORD · LINKEDIN RECOMMENDATION</p>
+        <div style="margin-top: 10px; display: flex; align-items: center; gap: 4px;">
+          <h2 data-head style="margin: 0; font-family: 'Anton', sans-serif; font-size: 56px; line-height: 0.94; color: #14100e; white-space: nowrap; transform: scaleX(0.86); transform-origin: left center;">WHAT THE LEAD SAYS</h2>
+          <a data-next href="https://www.linkedin.com/in/dharanyathiyagarajan/details/recommendations/" target="_blank" rel="noopener" title="View on LinkedIn" style="flex: none; margin-left: -54px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(28,20,16,0.6); background: rgba(255,248,230,0.5); color: #6d1220; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.04em; line-height: 1;">in</a>
+        </div>
+
+        <div data-reveal style="margin-top: 22px; display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding-bottom: 10px; border-bottom: 1px solid rgba(28,20,16,0.4);">
+          <span style="display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 0.02em; color: #4d0f18;">ROHIT KUMAR</span>
+            <span style="font-family: 'EB Garamond', serif; font-style: italic; font-size: 16px; color: rgba(40,26,18,0.85);">Senior Software Lead at UnitedHealth Group</span>
+          </span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 10.5px; letter-spacing: 0.14em; line-height: 1.6; color: rgba(40,26,18,0.72); text-align: right; white-space: nowrap;">DECEMBER 10, 2025<br>MANAGED DHARANYA DIRECTLY</span>
+        </div>
+
+        <div data-reveal style="position: relative; margin-top: 14px; display: flex; gap: 14px;">
+          <span aria-hidden="true" style="position: absolute; left: -14px; top: -34px; font-family: 'EB Garamond', serif; font-size: 96px; line-height: 1; color: rgba(109,18,32,0.13); animation: og-breathe 9s ease-in-out infinite;">&#8220;</span>
+          <span aria-hidden="true" style="flex: none; width: 3px; background: #6d1220;"></span>
+          <p data-quote style="margin: 0; font-family: 'EB Garamond', serif; font-style: italic; font-size: 22px; line-height: 1.26; color: #6d1220; text-wrap: pretty;">Dharanya is a highly dependable full stack engineer who consistently delivers high quality solutions and is a real asset to any team.</p>
+        </div>
+
+        <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 9px;">
+
+        <div data-reveal style="display: flex; flex-direction: column; gap: 6px;">
+          <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10.5px; letter-spacing: 0.2em; color: #4d0f18; background: rgba(109,18,32,0.12); box-shadow: inset 2px 0 0 #6d1220; padding: 3px 7px 3px 8px; align-self: flex-start;">TECHNICAL EXCELLENCE</p>
+          <p style="margin: 0; font-family: 'EB Garamond', serif; font-size: 16px; line-height: 1.3; color: #241a15; text-wrap: pretty;">Dharanya brings strong hands on expertise across React.js, Node.js, MongoDB, JavaScript, module federation, and end to end full stack development, which allows her to independently own features from UI to database.</p>
+          <p style="margin: 0; font-family: 'EB Garamond', serif; font-size: 16px; line-height: 1.3; color: #241a15; text-wrap: pretty;">She learns new concepts quickly, writes clean and maintainable code, and is often the go to person for resolving complex issues in production and high pressure situations.</p>
+        </div>
+
+        <div data-reveal style="display: flex; flex-direction: column; gap: 6px;">
+          <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10.5px; letter-spacing: 0.2em; color: #4d0f18; background: rgba(109,18,32,0.12); box-shadow: inset 2px 0 0 #6d1220; padding: 3px 7px 3px 8px; align-self: flex-start;">OWNERSHIP AND IMPACT</p>
+          <p style="margin: 0; font-family: 'EB Garamond', serif; font-size: 16px; line-height: 1.3; color: #241a15; text-wrap: pretty;">In our project, she has independently managed critical production activities (PROD ASTs) during peak periods, demonstrating calm execution, sound judgment, and a strong focus on stability and performance.</p>
+          <p style="margin: 0; font-family: 'EB Garamond', serif; font-size: 16px; line-height: 1.3; color: #241a15; text-wrap: pretty;">Her ability to multitask, prioritize, and still maintain high coding standards has significantly improved the team’s productivity and reliability of our releases.</p>
+        </div>
+
+        <div data-reveal style="display: flex; flex-direction: column; gap: 6px;">
+          <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10.5px; letter-spacing: 0.2em; color: #4d0f18; background: rgba(109,18,32,0.12); box-shadow: inset 2px 0 0 #6d1220; padding: 3px 7px 3px 8px; align-self: flex-start;">COLLABORATION AND GROWTH MINDSET</p>
+          <p style="margin: 0; font-family: 'EB Garamond', serif; font-size: 16px; line-height: 1.3; color: #241a15; text-wrap: pretty;">Dharanya actively seeks feedback, is open to new ideas, and continuously looks for ways to improve both her technical depth and delivery processes.</p>
+          <p style="margin: 0; font-family: 'EB Garamond', serif; font-size: 16px; line-height: 1.3; color: #241a15; text-wrap: pretty;">She collaborates well with cross functional teams, communicates clearly with both technical and non technical stakeholders, and is ready to take on more leadership responsibilities as she grows.</p>
+        </div>
+
+        <div data-reveal style="display: flex; flex-direction: column; gap: 6px;">
+          <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10.5px; letter-spacing: 0.2em; color: #4d0f18; background: rgba(109,18,32,0.12); box-shadow: inset 2px 0 0 #6d1220; padding: 3px 7px 3px 8px; align-self: flex-start;">STRONG RECOMMENDATION</p>
+          <p style="margin: 0; font-family: 'EB Garamond', serif; font-size: 16px; line-height: 1.3; color: #241a15; text-wrap: pretty;">Given her technical strength in modern web technologies, her proactive attitude, and her track record of owning and delivering critical work, Dharanya is strongly recommended for any role that needs a capable and trustworthy full stack engineer.</p>
+          <p style="margin: 0; font-family: 'EB Garamond', serif; font-size: 16px; line-height: 1.3; color: #241a15; text-wrap: pretty;">Any team looking for someone who combines deep technical understanding with reliability and initiative would benefit greatly from working with her.</p>
+        </div>
+        </div>
+      </div>
+      <a data-next href="work.html" style="position: absolute; left: 74px; right: 56px; bottom: 40px; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 10px 18px; border: 1px solid rgba(28,20,16,0.6); background: rgba(255,248,230,0.4); z-index: 4;">
+        <span style="display: flex; align-items: baseline; gap: 14px;">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10.5px; letter-spacing: 0.2em; color: #4d0f18; background: rgba(109,18,32,0.12); box-shadow: inset 2px 0 0 #6d1220; padding: 3px 7px 3px 8px; display: inline-block; white-space: nowrap;">NEXT CHAPTER</span>
+          <span style="font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: 0.02em; color: #4d0f18; white-space: nowrap;">03 SELECTED PROJECTS</span>
+        </span>
+        <span aria-hidden="true" style="font-family: 'Oswald', sans-serif; font-size: 26px; color: #4d0f18; animation: og-arrow 3.4s ease-in-out infinite;">→</span>
+      </a>
+
+      <div data-rule aria-hidden="true" style="position: absolute; left: 74px; right: 56px; bottom: 22px; height: 2px; background: rgba(28,20,16,0.6); transform-origin: left; z-index: 4;"></div>
+      <span aria-hidden="true" data-stamp style="position: absolute; right: 64px; top: 96px; z-index: 5; transform: rotate(-7deg); border: 1.5px solid rgba(109,18,32,0.55); color: rgba(109,18,32,0.75); font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10px; letter-spacing: 0.22em; padding: 6px 9px; animation: og-breathe 6s ease-in-out infinite;">VERIFIED · LINKEDIN</span>
+      <span data-fold aria-hidden="true" style="position: absolute; right: 0; bottom: 0; width: 54px; height: 54px; z-index: 7; background: linear-gradient(135deg, rgba(0,0,0,0) 49%, rgba(120,84,42,0.35) 50%, #f0e3c7 52%); box-shadow: -3px -3px 8px rgba(60,34,14,0.14); transition: width 0.5s cubic-bezier(0.16,1,0.3,1), height 0.5s cubic-bezier(0.16,1,0.3,1);"></span>
+      <p style="position: absolute; right: 56px; bottom: 4px; margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: rgba(40,26,18,0.8); white-space: nowrap; z-index: 4;">END OF CHAPTER 02</p>
+      <span aria-hidden="true" style="position: absolute; right: 46px; top: 470px; z-index: 7; transform: rotate(90deg); transform-origin: right bottom; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.28em; color: rgba(40,26,18,0.5); white-space: nowrap;">FOUR YEARS · ONE PLATFORM</span>
+
+      <div data-pagestack-r="" aria-hidden="true" style="position: absolute; right: 0; top: 0; bottom: 0; width: 26px; z-index: 6; pointer-events: none;">
+        <span style="position: absolute; right: 0px; top: 5px; bottom: 5px; width: 7px; background: linear-gradient(90deg, rgba(20,14,10,0.3) 0 1px, #efe2c6 1px, #efe2c6 78%, rgba(255,248,230,0.9));"></span>
+        <span style="position: absolute; right: 6px; top: 11px; bottom: 11px; width: 7px; background: linear-gradient(90deg, rgba(20,14,10,0.28) 0 1px, #e4d4b4 1px, #e4d4b4 80%, rgba(255,248,230,0.8));"></span>
+        <span style="position: absolute; right: 12px; top: 17px; bottom: 17px; width: 7px; background: linear-gradient(90deg, rgba(20,14,10,0.26) 0 1px, #d7c49f 1px, #d7c49f 80%, rgba(255,248,230,0.7));"></span>
+      </div>
+    </div>
+
+    <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 9; background: linear-gradient(90deg, rgba(40,24,10,0.18) 0%, rgba(0,0,0,0) 7%, rgba(0,0,0,0) 93%, rgba(40,24,10,0.18) 100%);"></div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+  <div data-spread="" style="position: relative; width: 1796px; height: 1010px; padding: 0 48px; flex: none; transform-origin: center center; display: flex; background: #e5d2b2; background-image: linear-gradient(90deg, rgba(70,44,20,0.2), rgba(0,0,0,0) 3.2%), linear-gradient(270deg, rgba(70,44,20,0.2), rgba(0,0,0,0) 3.2%); box-shadow: inset 0 0 90px rgba(74,46,20,0.2), 0 42px 60px rgba(0,0,0,0.6); will-change: transform;">
+
+    <div data-page="" style="position: relative; width: 850px; height: 100%; overflow: hidden; background: #e5d2b2; background-image: radial-gradient(120% 90% at 20% 0%, rgba(255,246,228,0.55), rgba(0,0,0,0) 62%), linear-gradient(90deg, rgba(255,250,238,0.3), rgba(0,0,0,0) 30%), linear-gradient(270deg, rgba(70,44,20,0.26), rgba(0,0,0,0) 16%); box-shadow: inset 0 0 90px rgba(74,46,20,0.22);">
+      <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5; mix-blend-mode: multiply; background-image: repeating-linear-gradient(0deg, rgba(120,84,42,0.055) 0 1px, rgba(0,0,0,0) 1px 3px), repeating-linear-gradient(90deg, rgba(120,84,42,0.05) 0 1px, rgba(0,0,0,0) 1px 4px); animation: og-grain 9s ease-in-out infinite, og-fibre 90s linear infinite;"></div>
+      <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;">
+        <span style="position: absolute; top: 0; bottom: 0; left: 0; width: 34%; background: linear-gradient(100deg, rgba(255,246,226,0) 0%, rgba(255,249,232,0.85) 45%, rgba(255,246,226,0) 100%); mix-blend-mode: soft-light; animation: og-sweep 19s linear 1.5s infinite;"></span>
+        <span style="position: absolute; top: 0; bottom: 0; left: 0; width: 20%; background: linear-gradient(100deg, rgba(120,80,40,0) 0%, rgba(120,80,40,0.13) 50%, rgba(120,80,40,0) 100%); mix-blend-mode: multiply; animation: og-sweep 27s linear 7s infinite;"></span>
+        <span style="position: absolute; left: -20%; right: -20%; top: 0; height: 44%; background: radial-gradient(60% 100% at 50% 0%, rgba(255,247,226,0.5), rgba(255,247,226,0) 72%); mix-blend-mode: soft-light; animation: og-breathe 13s ease-in-out infinite;"></span>
+      </div>
+      <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 6; overflow: hidden; pointer-events: none;">
+        <span style="position: absolute; left: 14%; top: 66%; width: 3px; height: 3px; border-radius: 50%; background: rgba(90,58,28,0.5); animation: og-drift 17s linear 0s infinite;"></span>
+        <span style="position: absolute; left: 29%; top: 82%; width: 2px; height: 2px; border-radius: 50%; background: rgba(90,58,28,0.45); animation: og-drift 23s linear 2.5s infinite;"></span>
+        <span style="position: absolute; left: 44%; top: 58%; width: 4px; height: 4px; border-radius: 50%; background: rgba(255,246,224,0.7); animation: og-drift 19s linear 4s infinite;"></span>
+        <span style="position: absolute; left: 62%; top: 88%; width: 2px; height: 2px; border-radius: 50%; background: rgba(90,58,28,0.48); animation: og-drift 25s linear 1.2s infinite;"></span>
+        <span style="position: absolute; left: 78%; top: 71%; width: 3px; height: 3px; border-radius: 50%; background: rgba(255,246,224,0.65); animation: og-drift 21s linear 6s infinite;"></span>
+        <span style="position: absolute; left: 90%; top: 92%; width: 2px; height: 2px; border-radius: 50%; background: rgba(90,58,28,0.4); animation: og-drift 29s linear 9.5s infinite;"></span>
+      </div>
+      <div data-roller="" aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 0; width: 30%; z-index: 3; pointer-events: none; opacity: 0; background: linear-gradient(96deg, rgba(52,30,10,0) 0%, rgba(52,30,10,0.16) 42%, rgba(52,30,10,0.2) 55%, rgba(52,30,10,0) 100%); mix-blend-mode: multiply;"></div>
+
+      <div style="position: absolute; left: 56px; right: 74px; top: 30px; bottom: 30px; z-index: 4; display: flex; flex-direction: column;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 12px; letter-spacing: 0.24em; color: #241a15; white-space: nowrap;">
+          <span>CHAPTER 02 · FIELD NOTES</span>
+          <span>ENTRY {{ d.no }} / 03</span>
+        </div>
+        <div data-rule aria-hidden="true" style="margin-top: 10px; height: 2px; background: rgba(28,20,16,0.6); transform-origin: left;"></div>
+
+        <p style="margin: 18px 0 0; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 12px; letter-spacing: 0.22em; color: #6d1220;">{{ d.treatment }}</p>
+        <h1 data-head style="margin: 10px 0 0; font-family: 'Anton', sans-serif; font-size: 64px; line-height: 0.92; color: #6d1220; transform: scaleX(0.84); transform-origin: left top; text-shadow: 0 1px 0 rgba(255,240,215,0.35);">{{ d.company }}</h1>
+
+        <div style="margin-top: 16px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px;">
+          <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 11px; letter-spacing: 0.2em; color: #4d0f18; background: rgba(109,18,32,0.12); box-shadow: inset 2px 0 0 #6d1220; padding: 4px 8px 4px 9px; white-space: nowrap;">{{ d.role }}</p>
+          <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 11px; letter-spacing: 0.16em; color: #241a15; white-space: nowrap;">{{ d.dates }}</p>
+        </div>
+        <p style="margin: 8px 0 0; font-family: 'EB Garamond', serif; font-style: italic; font-size: 16px; color: rgba(40,26,18,0.85);">{{ d.place }}</p>
+
+        <div data-rule aria-hidden="true" style="margin-top: 20px; height: 1px; background: rgba(28,20,16,0.45); transform-origin: right;"></div>
+
+        <p data-head style="margin: 20px 0 0; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.16; color: #4d0f18;">{{ d.headline }}</p>
+        <p style="margin: 12px 0 0; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10px; letter-spacing: 0.22em; color: rgba(40,26,18,0.72);">FILED BY DHARANYA THIYAGARAJAN · {{ d.place }}</p>
+        <p style="margin: 14px 0 0; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.42; color: #241a15; text-wrap: pretty;"><span style="float: left; margin: 6px 10px 0 0; font-family: 'Anton', sans-serif; font-size: 62px; line-height: 0.72; color: #6d1220;">{{ d.initial }}</span>{{ d.introRest }}</p>
+
+        <p style="margin: 26px 0 0; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10.5px; letter-spacing: 0.2em; color: #4d0f18; background: rgba(109,18,32,0.12); box-shadow: inset 2px 0 0 #6d1220; padding: 3px 7px 3px 8px; align-self: flex-start;">IN POST</p>
+        <ul style="margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px;">
+          <sc-for list="{{ resp }}" as="r" hint-placeholder-count="4">
+            <li style="display: flex; gap: 10px; align-items: flex-start; margin: 0;">
+              <span aria-hidden="true" style="flex: none; width: 6px; height: 6px; margin-top: 8px; background: #6d1220;"></span>
+              <span style="font-family: 'EB Garamond', serif; font-size: 16.5px; line-height: 1.36; color: #241a15;">{{ r.t }}</span>
+            </li>
+          </sc-for>
+        </ul>
+
+        <p style="margin: 24px 0 0; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10.5px; letter-spacing: 0.2em; color: #4d0f18; background: rgba(109,18,32,0.12); box-shadow: inset 2px 0 0 #6d1220; padding: 3px 7px 3px 8px; align-self: flex-start;">KEY ACHIEVEMENTS</p>
+        <ul style="margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px;">
+          <sc-for list="{{ achv }}" as="a" hint-placeholder-count="3">
+            <li style="display: flex; gap: 10px; align-items: flex-start; margin: 0;">
+              <span aria-hidden="true" style="flex: none; width: 6px; height: 6px; margin-top: 8px; background: #6d1220;"></span>
+              <span style="font-family: 'EB Garamond', serif; font-size: 16.5px; line-height: 1.36; color: #241a15;">{{ a.t }}</span>
+            </li>
+          </sc-for>
+        </ul>
+
+
+        <div style="flex: 1;"></div>
+        <div data-rule aria-hidden="true" style="height: 2px; background: rgba(28,20,16,0.6); transform-origin: left;"></div>
+        <div style="margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
+          <div data-next onClick="{{ back }}" style="display: flex; align-items: center; gap: 12px; cursor: pointer;">
+            <span aria-hidden="true" style="font-family: 'Oswald', sans-serif; font-size: 22px; color: #4d0f18;">←</span>
+            <span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 11px; letter-spacing: 0.2em; color: #4d0f18;">BACK TO FIELD NOTES</span>
+          </div>
+          <span style="display: flex; align-items: baseline; gap: 14px;">
+            <span style="font-family: 'EB Garamond', serif; font-style: italic; font-size: 15px; color: rgba(40,26,18,0.75);">continued on the facing page</span>
+            <span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 11px; letter-spacing: 0.2em; color: rgba(40,26,18,0.8);">{{ d.folioL }}</span>
+          </span>
+        </div>
+      </div>
+
+      <span aria-hidden="true" style="position: absolute; left: 46px; top: 680px; z-index: 7; transform: rotate(-90deg); transform-origin: left bottom; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.28em; color: rgba(40,26,18,0.5); white-space: nowrap;">ENTRY {{ d.no }} · {{ d.treatment }}</span>
+      <div data-pagestack-l="" aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 26px; z-index: 6; pointer-events: none;">
+        <span style="position: absolute; left: 0px; top: 5px; bottom: 5px; width: 7px; background: linear-gradient(270deg, rgba(20,14,10,0.3) 0 1px, #efe2c6 1px, #efe2c6 78%, rgba(255,248,230,0.9));"></span>
+        <span style="position: absolute; left: 6px; top: 11px; bottom: 11px; width: 7px; background: linear-gradient(270deg, rgba(20,14,10,0.28) 0 1px, #e4d4b4 1px, #e4d4b4 80%, rgba(255,248,230,0.8));"></span>
+        <span style="position: absolute; left: 12px; top: 17px; bottom: 17px; width: 7px; background: linear-gradient(270deg, rgba(20,14,10,0.26) 0 1px, #d7c49f 1px, #d7c49f 80%, rgba(255,248,230,0.7));"></span>
+      </div>
+    </div>
+
+    <div data-gutter="" aria-hidden="true" style="position: relative; width: 20px; height: 100%; z-index: 8; background: linear-gradient(90deg, rgba(30,18,8,0.55), rgba(30,18,8,0.9) 45%, rgba(30,18,8,0.55)); background-image: radial-gradient(ellipse 9px 12px at 50% 50%, rgba(0,0,0,0) 42%, #d8d1c3 46%, #8e867a 66%, rgba(0,0,0,0) 72%), linear-gradient(90deg, rgba(30,18,8,0.5), rgba(30,18,8,0.92) 45%, rgba(30,18,8,0.5)); background-size: 20px 58px, 100% 100%; background-repeat: repeat-y, no-repeat;"></div>
+
+    <div data-page="" style="position: relative; width: 850px; height: 100%; overflow: hidden; background: #e5d2b2; background-image: radial-gradient(120% 90% at 80% 0%, rgba(255,246,228,0.5), rgba(0,0,0,0) 62%), linear-gradient(270deg, rgba(255,250,238,0.28), rgba(0,0,0,0) 30%), linear-gradient(90deg, rgba(70,44,20,0.26), rgba(0,0,0,0) 16%); box-shadow: inset 0 0 90px rgba(74,46,20,0.22);">
+      <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5; mix-blend-mode: multiply; background-image: repeating-linear-gradient(0deg, rgba(120,84,42,0.055) 0 1px, rgba(0,0,0,0) 1px 3px), repeating-linear-gradient(90deg, rgba(120,84,42,0.05) 0 1px, rgba(0,0,0,0) 1px 4px); animation: og-grain 9s ease-in-out infinite, og-fibre 90s linear infinite;"></div>
+      <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;">
+        <span style="position: absolute; top: 0; bottom: 0; left: 0; width: 34%; background: linear-gradient(100deg, rgba(255,246,226,0) 0%, rgba(255,249,232,0.85) 45%, rgba(255,246,226,0) 100%); mix-blend-mode: soft-light; animation: og-sweep 19s linear 1.5s infinite;"></span>
+        <span style="position: absolute; top: 0; bottom: 0; left: 0; width: 20%; background: linear-gradient(100deg, rgba(120,80,40,0) 0%, rgba(120,80,40,0.13) 50%, rgba(120,80,40,0) 100%); mix-blend-mode: multiply; animation: og-sweep 27s linear 7s infinite;"></span>
+        <span style="position: absolute; left: -20%; right: -20%; top: 0; height: 44%; background: radial-gradient(60% 100% at 50% 0%, rgba(255,247,226,0.5), rgba(255,247,226,0) 72%); mix-blend-mode: soft-light; animation: og-breathe 13s ease-in-out infinite;"></span>
+      </div>
+      <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 6; overflow: hidden; pointer-events: none;">
+        <span style="position: absolute; left: 14%; top: 66%; width: 3px; height: 3px; border-radius: 50%; background: rgba(90,58,28,0.5); animation: og-drift 17s linear 0s infinite;"></span>
+        <span style="position: absolute; left: 29%; top: 82%; width: 2px; height: 2px; border-radius: 50%; background: rgba(90,58,28,0.45); animation: og-drift 23s linear 2.5s infinite;"></span>
+        <span style="position: absolute; left: 44%; top: 58%; width: 4px; height: 4px; border-radius: 50%; background: rgba(255,246,224,0.7); animation: og-drift 19s linear 4s infinite;"></span>
+        <span style="position: absolute; left: 62%; top: 88%; width: 2px; height: 2px; border-radius: 50%; background: rgba(90,58,28,0.48); animation: og-drift 25s linear 1.2s infinite;"></span>
+        <span style="position: absolute; left: 78%; top: 71%; width: 3px; height: 3px; border-radius: 50%; background: rgba(255,246,224,0.65); animation: og-drift 21s linear 6s infinite;"></span>
+        <span style="position: absolute; left: 90%; top: 92%; width: 2px; height: 2px; border-radius: 50%; background: rgba(90,58,28,0.4); animation: og-drift 29s linear 9.5s infinite;"></span>
+      </div>
+      <div data-roller="" aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 0; width: 30%; z-index: 3; pointer-events: none; opacity: 0; background: linear-gradient(96deg, rgba(52,30,10,0) 0%, rgba(52,30,10,0.16) 42%, rgba(52,30,10,0.2) 55%, rgba(52,30,10,0) 100%); mix-blend-mode: multiply;"></div>
+      <span data-fold aria-hidden="true" style="position: absolute; right: 0; bottom: 0; width: 46px; height: 46px; z-index: 7; background: linear-gradient(135deg, rgba(0,0,0,0) 49%, rgba(120,84,42,0.35) 50%, #f0e3c7 52%); box-shadow: -3px -3px 8px rgba(60,34,14,0.14); transition: width 0.5s cubic-bezier(0.16,1,0.3,1), height 0.5s cubic-bezier(0.16,1,0.3,1);"></span>
+
+      <div style="position: absolute; left: 74px; right: 56px; top: 30px; bottom: 30px; z-index: 4; display: flex; flex-direction: column;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 12px; letter-spacing: 0.24em; color: #241a15; white-space: nowrap;">
+          <span>ON THE RECORD</span>
+          <span>{{ d.company }}</span>
+        </div>
+        <div data-rule aria-hidden="true" style="margin-top: 10px; height: 2px; background: rgba(28,20,16,0.6); transform-origin: right;"></div>
+
+        <sc-if value="{{ hasFigure }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top: 26px;">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px;">
+            <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10.5px; letter-spacing: 0.2em; color: #4d0f18; background: rgba(109,18,32,0.12); box-shadow: inset 2px 0 0 #6d1220; padding: 3px 7px 3px 8px;">FIGURE 01 · SCROLL-DRIVEN 3D ASSEMBLY</p>
+            <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 10px; letter-spacing: 0.16em; color: rgba(40,26,18,0.7); white-space: nowrap;">CAD_ASSEMBLY_01</p>
+          </div>
+          <div data-figure style="margin-top: 12px; display: flex; gap: 12px; align-items: stretch;">
+            <figure data-plate style="margin: 0; flex: 1; min-width: 0; border: 1px solid rgba(28,20,16,0.6); background: #d9cbb0; overflow: hidden;">
+              <img src="/assets/essdi-assembly-start.png" alt="Pattern pieces suspended around the 3D mannequin" style="display: block; width: 100%; height: 168px; object-fit: cover; object-position: 52% 40%; filter: saturate(0.86) contrast(1.03);">
+              <figcaption style="padding: 6px 9px; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 9.5px; letter-spacing: 0.16em; color: rgba(40,26,18,0.8); border-top: 1px solid rgba(28,20,16,0.35);">PATTERN ALIGNMENT · 00:00</figcaption>
+            </figure>
+            <span aria-hidden="true" style="align-self: center; font-family: 'Oswald', sans-serif; font-size: 22px; color: #6d1220; animation: og-arrow 3.4s ease-in-out infinite;">→</span>
+            <figure data-plate style="margin: 0; flex: 1; min-width: 0; border: 1px solid rgba(28,20,16,0.6); background: #d9cbb0; overflow: hidden;">
+              <img src="/assets/essdi-assembly-end.png" alt="The assembled garment draped on the mannequin" style="display: block; width: 100%; height: 168px; object-fit: cover; object-position: 50% 32%; filter: saturate(0.86) contrast(1.03);">
+              <figcaption style="padding: 6px 9px; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 9.5px; letter-spacing: 0.16em; color: rgba(40,26,18,0.8); border-top: 1px solid rgba(28,20,16,0.35);">FINISHED GARMENT · 09:13</figcaption>
+            </figure>
+          </div>
+          <p style="margin: 10px 0 0; font-family: 'EB Garamond', serif; font-style: italic; font-size: 15.5px; line-height: 1.34; color: rgba(40,26,18,0.9);">A 3D mannequin built for the ESSDi site: pattern pieces float in space and assemble themselves onto the form as the visitor scrolls.</p>
+        </div>
+        </sc-if>
+        <div data-poster style="position: relative; margin-top: 14px; padding: 15px 20px 13px; overflow: hidden; background: linear-gradient(155deg, #1d1511, #2a1c14 55%, #17110d); border: 1px solid rgba(109,18,32,0.7); box-shadow: 0 10px 26px rgba(30,16,8,0.35), inset 0 0 40px rgba(109,18,32,0.28);">
+          <span aria-hidden="true" style="position: absolute; left: -10%; top: -40%; width: 46%; height: 180%; border-radius: 50%; background: radial-gradient(circle, rgba(214,74,40,0.55), rgba(214,74,40,0) 68%); filter: blur(14px); animation: og-glow 11s ease-in-out infinite;"></span>
+          <span aria-hidden="true" style="position: absolute; right: -6%; bottom: -60%; width: 40%; height: 190%; border-radius: 50%; background: radial-gradient(circle, rgba(255,168,74,0.4), rgba(255,168,74,0) 68%); filter: blur(16px); animation: og-glow 14s ease-in-out 2s infinite reverse;"></span>
+          <span aria-hidden="true" style="position: absolute; inset: -20%; opacity: 0.5; background-image: radial-gradient(rgba(255,226,190,0.16) 1px, rgba(0,0,0,0) 1.6px), radial-gradient(rgba(214,74,40,0.14) 1px, rgba(0,0,0,0) 1.6px); background-size: 7px 7px, 7px 7px; background-position: 0 0, 3px 4px; animation: og-fibre 120s linear infinite;"></span>
+          <span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 0; width: 34%; background: linear-gradient(96deg, rgba(255,236,208,0) 0%, rgba(255,236,208,0.13) 45%, rgba(255,236,208,0.16) 56%, rgba(255,236,208,0) 100%); animation: og-roller 9s linear 2s infinite;"></span>
+          <p style="position: relative; margin: 0 0 12px; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 9.5px; letter-spacing: 0.26em; color: rgba(255,206,150,0.8);">BY THE NUMBERS</p>
+          <div style="position: relative; display: flex; gap: 18px;">
+            <sc-for list="{{ results }}" as="m" hint-placeholder-count="3">
+              <div data-mark style="flex: 1; min-width: 0;">
+                <p style="margin: 0; font-family: 'Anton', sans-serif; font-size: 38px; line-height: 0.92; color: #ffe6c6; white-space: nowrap; text-shadow: 0 1px 0 rgba(0,0,0,0.4), 0 0 18px rgba(255,178,110,0.22);">{{ m.value }}</p>
+                <p style="margin: 7px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.13em; line-height: 1.3; color: rgba(255,222,186,0.68);">{{ m.label }}</p>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div data-card style="margin-top: 24px; position: relative; border: 1px solid rgba(28,20,16,0.6); background: rgba(255,248,230,0.38); padding: 16px 20px 16px; overflow: hidden;">
+          <span data-card-wash aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(120deg, rgba(109,18,32,0.11), rgba(109,18,32,0.01) 60%); transform: scaleX(0); transform-origin: left; transition: transform 0.55s cubic-bezier(0.16,1,0.3,1);"></span>
+          <p data-head style="position: relative; margin: 0; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 0.02em; color: #4d0f18;">{{ d.featureTitle }}</p>
+          <p style="position: relative; margin: 10px 0 0; font-family: 'EB Garamond', serif; font-size: 16.5px; line-height: 1.38; color: #241a15; text-wrap: pretty;">{{ d.featureBody }}</p>
+        </div>
+
+        <div style="margin-top: 24px; display: flex; gap: 16px;">
+          <span aria-hidden="true" style="flex: none; width: 3px; background: #6d1220;"></span>
+          <p data-quote style="margin: 0; font-family: 'EB Garamond', serif; font-style: italic; font-size: 25px; line-height: 1.26; color: #6d1220; text-wrap: pretty;">{{ d.quote }}</p>
+        </div>
+
+        <p style="margin: 26px 0 0; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10.5px; letter-spacing: 0.2em; color: #4d0f18; background: rgba(109,18,32,0.12); box-shadow: inset 2px 0 0 #6d1220; padding: 3px 7px 3px 8px; align-self: flex-start;">STACK ON THIS POSTING</p>
+        <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px;">
+          <sc-for list="{{ tech }}" as="tc" hint-placeholder-count="6">
+            <span data-chip style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 11.5px; letter-spacing: 0.12em; color: #241a15; border: 1px solid rgba(28,20,16,0.5); background: rgba(255,248,230,0.5); padding: 6px 10px; white-space: nowrap;">{{ tc.t }}</span>
+          </sc-for>
+        </div>
+
+        <div style="flex: 1;"></div>
+        <div data-next onClick="{{ nextEntry }}" style="display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 10px 18px; border: 1px solid rgba(28,20,16,0.6); background: rgba(255,248,230,0.4); cursor: pointer;">
+          <span style="display: flex; align-items: baseline; gap: 14px;">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10.5px; letter-spacing: 0.2em; color: #4d0f18; background: rgba(109,18,32,0.12); box-shadow: inset 2px 0 0 #6d1220; padding: 3px 7px 3px 8px; white-space: nowrap;">NEXT ENTRY</span>
+            <span style="font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.02em; color: #4d0f18;">{{ nextLabel }}</span>
+          </span>
+          <span aria-hidden="true" style="font-family: 'Oswald', sans-serif; font-size: 26px; color: #4d0f18; animation: og-arrow 3.4s ease-in-out infinite;">→</span>
+        </div>
+        <p style="margin: 8px 0 0; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 11px; letter-spacing: 0.2em; color: rgba(40,26,18,0.8);">{{ d.folioR }}</p>
+      </div>
+
+      <div data-pagestack-r="" aria-hidden="true" style="position: absolute; right: 0; top: 0; bottom: 0; width: 26px; z-index: 6; pointer-events: none;">
+        <span style="position: absolute; right: 0px; top: 5px; bottom: 5px; width: 7px; background: linear-gradient(90deg, rgba(20,14,10,0.3) 0 1px, #efe2c6 1px, #efe2c6 78%, rgba(255,248,230,0.9));"></span>
+        <span style="position: absolute; right: 6px; top: 11px; bottom: 11px; width: 7px; background: linear-gradient(90deg, rgba(20,14,10,0.28) 0 1px, #e4d4b4 1px, #e4d4b4 80%, rgba(255,248,230,0.8));"></span>
+        <span style="position: absolute; right: 12px; top: 17px; bottom: 17px; width: 7px; background: linear-gradient(90deg, rgba(20,14,10,0.26) 0 1px, #d7c49f 1px, #d7c49f 80%, rgba(255,248,230,0.7));"></span>
+      </div>
+    </div>
+
+    <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 9; background: linear-gradient(90deg, rgba(40,24,10,0.18) 0%, rgba(0,0,0,0) 7%, rgba(0,0,0,0) 93%, rgba(40,24,10,0.18) 100%);"></div>
+  </div>
+  </sc-if>
+
+  <div aria-hidden="true" style="position: fixed; inset: 0; pointer-events: none; z-index: 9; overflow: hidden;">
+    <span style="position: absolute; left: 22%; top: 78%; width: 3px; height: 3px; border-radius: 50%; background: rgba(109,18,32,0.35); animation: og-drift 17s linear infinite;"></span>
+    <span style="position: absolute; left: 38%; top: 88%; width: 2px; height: 2px; border-radius: 50%; background: rgba(40,26,18,0.35); animation: og-drift 23s linear 3s infinite;"></span>
+    <span style="position: absolute; left: 61%; top: 82%; width: 2.5px; height: 2.5px; border-radius: 50%; background: rgba(109,18,32,0.3); animation: og-drift 20s linear 7s infinite;"></span>
+    <span style="position: absolute; left: 74%; top: 92%; width: 2px; height: 2px; border-radius: 50%; background: rgba(40,26,18,0.3); animation: og-drift 26s linear 11s infinite;"></span>
+    <span style="position: absolute; left: 49%; top: 70%; width: 2px; height: 2px; border-radius: 50%; background: rgba(109,18,32,0.25); animation: og-drift 30s linear 15s infinite;"></span>
+  </div>
+</div>
+
+
+  <template id="__bundler_thumbnail" data-bg-color="#efe6d2">
+    <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1200" height="800" fill="#efe6d2"></rect>
+      <text x="600" y="440" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="300" fill="#6d1220">02</text>
+      <text x="600" y="530" text-anchor="middle" font-family="monospace" font-size="46" letter-spacing="18" fill="#241a15">FIELD NOTES</text>
+    </svg>
+  </template>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;cursorSize&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:30,&quot;min&quot;:18,&quot;max&quot;:54,&quot;step&quot;:2,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Cursor&quot;},&quot;loupeSize&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:72,&quot;min&quot;:44,&quot;max&quot;:150,&quot;step&quot;:4,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Cursor&quot;},&quot;showLoupe&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Cursor&quot;},&quot;halftoneStrength&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.4,&quot;min&quot;:0,&quot;max&quot;:0.8,&quot;step&quot;:0.05,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Paper&quot;},&quot;spreadTilt&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:2.4,&quot;min&quot;:0,&quot;max&quot;:8,&quot;step&quot;:0.2,&quot;unit&quot;:&quot;deg&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Paper&quot;},&quot;pressRun&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Paper&quot;},&quot;timelineMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Timeline&quot;},&quot;timelineSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1.7,&quot;min&quot;:0.6,&quot;max&quot;:4,&quot;step&quot;:0.1,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Timeline&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    const root = this.el || document;
+    if (window.PageTurn) { window.PageTurn.wire(root); window.PageTurn.arrive(root); }
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const spread = root.querySelector('[data-spread]');
+    const P = this.props || {};
+    // cursorSize is no longer read here: the crosshair is one size for the whole issue,
+    // set in /pointer-hub.js, so a per-chapter override would break that consistency
+    const loupeBase = P.loupeSize ?? 72;
+    const showLoupe = P.showLoupe ?? true;
+    const halftone = P.halftoneStrength ?? 0.4;
+    const tiltMax = P.spreadTilt ?? 2.4;
+    const wantPress = P.pressRun ?? true;
+
+    // the open spread is a fixed object: scale it into the window
+    const fit = () => {
+      const sp = root.querySelector('[data-spread]');
+      if (!sp) return;
+      sp.style.transform = window.SheetFit.scale(1796, 1010);
+    };
+    fit();
+    this._fit = fit;
+    window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+    // rules draw, timeline marks rise, quote rules open
+    const rules = Array.from(root.querySelectorAll('[data-rule], [data-quote-rule]'));
+    const marks = Array.from(root.querySelectorAll('[data-mark]'));
+    if (!reduced) {
+      rules.forEach((r, i) => {
+        r.style.transform = 'scaleX(0)';
+        r.style.transition = 'transform 0.9s cubic-bezier(0.16,1,0.3,1) ' + (0.15 + i * 0.06) + 's';
+      });
+      marks.forEach((m, i) => {
+        m.style.opacity = '0';
+        m.style.transform = 'translateY(16px)';
+        m.style.transition = 'opacity 0.6s ease ' + (0.6 + i * 0.09) + 's, transform 0.7s cubic-bezier(0.16,1,0.3,1) ' + (0.6 + i * 0.09) + 's';
+      });
+      requestAnimationFrame(() => {
+        rules.forEach((r) => { r.style.transform = 'scaleX(1)'; });
+        marks.forEach((m) => { m.style.opacity = '1'; m.style.transform = 'none'; });
+      });
+    }
+
+    // headlines wet and spread under the cursor, then dry back
+    root.querySelectorAll('[data-head]').forEach((el) => {
+      el.style.transition = 'filter 0.28s ease, text-shadow 0.28s ease';
+      el.addEventListener('pointerenter', () => {
+        el.style.filter = 'blur(0.7px)';
+        el.style.textShadow = '0 0 7px rgba(109,18,32,0.42), 0 0 1.5px rgba(109,18,32,0.55)';
+      });
+      el.addEventListener('pointerleave', () => {
+        el.style.transition = 'filter 0.9s cubic-bezier(0.16,1,0.3,1), text-shadow 0.9s cubic-bezier(0.16,1,0.3,1)';
+        el.style.filter = 'blur(0)';
+        el.style.textShadow = 'none';
+      });
+    });
+
+    // press run across both pages
+    const rollers = Array.from(root.querySelectorAll('[data-roller]'));
+    const pressRun = () => {
+      rollers.forEach((r) => {
+        r.style.animation = 'none';
+        void r.offsetWidth;
+        r.style.animation = 'og-roller 3.4s linear both';
+      });
+      this._press = setTimeout(pressRun, 19000 + Math.random() * 5000);
+    };
+    if (!reduced && wantPress) this._press = setTimeout(pressRun, 6000);
+
+    // the spread tips toward the cursor; light, loupe and halftone follow it
+    // certificates: each row washes with ink on hover
+    root.querySelectorAll('[data-cert]').forEach((row) => {
+      const wash = row.querySelector('[data-cert-wash]');
+      row.addEventListener('pointerenter', () => { if (wash) wash.style.transform = 'scaleX(1)'; });
+      row.addEventListener('pointerleave', () => { if (wash) wash.style.transform = 'scaleX(0)'; });
+    });
+
+    root.querySelectorAll('[data-award]').forEach((row) => {
+      const wash = row.querySelector('[data-award-wash]');
+      row.addEventListener('pointerenter', () => { if (wash) wash.style.transform = 'scaleX(1)'; });
+      row.addEventListener('pointerleave', () => { if (wash) wash.style.transform = 'scaleX(0)'; });
+    });
+
+    // the timeline keeps running: the rule fills and each year takes its turn
+    const progress = root.querySelector('[data-progress]');
+    const tlMarks = Array.from(root.querySelectorAll('[data-mark]'));
+    if (!reduced && (P.timelineMotion ?? true) && progress && tlMarks.length) {
+      const span = (P.timelineSpeed ?? 1.7) * 1000;
+      progress.style.transition = 'transform ' + ((span * tlMarks.length) / 1000) + 's linear';
+      const dots = tlMarks.map((m) => m.querySelector('span[aria-hidden]'));
+      const years = tlMarks.map((m) => m.querySelector('p'));
+      dots.forEach((d) => { if (d) d.style.transition = 'transform 0.5s cubic-bezier(0.16,1,0.3,1), box-shadow 0.5s ease'; });
+      years.forEach((y) => { if (y) y.style.transition = 'color 0.5s ease, transform 0.5s cubic-bezier(0.16,1,0.3,1)'; });
+      let i = 0;
+      const step = () => {
+        dots.forEach((d, k) => {
+          if (!d) return;
+          const on = k === i;
+          d.style.transform = on ? 'scale(1.9)' : 'scale(1)';
+          d.style.boxShadow = on ? '0 0 0 4px rgba(109,18,32,0.18)' : 'none';
+        });
+        years.forEach((y, k) => {
+          if (!y) return;
+          y.style.color = k === i ? '#4d0f18' : '#6d1220';
+          y.style.transform = k === i ? 'translateY(-2px)' : 'none';
+        });
+        i = (i + 1) % tlMarks.length;
+        if (i === 0) {
+          progress.style.transition = 'transform 0.5s ease';
+          progress.style.transform = 'scaleX(0)';
+          setTimeout(() => {
+            progress.style.transition = 'transform ' + ((span * tlMarks.length) / 1000) + 's linear';
+            progress.style.transform = 'scaleX(1)';
+          }, 520);
+        }
+        this._tl = setTimeout(step, span);
+      };
+      requestAnimationFrame(() => { progress.style.transform = 'scaleX(1)'; });
+      this._tl = setTimeout(step, 900);
+    }
+
+    /* The crosshair AND the light that travels with it — spotlight, loupe, halftone and
+       the warm layer — all belong to /pointer-hub.js. Every chapter built its own copy
+       before this, with its own opacities, its own follow speed and its own rAF loop, and
+       the colophon had no rig at all; that is what made this page's cursor read as a
+       different cursor. One call, identical everywhere, nothing page-specific left. */
+    this._hub = window.PointerHub.init({ root });
+
+    const ease = 'cubic-bezier(0.16,1,0.3,1)';
+    const on = (el, enter, leave) => {
+      el.addEventListener('pointerenter', enter);
+      el.addEventListener('pointerleave', leave);
+    };
+
+    // off-hours tiles: the plate lifts and the glyph swells
+    root.querySelectorAll('[data-hobby]').forEach((tile, i) => {
+      const box = tile.firstElementChild;
+      const svg = tile.querySelector('svg');
+      const cap = tile.lastElementChild;
+      if (!box) return;
+      box.style.transition = 'transform 0.42s ' + ease + ', border-color 0.3s ease, background 0.3s ease, box-shadow 0.42s ' + ease;
+      if (svg) svg.style.transition = 'transform 0.5s ' + ease;
+      if (cap) cap.style.transition = 'color 0.3s ease, letter-spacing 0.4s ' + ease;
+      on(tile, () => {
+        box.style.transform = 'translateY(-4px)';
+        box.style.borderColor = 'rgba(109,18,32,0.85)';
+        box.style.background = 'rgba(109,18,32,0.08)';
+        box.style.boxShadow = '0 6px 12px rgba(60,34,14,0.18)';
+        if (svg) svg.style.transform = 'scale(1.16) rotate(' + (i % 2 ? -4 : 4) + 'deg)';
+        if (cap) { cap.style.color = '#6d1220'; cap.style.letterSpacing = '0.16em'; }
+      }, () => {
+        box.style.transform = '';
+        box.style.borderColor = '';
+        box.style.background = '';
+        box.style.boxShadow = '';
+        if (svg) svg.style.transform = '';
+        if (cap) { cap.style.color = ''; cap.style.letterSpacing = ''; }
+      });
+    });
+
+    // award + certificate rows: the whole line steps in behind its ink wash
+    root.querySelectorAll('[data-award], [data-cert]').forEach((row) => {
+      const kids = [...row.children].filter((c) => !c.hasAttribute('aria-hidden'));
+      kids.forEach((c) => { c.style.transition = 'transform 0.4s ' + ease + ', color 0.3s ease'; });
+      const mark = row.querySelector('svg');
+      if (mark) mark.style.transition = 'transform 0.5s ' + ease;
+      on(row, () => {
+        kids.forEach((c, j) => { c.style.transform = 'translateX(' + (5 - j) + 'px)'; });
+        if (mark) mark.style.transform = 'scale(1.14)';
+      }, () => {
+        kids.forEach((c) => { c.style.transform = ''; });
+        if (mark) mark.style.transform = '';
+      });
+    });
+
+    // the four fact columns: value slides and reddens, label bar thickens
+    const facts = [...root.querySelectorAll('div')].find((d) => d.style.gridTemplateColumns === 'repeat(4, 1fr)');
+    if (facts) [...facts.children].forEach((cell) => {
+      const label = cell.firstElementChild;
+      const val = cell.lastElementChild;
+      if (!label || !val) return;
+      label.style.transition = 'box-shadow 0.35s ' + ease + ', background 0.3s ease';
+      val.style.transition = 'transform 0.42s ' + ease + ', color 0.3s ease';
+      on(cell, () => {
+        label.style.boxShadow = 'inset 5px 0 0 #6d1220';
+        label.style.background = 'rgba(109,18,32,0.2)';
+        val.style.transform = 'translateX(4px)';
+        val.style.color = '#6d1220';
+      }, () => {
+        label.style.boxShadow = '';
+        label.style.background = '';
+        val.style.transform = '';
+        val.style.color = '';
+      });
+    });
+
+    // the awards seal turns slowly, and speeds up under the cursor
+    const burst = root.querySelector('[data-burst]');
+    if (burst && !reduced) {
+      const star = burst.firstElementChild;
+      if (star) {
+        star.style.animation = 'og-spin 48s linear infinite';
+        on(burst, () => { star.style.animationDuration = '6s'; }, () => { star.style.animationDuration = '48s'; });
+      }
+    }
+
+    // the pipeline plate lifts off the sheet
+    const plate = root.querySelector('svg[viewBox="0 0 378 196"]');
+    if (plate && plate.parentElement) {
+      const frame = plate.parentElement;
+      frame.style.transition = 'transform 0.5s ' + ease + ', box-shadow 0.5s ' + ease + ', border-color 0.3s ease';
+      on(frame, () => {
+        frame.style.transform = 'translateY(-3px)';
+        frame.style.boxShadow = '0 10px 22px rgba(60,34,14,0.2)';
+        frame.style.borderColor = 'rgba(109,18,32,0.75)';
+      }, () => {
+        frame.style.transform = '';
+        frame.style.boxShadow = '';
+        frame.style.borderColor = '';
+      });
+    }
+
+    // timeline marks pick up their year
+    root.querySelectorAll('[data-mark]').forEach((m) => {
+      m.style.transition = 'transform 0.42s ' + ease;
+      on(m, () => { m.style.transform = 'translateY(-3px)'; }, () => { m.style.transform = ''; });
+    });
+
+    // dossier cards lift off the sheet and take ink
+    root.querySelectorAll('[data-card]').forEach((c) => {
+      const wash = c.querySelector('[data-card-wash]');
+      c.style.transition = 'transform 0.5s ' + ease + ', box-shadow 0.5s ' + ease + ', border-color 0.3s ease';
+      on(c, () => {
+        c.style.transform = 'translateY(-4px)';
+        c.style.boxShadow = '0 12px 26px rgba(60,34,14,0.2)';
+        c.style.borderColor = 'rgba(109,18,32,0.8)';
+        if (wash) wash.style.transform = 'scaleX(1)';
+      }, () => {
+        c.style.transform = '';
+        c.style.boxShadow = '';
+        c.style.borderColor = '';
+        if (wash) wash.style.transform = 'scaleX(0)';
+      });
+    });
+
+    root.querySelectorAll('[data-chip]').forEach((ch) => {
+      ch.style.transition = 'transform 0.35s ' + ease + ', background 0.3s ease, border-color 0.3s ease, color 0.3s ease';
+      on(ch, () => {
+        ch.style.transform = 'translateY(-2px)';
+        ch.style.background = 'rgba(109,18,32,0.14)';
+        ch.style.borderColor = 'rgba(109,18,32,0.8)';
+        ch.style.color = '#4d0f18';
+      }, () => {
+        ch.style.transform = '';
+        ch.style.background = '';
+        ch.style.borderColor = '';
+        ch.style.color = '';
+      });
+    });
+
+    // the warm layer's hover response is the hub's now, driven off the same delegated
+    // hover state as the crosshair's swell, so it lights on every target on every chapter
+    this._setOver = () => {};
+    root.querySelectorAll('[data-head], [data-card], [data-chip], [data-mark], [data-next], [data-quote]').forEach((el) => el.setAttribute('data-w', ''));
+    this.wire();
+  }
+
+  componentDidUpdate() { this.wire(); if (window.PageTurn) window.PageTurn.wire(this.el || document); }
+
+  wire() {
+    const root = this.el || document;
+    const ease = 'cubic-bezier(0.16,1,0.3,1)';
+    const on = (el, a, b) => { el.addEventListener('pointerenter', a); el.addEventListener('pointerleave', b); };
+    const setOver = this._setOver || (() => {});
+
+    root.querySelectorAll('[data-head]:not([data-w])').forEach((el) => {
+      el.style.transition = 'filter 0.28s ease, text-shadow 0.28s ease';
+      on(el, () => {
+        el.style.filter = 'blur(0.7px)';
+        el.style.textShadow = '0 0 7px rgba(109,18,32,0.42), 0 0 1.5px rgba(109,18,32,0.55)';
+      }, () => {
+        el.style.transition = 'filter 0.9s ' + ease + ', text-shadow 0.9s ' + ease;
+        el.style.filter = 'blur(0)';
+        el.style.textShadow = 'none';
+      });
+    });
+
+    root.querySelectorAll('[data-card]:not([data-w])').forEach((c) => {
+      const wash = c.querySelector('[data-card-wash]');
+      c.style.transition = 'transform 0.5s ' + ease + ', box-shadow 0.5s ' + ease + ', border-color 0.3s ease';
+      on(c, () => {
+        c.style.transform = 'translateY(-4px)';
+        c.style.boxShadow = '0 12px 26px rgba(60,34,14,0.2)';
+        c.style.borderColor = 'rgba(109,18,32,0.8)';
+        if (wash) wash.style.transform = 'scaleX(1)';
+      }, () => {
+        c.style.transform = '';
+        c.style.boxShadow = '';
+        c.style.borderColor = '';
+        if (wash) wash.style.transform = 'scaleX(0)';
+      });
+    });
+
+    root.querySelectorAll('[data-chip]:not([data-w])').forEach((ch) => {
+      ch.style.transition = 'transform 0.35s ' + ease + ', background 0.3s ease, border-color 0.3s ease, color 0.3s ease';
+      on(ch, () => {
+        ch.style.transform = 'translateY(-2px)';
+        ch.style.background = 'rgba(109,18,32,0.14)';
+        ch.style.borderColor = 'rgba(109,18,32,0.8)';
+        ch.style.color = '#4d0f18';
+      }, () => {
+        ch.style.transform = '';
+        ch.style.background = '';
+        ch.style.borderColor = '';
+        ch.style.color = '';
+      });
+    });
+
+    root.querySelectorAll('[data-mark]:not([data-w])').forEach((m) => {
+      m.style.transition = 'transform 0.42s ' + ease;
+      on(m, () => { m.style.transform = 'translateY(-3px)'; }, () => { m.style.transform = ''; });
+    });
+
+    root.querySelectorAll('[data-head]:not([data-w]), [data-card]:not([data-w]), [data-chip]:not([data-w]), [data-mark]:not([data-w]), [data-next]:not([data-w]), [data-quote]:not([data-w])').forEach((tg) => {
+      on(tg, () => setOver(true), () => setOver(false));
+      tg.setAttribute('data-w', '');
+    });
+
+    root.querySelectorAll('[data-rule]').forEach((r, i) => {
+      if (r.getAttribute('data-w') !== null) return;
+      r.setAttribute('data-w', '');
+      r.style.transform = 'scaleX(0)';
+      r.style.transition = 'transform 0.9s ' + ease + ' ' + (0.08 + i * 0.05) + 's';
+      setTimeout(() => { r.style.transform = 'scaleX(1)'; }, 30);
+    });
+
+    // staggered reveal: entries and recommendation blocks rise into place
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reveals = [...root.querySelectorAll('[data-reveal]:not([data-r])')];
+    reveals.forEach((el, i) => {
+      el.setAttribute('data-r', '');
+      if (reduced) return;
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(18px)';
+      el.style.transition = 'opacity 0.7s ease ' + (0.18 + i * 0.11) + 's, transform 0.85s ' + ease + ' ' + (0.18 + i * 0.11) + 's';
+      setTimeout(() => { el.style.opacity = '1'; el.style.transform = 'none'; }, 30);
+    });
+
+    // index entries: the number steps out, the open-story rule draws
+    root.querySelectorAll('[data-card][onclick], [data-card][data-reveal]').forEach((c) => {
+      if (c.getAttribute('data-e') !== null) return;
+      c.setAttribute('data-e', '');
+      const num = c.querySelector('p[data-head]');
+      const cue = c.querySelector('[data-next]');
+      const line = cue ? cue.querySelector('span[aria-hidden]') : null;
+      const arrow = cue ? cue.lastElementChild : null;
+      if (num) num.style.transition = 'transform 0.5s ' + ease + ', color 0.35s ease';
+      if (line) line.style.transition = 'width 0.45s ' + ease;
+      if (arrow) arrow.style.transition = 'transform 0.45s ' + ease;
+      on(c, () => {
+        if (num) { num.style.transform = 'translateX(6px)'; num.style.color = '#4d0f18'; }
+        if (line) line.style.width = '58px';
+        if (arrow) arrow.style.transform = 'translateX(6px)';
+      }, () => {
+        if (num) { num.style.transform = ''; num.style.color = ''; }
+        if (line) line.style.width = '';
+        if (arrow) arrow.style.transform = '';
+      });
+    });
+
+    // the LinkedIn mark inks up
+    root.querySelectorAll('a[data-next]:not([data-e])').forEach((a) => {
+      a.setAttribute('data-e', '');
+      a.style.transition = 'background 0.3s ease, color 0.3s ease, transform 0.4s ' + ease + ', border-color 0.3s ease';
+      on(a, () => {
+        a.style.background = '#6d1220';
+        a.style.color = '#f2e5cb';
+        a.style.borderColor = '#6d1220';
+        a.style.transform = 'translateY(-2px)';
+      }, () => {
+        a.style.background = '';
+        a.style.color = '';
+        a.style.borderColor = '';
+        a.style.transform = '';
+      });
+    });
+
+    // the assembly plates lift, and the finished frame comes forward
+    root.querySelectorAll('[data-plate]:not([data-e])').forEach((p) => {
+      p.setAttribute('data-e', '');
+      const img = p.querySelector('img');
+      p.style.transition = 'transform 0.5s ' + ease + ', box-shadow 0.5s ' + ease + ', border-color 0.3s ease';
+      if (img) img.style.transition = 'transform 0.9s ' + ease + ', filter 0.5s ease';
+      on(p, () => {
+        p.style.transform = 'translateY(-4px)';
+        p.style.boxShadow = '0 12px 24px rgba(60,34,14,0.22)';
+        p.style.borderColor = 'rgba(109,18,32,0.8)';
+        if (img) { img.style.transform = 'scale(1.06)'; img.style.filter = 'saturate(1) contrast(1.05)'; }
+      }, () => {
+        p.style.transform = '';
+        p.style.boxShadow = '';
+        p.style.borderColor = '';
+        if (img) { img.style.transform = ''; img.style.filter = ''; }
+      });
+    });
+
+    // a new spread arrives like a turned page: out of focus, then sharp
+    const sp = root.querySelector('[data-spread]:not([data-s])');
+    if (sp) sp.setAttribute('data-s', '');
+    if (sp && !reduced && !this._turning) {
+      // the drop shadow itself now lives in the base CSS as a box-shadow (cheaper, same
+      // look on a fully opaque sheet); this only needs to animate the focus blur, or the
+      // two would stack and double the shadow
+      sp.style.opacity = '0';
+      sp.style.filter = 'blur(4px)';
+      setTimeout(() => {
+        sp.style.transition = 'opacity 0.5s ease, filter 0.75s ' + ease;
+        sp.style.opacity = '1';
+        sp.style.filter = 'blur(0)';
+      }, 30);
+    }
+
+    // metric numbers set like type: they rise out of the ink and sharpen
+    root.querySelectorAll('[data-poster] [data-mark]:not([data-c])').forEach((m, i) => {
+      m.setAttribute('data-c', '');
+      const p = m.querySelector('p');
+      if (!p || reduced) return;
+      p.style.opacity = '0';
+      p.style.transform = 'translateY(10px)';
+      p.style.filter = 'blur(3px)';
+      p.style.transition = 'opacity 0.6s ease ' + (0.3 + i * 0.14) + 's, transform 0.8s ' + ease + ' ' + (0.3 + i * 0.14) + 's, filter 0.7s ease ' + (0.3 + i * 0.14) + 's';
+      setTimeout(() => { p.style.opacity = '1'; p.style.transform = 'none'; p.style.filter = 'blur(0)'; }, 30);
+    });
+
+    // section labels take ink under the cursor
+    root.querySelectorAll('p:not([data-l])').forEach((p) => {
+      if (!/inset 2px 0 0/.test(p.getAttribute('style') || '')) return;
+      p.setAttribute('data-l', '');
+      const bs0 = p.style.boxShadow;
+      const bg0 = p.style.background;
+      p.style.transition = 'box-shadow 0.4s ' + ease + ', background 0.35s ease';
+      on(p, () => {
+        p.style.boxShadow = 'inset 6px 0 0 #6d1220';
+        p.style.background = 'rgba(109,18,32,0.2)';
+      }, () => {
+        p.style.boxShadow = bs0;
+        p.style.background = bg0;
+      });
+    });
+
+    // the numbers poster brightens and tilts a little toward the cursor
+    const poster = root.querySelector('[data-poster]:not([data-e])');
+    if (poster) {
+      poster.setAttribute('data-e', '');
+      poster.style.transition = 'transform 0.45s ' + ease + ', box-shadow 0.45s ease, filter 0.45s ease';
+      poster.addEventListener('pointermove', (e) => {
+        const r = poster.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        poster.style.transform = 'perspective(900px) rotateY(' + (x * 5) + 'deg) rotateX(' + (-y * 4) + 'deg) translateY(-3px)';
+        poster.style.filter = 'brightness(1.14) saturate(1.1)';
+        poster.style.boxShadow = '0 16px 34px rgba(30,16,8,0.45), inset 0 0 60px rgba(109,18,32,0.4)';
+      });
+      poster.addEventListener('pointerleave', () => {
+        poster.style.transform = '';
+        poster.style.filter = '';
+        poster.style.boxShadow = '';
+      });
+    }
+
+    // the dog-ear lifts when you reach for it
+    const fold = root.querySelector('[data-fold]:not([data-e])');
+    if (fold) {
+      fold.setAttribute('data-e', '');
+      on(fold, () => { fold.style.width = '86px'; fold.style.height = '86px'; }, () => { fold.style.width = ''; fold.style.height = ''; });
+    }
+
+    // the stamp settles under the cursor
+    const stamp = root.querySelector('[data-stamp]:not([data-e])');
+    if (stamp) {
+      stamp.setAttribute('data-e', '');
+      stamp.style.transition = 'transform 0.5s ' + ease;
+    }
+
+    if (this._fit) this._fit();
+  }
+
+  componentWillUnmount() {
+    if (this._fit) window.removeEventListener('resize', this._fit);
+    if (this._rescale) window.removeEventListener('resize', this._rescale);
+    // the hub owns the crosshair, its listeners and the hidden system cursor
+    if (this._hub) this._hub.destroy();
+    if (this._raf) cancelAnimationFrame(this._raf);
+    clearTimeout(this._press); clearTimeout(this._idleT); clearTimeout(this._tl); clearTimeout(this._turnT);
+  }
+
+  state = { view: 'index' };
+
+  entries() {
+    return [
+      {
+        slug: 'essdi-lead', no: '01', treatment: 'FIELD REPORT',
+        company: 'ESSDi Infotech Corporation', role: 'LEAD SOFTWARE ENGINEER — REMOTE',
+        dates: 'NOV 2025 — PRESENT', place: 'Gothenburg, Sweden',
+        headline: 'Leads a team of five associate software engineers.',
+        intro: 'The newest chapter is also the widest. At ESSDi Infotech, Dharanya designs and develops a React.js and TypeScript web application for an early-stage startup, applying modern fullstack practice across both sides of the wire — while carrying the delivery of the final product herself.',
+        resp: [
+          'Designing and developing a React.js / TypeScript / JavaScript web application for an early-stage startup.',
+          'Applying modern fullstack practices across frontend and backend.',
+          'Translating feature requirements from stakeholders into actionable engineering tasks.',
+          'Managing Git and GitHub version control: branching, pull requests and code review.',
+          'Owning end-to-end delivery of the final product.'
+        ],
+        achv: [
+          'Leading a team of 5 associate software engineers.',
+          'Established the branching, review and delivery workflow the team runs on.'
+        ],
+        results: [
+          { value: '5', label: 'ENGINEERS LED' },
+          { value: '1', label: 'PRODUCT OWNED END TO END' },
+          { value: 'REMOTE', label: 'DISTRIBUTED DELIVERY' }
+        ],
+        tech: ['React.js', 'TypeScript', 'JavaScript', 'Git', 'GitHub'],
+        featureTitle: 'The delivery loop',
+        featureBody: 'Requirements arrive as conversation. They leave as tickets, branches, reviewed pull requests and a released build. Owning both ends of that loop is the job.',
+        quote: 'Coding the future of fashion, one feature at a time.'
+      },
+      {
+        slug: 'optum-software-engineer', no: '02', treatment: 'TECHNICAL FEATURE',
+        company: 'Optum Global Solutions', role: 'SOFTWARE ENGINEER',
+        dates: 'OCT 2023 — NOV 2025', place: 'India',
+        headline: 'Event-driven renewal pipeline: from frequent failures to a 98%+ batch success rate.',
+        intro: 'SAMx Renewal is a large-scale healthcare insurance renewal platform built on React.js, Node.js, TypeScript and MongoDB. Dharanya led fullstack design, development and maintenance of features across it, and independently owned the pipeline that replaced its manual monthly process.',
+        resp: [
+          'Led fullstack design, development and maintenance of SAMx Renewal features.',
+          'Owned production reliability for her modules with Jenkins CI/CD, Kubernetes (Lens) and Kafka.',
+          'Engaged across the full lifecycle: requirements, architecture, deployment, validation, post-release monitoring.',
+          'Collaborated with team leads, managers and business stakeholders to move groups through the renewal lifecycle.'
+        ],
+        achv: [
+          'Independently owned an event-driven Assumed Renewal API pipeline replacing a manual monthly process for ~10,000 insurance groups, connecting multiple internal systems end to end.',
+          'Designed and shipped the Solaris Statistics dashboard for brokers and non-technical stakeholders.',
+          'Mentored and trained 4 junior engineers within a 12-person Agile team through onboarding, pair programming and code review.'
+        ],
+        results: [
+          { value: '98%+', label: 'BATCH RUN SUCCESS RATE' },
+          { value: '~10,000', label: 'GROUPS RENEWED MONTHLY' },
+          { value: '4', label: 'JUNIORS MENTORED' }
+        ],
+        tech: ['React.js', 'Node.js', 'TypeScript', 'MongoDB', 'Kafka', 'Kubernetes (Lens)', 'Jenkins'],
+        featureTitle: 'Solaris Statistics',
+        featureBody: 'A visual analytics tool used by brokers, business stakeholders and other non-technical users to track real-time renewal status across the ~10,000 insurance groups onboarded per month. The renewal lifecycle, finally readable at a glance.',
+        quote: 'A manual monthly ritual for ten thousand groups, replaced by events.'
+      },
+      {
+        slug: 'optum-associate', no: '03', treatment: 'PRODUCT DELIVERY JOURNAL',
+        company: 'Optum Global Solutions', role: 'ASSOCIATE SOFTWARE ENGINEER',
+        dates: 'JUL 2022 — SEP 2023', place: 'India',
+        headline: 'Built the operational dashboards that gave engineering and business a shared view.',
+        intro: 'The apprenticeship years, spent inside the same platform from the other end. Fullstack features on SAMx Renewal with React.js, Node.js and MongoDB, contributing across UI components, backend services and integrations — and learning to ship in a regulated, fast-moving Agile environment.',
+        resp: [
+          'Built fullstack features for SAMx Renewal using React.js, Node.js and MongoDB.',
+          'Contributed across UI components, backend services and integrations.',
+          'Supported release validation, deployments and incident triage with Git, Jenkins and Kubernetes.',
+          'Delivered well-tested code through pair programming and code review.'
+        ],
+        achv: [
+          'Developed operational dashboards that improved visibility into system performance, renewal activity and integration health.',
+          'Became a dependable pair of hands for release validation and incident triage.'
+        ],
+        results: [
+          { value: '3', label: 'DASHBOARDS FOR OPS VISIBILITY' },
+          { value: 'AGILE', label: 'FAST-PACED DELIVERY CADENCE' },
+          { value: '2022', label: 'WHERE THE PLATFORM STORY STARTS' }
+        ],
+        tech: ['React.js', 'Node.js', 'MongoDB', 'Git', 'Jenkins', 'Kubernetes'],
+        featureTitle: 'Visibility first',
+        featureBody: 'Dashboards for system performance, renewal activity and integration health — built so engineering and business stakeholders could argue from the same numbers.',
+        quote: 'You cannot fix what nobody can see.'
+      }
+    ];
+  }
+
+  go(view) {
+    if (this._turning || view === this.state.view) return;
+    const list = this.entries();
+    const cur = list.findIndex((e) => e.slug === this.state.view);
+    const nxt = list.findIndex((e) => e.slug === view);
+    // leaving the index turns forward; returning to it turns back
+    const dir = nxt < 0 ? -1 : (cur < 0 ? 1 : (nxt > cur ? 1 : -1));
+    this.turnPage(view, dir);
+  }
+
+  // a real leaf: the outer half lifts off the spine, arcs over, and lands as the next page
+  turnPage(view, dir) {
+    const root = this.el || document;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sp = root.querySelector('[data-spread]');
+    const pages = sp ? sp.querySelectorAll('[data-page]') : [];
+    if (reduced || !sp || pages.length < 2 || !window.Element.prototype.animate) { this.setState({ view }); return; }
+
+    const oldL = pages[0].cloneNode(true);
+    const oldR = pages[1].cloneNode(true);
+    this._turning = true;
+
+    this.setState({ view }, () => requestAnimationFrame(() => {
+      const nsp = root.querySelector('[data-spread]');
+      const np = nsp ? nsp.querySelectorAll('[data-page]') : [];
+      if (!np.length) { this._turning = false; return; }
+      const newL = np[0].cloneNode(true);
+      const newR = np[1].cloneNode(true);
+      // the turn is staged at exactly the fit of the sheet it lifts off, stretch included
+      const scale = window.SheetFit.scale(1796, 1010);
+      /* Same geometry as page-turn.js: two printed pages with a blank paper margin
+         outside each. Every offset below is measured from these, so the staged turn is
+         the exact size and shape of the sheet it lifts off. */
+      const PAGE_W = 850, PAGE_H = 1010, EDGE = 48, SHEET_W = EDGE * 2 + PAGE_W * 2;
+      const pageX = (i) => EDGE + i * PAGE_W;
+
+      const el = (css, parent) => { const d = document.createElement('div'); d.style.cssText = css; if (parent) parent.appendChild(d); return d; };
+      // the turn happens on bare paper: keep only the decorative layers, drop every piece of content
+      // the outgoing pages keep their content through the turn; anything new stays bare paper until it lands
+      const dress = (n, keep) => {
+        n.style.width = PAGE_W + 'px'; n.style.height = PAGE_H + 'px'; n.style.flex = 'none';
+        if (!keep) Array.from(n.children).forEach((c) => {
+          if (c.getAttribute('aria-hidden') !== 'true' || (c.textContent || '').trim() !== '') c.remove();
+        });
+        return n;
+      };
+
+      const ov = el('position:fixed;inset:0;z-index:60;pointer-events:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 100% at 50% 0%, #241a13, #100c09 70%);perspective:2400px;perspective-origin:50% 46%;');
+      // no filter on a preserve-3d element — it flattens the scene and both leaf faces show through
+      const stage = el('position:relative;width:' + SHEET_W + 'px;height:' + PAGE_H + 'px;flex:none;transform:' + scale + ';transform-style:preserve-3d;', ov);
+      el('position:absolute;left:0;top:0;width:' + SHEET_W + 'px;height:' + PAGE_H + 'px;box-shadow:0 42px 60px rgba(0,0,0,0.6);background:#0f0b08;', stage);
+      // the blank paper either side of the printed pages
+      [[0, 90], [EDGE + PAGE_W * 2, 270]].forEach(([x, deg]) => {
+        el('position:absolute;top:0;left:' + x + 'px;width:' + EDGE + 'px;height:' + PAGE_H + 'px;background:#e5d2b2;background-image:linear-gradient(' + deg + 'deg, rgba(70,44,20,0.2), rgba(0,0,0,0) 60%);', stage);
+      });
+
+      const fwd = dir > 0;
+      // the half that stays put, and the half revealed underneath the moving leaf
+      const stayNode = fwd ? oldL : oldR;
+      const underNode = fwd ? newR : newL;
+      // the stationary half is already the NEW page underneath; the old one only sits on top until the leaf covers it
+      const stayBase = el('position:absolute;top:0;left:' + pageX(fwd ? 0 : 1) + 'px;width:' + PAGE_W + 'px;height:' + PAGE_H + 'px;overflow:hidden;', stage);
+      stayBase.appendChild(dress(fwd ? np[0].cloneNode(true) : np[1].cloneNode(true)));
+      const stay = el('position:absolute;top:0;left:' + pageX(fwd ? 0 : 1) + 'px;width:' + PAGE_W + 'px;height:' + PAGE_H + 'px;overflow:hidden;', stage);
+      const under = el('position:absolute;top:0;left:' + pageX(fwd ? 1 : 0) + 'px;width:' + PAGE_W + 'px;height:' + PAGE_H + 'px;overflow:hidden;', stage);
+      stay.appendChild(dress(stayNode, true));
+      stay.animate([{ opacity: 1 }, { opacity: 1, offset: 0.5 }, { opacity: 0, offset: 0.72 }, { opacity: 0 }], { duration: 1180, easing: 'linear', fill: 'forwards' });
+      // the page the leaf lifts away from is already printed, as it would be in a book
+      under.appendChild(dress(underNode));
+      // the page below sits in the leaf's shadow until it clears
+      const cast = el('position:absolute;inset:0;pointer-events:none;background:linear-gradient(' + (fwd ? '90deg' : '270deg') + ', rgba(18,11,5,0.7), rgba(18,11,5,0.12) 62%, rgba(18,11,5,0) 100%);', under);
+
+      const leaf = el('position:absolute;top:0;left:' + pageX(fwd ? 1 : 0) + 'px;width:' + PAGE_W + 'px;height:' + PAGE_H + 'px;transform-style:preserve-3d;transform-origin:' + (fwd ? 'left' : 'right') + ' center;will-change:transform;', stage);
+      const face = (node, back, keep) => {
+        const f = el('position:absolute;inset:0;overflow:hidden;isolation:isolate;background:#e5d2b2;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(' + (back ? 180 : 0) + 'deg) translateZ(' + (back ? -0.6 : 0.6) + 'px);box-shadow:0 0 0 1px rgba(60,40,20,0.25), 0 18px 40px rgba(0,0,0,0.34);', leaf);
+        f.appendChild(dress(node, keep));
+        const shade = el('position:absolute;inset:0;pointer-events:none;background:linear-gradient(' + (back ? (fwd ? '270deg' : '90deg') : (fwd ? '90deg' : '270deg')) + ', rgba(24,15,7,0.75), rgba(24,15,7,0.05) 70%);opacity:0;', f);
+        return { f: f, shade: shade };
+      };
+      const front = face(fwd ? oldR : oldL, false, true);
+      const back = face(fwd ? newL : newR, true);
+      const frontShade = front.shade, backShade = back.shade;
+      back.f.style.opacity = '0';
+      // only ever one face on screen: hard cut as the leaf passes upright
+      front.f.animate([{ opacity: 1 }, { opacity: 1, offset: 0.5 }, { opacity: 0, offset: 0.505 }, { opacity: 0 }], { duration: 1180, easing: 'linear', fill: 'forwards' });
+      back.f.animate([{ opacity: 0 }, { opacity: 0, offset: 0.5 }, { opacity: 1, offset: 0.505 }, { opacity: 1 }], { duration: 1180, easing: 'linear', fill: 'forwards' });
+
+      // a soft spine shadow that swells as the leaf stands upright
+      const spine = el('position:absolute;top:0;left:' + (pageX(1) - (fwd ? 90 : 0)) + 'px;width:180px;height:' + PAGE_H + 'px;pointer-events:none;background:radial-gradient(60% 100% at 50% 50%, rgba(15,9,4,0.55), rgba(15,9,4,0));opacity:0;', stage);
+
+      document.body.appendChild(ov);
+
+      // hold the landing spread's content back so it can set itself one block at a time
+      const blocks = [];
+      nsp.querySelectorAll('[data-page]').forEach((pg) => {
+        Array.from(pg.children).forEach((c) => {
+          if (c.getAttribute('aria-hidden') === 'true') return;
+          const kids = Array.from(c.children).filter((k) => k.getAttribute('aria-hidden') !== 'true');
+          if (kids.length > 1 && (c.textContent || '').trim().length > 40) kids.forEach((k) => blocks.push(k));
+          else blocks.push(c);
+        });
+      });
+      blocks.forEach((b) => { b.style.opacity = '0'; });
+
+      // settle the live spread to its plain fit NOW, behind the overlay, so nothing shifts on landing
+      if (this._fit) this._fit();
+
+      const D = 1180;
+      const ease = 'cubic-bezier(0.62, 0.02, 0.24, 1)';
+      const s = fwd ? -1 : 1;
+      const a = leaf.animate([
+        { transform: 'rotateY(0deg) translateZ(0px)' },
+        { transform: 'rotateY(' + (s * 32) + 'deg) translateZ(14px) scaleY(1.004)', offset: 0.22 },
+        { transform: 'rotateY(' + (s * 92) + 'deg) translateZ(30px) scaleY(1.008)', offset: 0.52 },
+        { transform: 'rotateY(' + (s * 152) + 'deg) translateZ(12px) scaleY(1.003)', offset: 0.82 },
+        { transform: 'rotateY(' + (s * 180) + 'deg) translateZ(0px)' }
+      ], { duration: D, easing: ease, fill: 'forwards' });
+      frontShade.animate([{ opacity: 0 }, { opacity: 0.16, offset: 0.2 }, { opacity: 0.9 }], { duration: D, easing: ease, fill: 'forwards' });
+      backShade.animate([{ opacity: 0.95 }, { opacity: 0.5, offset: 0.6 }, { opacity: 0 }], { duration: D, easing: ease, fill: 'forwards' });
+      cast.animate([{ opacity: 0.95 }, { opacity: 0.7, offset: 0.45 }, { opacity: 0 }], { duration: D * 0.92, easing: 'ease-out', fill: 'forwards' });
+      spine.animate([{ opacity: 0.15 }, { opacity: 0.65, offset: 0.5 }, { opacity: 0 }], { duration: D, easing: ease, fill: 'forwards' });
+
+
+      const done = () => {
+        if (ov._out) return;
+        ov._out = true;
+        // the landed spread sets itself: block by block, ink rising into focus
+        blocks.forEach((b, i) => {
+          b.style.opacity = '';
+          b.animate([
+            { opacity: 0, transform: 'translateY(15px)', filter: 'blur(5px)' },
+            { opacity: 1, transform: 'none', filter: 'blur(0)' }
+          ], { duration: 620, delay: 60 + i * 52, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)', fill: 'backwards' });
+        });
+        ov.style.transition = 'opacity 0.24s linear';
+        requestAnimationFrame(() => { ov.style.opacity = '0'; });
+        const sp2 = root.querySelector('[data-spread]');
+        // let the cursor tilt ease back in rather than snap the moment the overlay clears
+        if (sp2) { sp2.style.transition = 'transform 0.6s cubic-bezier(0.22,0.61,0.36,1)'; setTimeout(() => { sp2.style.transition = ''; }, 700); }
+        setTimeout(() => { ov.remove(); this._turning = false; }, 240);
+      };
+      if (a.finished && a.finished.then) a.finished.then(done, done); else a.onfinish = done;
+      this._turnT = setTimeout(() => { if (this._turning) done(); }, D + 400);
+    }));
+  }
+
+  renderVals() {
+    const list = this.entries();
+    const i = list.findIndex((e) => e.slug === this.state.view);
+    const d = i >= 0 ? list[i] : null;
+    const nx = d ? list[(i + 1) % list.length] : null;
+    return {
+      isIndex: i < 0,
+      isDetail: i >= 0,
+      hasFigure: !!d && d.slug === 'essdi-lead',
+      d: d ? Object.assign({}, d, {
+        initial: d.intro.slice(0, 1),
+        introRest: d.intro.slice(1),
+        folioL: String(6 + i * 2 + 2).padStart(2, '0'),
+        folioR: String(6 + i * 2 + 3).padStart(2, '0')
+      }) : {},
+      resp: d ? d.resp.map((t) => ({ t })) : [],
+      achv: d ? d.achv.map((t) => ({ t })) : [],
+      results: d ? d.results : [],
+      tech: d ? d.tech.map((t) => ({ t })) : [],
+      nextLabel: nx ? nx.no + ' ' + nx.role : '',
+      nextEntry: () => this.go(nx ? nx.slug : 'index'),
+      back: () => this.go('index'),
+      openEssdi: () => this.go('essdi-lead'),
+      openOptumSe: () => this.go('optum-software-engineer'),
+      openOptumAssoc: () => this.go('optum-associate')
+    };
+  }
+}
+</script>
+</body>
+</html>

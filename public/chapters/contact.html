@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/support.js"></script>
+<script src="/sheet-fit.js"></script>
+<script src="/pointer-hub.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Oswald:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;display=swap">
+<style>
+  html, body { margin: 0; padding: 0; background: #17110d; overflow: hidden; }
+  * { box-sizing: border-box; }
+  a { color: #6d1220; text-decoration: none; }
+  a:hover { color: #14100e; }
+  input, textarea { font: inherit; color: inherit; }
+  input::placeholder, textarea::placeholder { color: rgba(40,26,18,0.42); }
+  @keyframes og-fibre { from { background-position: 0 0, 0 0 } to { background-position: 0 240px, 180px 0 } }
+  @keyframes og-grain { 0%, 100% { background-position: 0 0, 0 0; opacity: 0.5 } 50% { background-position: 3px 2px, 2px 3px; opacity: 0.62 } }
+  @keyframes og-sweep { from { transform: translateX(-40%) } to { transform: translateX(620%) } }
+  @keyframes og-drift { 0% { transform: translate(0,0); opacity: 0 } 12% { opacity: 0.8 } 88% { opacity: 0.5 } 100% { transform: translate(46px,-150px); opacity: 0 } }
+  @keyframes og-breathe { 0%, 100% { opacity: 0.5 } 50% { opacity: 1 } }
+  @keyframes og-ink { 0%, 100% { filter: blur(0) } 50% { filter: blur(0.45px) } }
+  @keyframes og-arrow { 0%, 100% { transform: translateX(0) } 50% { transform: translateX(7px) } }
+  @keyframes lb-stamp { 0%, 100% { transform: rotate(-9deg) scale(1) } 50% { transform: rotate(-9deg) scale(1.04) } }
+  @keyframes lb-cursor { 0%, 45% { opacity: 1 } 46%, 100% { opacity: 0 } }
+  @keyframes lb-thread { to { stroke-dashoffset: -22 } }
+</style>
+<script src="/page-turn.js"></script>
+</helmet>
+
+<div data-fitwrap="" style="position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(120% 100% at 50% 0%, #241a13, #100c09 70%);">
+
+  <div data-spread="" style="position: relative; width: 1796px; height: 1010px; padding: 0 48px; flex: none; transform-origin: center center; display: flex; background: #e5d2b2; background-image: linear-gradient(90deg, rgba(70,44,20,0.2), rgba(0,0,0,0) 3.2%), linear-gradient(270deg, rgba(70,44,20,0.2), rgba(0,0,0,0) 3.2%); box-shadow: inset 0 0 90px rgba(74,46,20,0.2), 0 42px 60px rgba(0,0,0,0.6); will-change: transform;">
+
+    <div data-page="" style="position: relative; width: 850px; height: 100%; overflow: hidden; background: #e5d2b2; background-image: radial-gradient(120% 90% at 20% 0%, rgba(255,246,228,0.55), rgba(0,0,0,0) 62%), linear-gradient(90deg, rgba(255,250,238,0.3), rgba(0,0,0,0) 30%), linear-gradient(270deg, rgba(70,44,20,0.26), rgba(0,0,0,0) 16%); box-shadow: inset 0 0 90px rgba(74,46,20,0.22);">
+      <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5; mix-blend-mode: multiply; background-image: repeating-linear-gradient(0deg, rgba(120,84,42,0.055) 0 1px, rgba(0,0,0,0) 1px 3px), repeating-linear-gradient(90deg, rgba(120,84,42,0.05) 0 1px, rgba(0,0,0,0) 1px 4px); animation: og-grain 9s ease-in-out infinite, og-fibre 90s linear infinite;"></div>
+      <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;">
+        <span style="position: absolute; top: 0; bottom: 0; left: 0; width: 34%; background: linear-gradient(100deg, rgba(255,246,226,0) 0%, rgba(255,249,232,0.85) 45%, rgba(255,246,226,0) 100%); mix-blend-mode: soft-light; animation: og-sweep 19s linear 1.5s infinite;"></span>
+        <span style="position: absolute; left: -20%; right: -20%; top: 0; height: 44%; background: radial-gradient(60% 100% at 50% 0%, rgba(255,247,226,0.5), rgba(255,247,226,0) 72%); mix-blend-mode: soft-light; animation: og-breathe 13s ease-in-out infinite;"></span>
+      </div>
+      <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 6; overflow: hidden; pointer-events: none;">
+        <span style="position: absolute; left: 22%; top: 74%; width: 3px; height: 3px; border-radius: 50%; background: rgba(90,58,28,0.5); animation: og-drift 17s linear 0s infinite;"></span>
+        <span style="position: absolute; left: 58%; top: 86%; width: 2px; height: 2px; border-radius: 50%; background: rgba(90,58,28,0.45); animation: og-drift 23s linear 2.5s infinite;"></span>
+        <span style="position: absolute; left: 80%; top: 68%; width: 4px; height: 4px; border-radius: 50%; background: rgba(255,246,224,0.7); animation: og-drift 19s linear 4s infinite;"></span>
+      </div>
+
+      <div style="position: absolute; left: 56px; right: 74px; top: 30px; display: flex; align-items: baseline; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 12px; letter-spacing: 0.24em; color: #241a15; white-space: nowrap; z-index: 4;">
+        <span>14</span>
+        <span>THE ENGINEERING EDITION · CHAPTER 05</span>
+      </div>
+      <div data-rule="" aria-hidden="true" style="position: absolute; left: 56px; right: 74px; top: 52px; height: 2px; background: rgba(28,20,16,0.6); transform-origin: left; z-index: 4;"></div>
+
+      <div style="position: absolute; left: 56px; right: 74px; top: 74px; z-index: 4;">
+        <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 12px; letter-spacing: 0.22em; color: #6d1220;">CHAPTER 05 · LETTERS TO THE EDITOR</p>
+        <h1 data-head="" style="margin: 10px 0 0; width: 900px; font-family: 'Anton', sans-serif; font-size: 148px; line-height: 0.86; color: #6d1220; white-space: nowrap; transform: scaleX(0.78); transform-origin: left top; text-shadow: 0 1px 0 rgba(255,240,215,0.35); animation: og-ink 11s ease-in-out 2s infinite;">LET'S BUILD</h1>
+        <p style="margin: 18px 0 0; width: 700px; font-family: 'EB Garamond', serif; font-size: 19px; line-height: 1.42; color: #241a15; text-wrap: pretty;">If you are building something that has to work on the first of the month — a platform, a pipeline, an interface people depend on — write in. Roles, collaborations and interesting problems all welcome.</p>
+      </div>
+
+      <div data-rule="" aria-hidden="true" style="position: absolute; left: 56px; right: 74px; top: 350px; height: 1px; background: rgba(28,20,16,0.45); transform-origin: right; z-index: 4;"></div>
+      <div data-quote="" style="position: absolute; left: 56px; right: 74px; top: 366px; display: flex; gap: 16px; z-index: 4;">
+        <span aria-hidden="true" style="flex: none; width: 3px; background: #6d1220;"></span>
+        <p style="margin: 0; font-family: 'EB Garamond', serif; font-style: italic; font-size: 30px; line-height: 1.16; color: #6d1220;">Always learning. Always building.</p>
+      </div>
+      <div data-rule="" aria-hidden="true" style="position: absolute; left: 56px; right: 74px; top: 434px; height: 1px; background: rgba(28,20,16,0.45); transform-origin: left; z-index: 4;"></div>
+
+      <div style="position: absolute; left: 56px; right: 74px; top: 462px; bottom: 148px; z-index: 4; display: flex; flex-direction: column; justify-content: space-between;">
+
+        <div data-line="" style="display: flex; align-items: baseline; gap: 20px;">
+          <span style="flex: none; width: 148px; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10px; letter-spacing: 0.24em; color: rgba(40,26,18,0.72);">EMAIL</span>
+          <a href="mailto:dharanyathiyagarajan@gmail.com" style="font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 25px; letter-spacing: 0.01em; color: #14100e; border-bottom: 2px solid rgba(109,18,32,0.6); padding-bottom: 2px;">dharanyathiyagarajan@gmail.com</a>
+        </div>
+
+        <div data-line="" style="display: flex; align-items: baseline; gap: 20px;">
+          <span style="flex: none; width: 148px; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10px; letter-spacing: 0.24em; color: rgba(40,26,18,0.72);">TELEPHONE</span>
+          <a href="tel:+46764596458" style="font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 25px; letter-spacing: 0.01em; color: #14100e;">+46 764596458</a>
+        </div>
+
+        <div data-line="" style="display: flex; align-items: baseline; gap: 20px;">
+          <span style="flex: none; width: 148px; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10px; letter-spacing: 0.24em; color: rgba(40,26,18,0.72);">LINKEDIN</span>
+          <a href="https://linkedin.com/in/dharanyathiyagarajan" target="_blank" rel="noopener" style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 16px; letter-spacing: 0.06em; color: #241a15; border-bottom: 1px solid rgba(109,18,32,0.5); padding-bottom: 2px;">linkedin.com/in/dharanyathiyagarajan</a>
+        </div>
+
+        <div data-line="" style="display: flex; align-items: baseline; gap: 20px;">
+          <span style="flex: none; width: 148px; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10px; letter-spacing: 0.24em; color: rgba(40,26,18,0.72);">GITHUB</span>
+          <a href="https://github.com/dharanyathiyagu2000" target="_blank" rel="noopener" style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 16px; letter-spacing: 0.06em; color: #241a15; border-bottom: 1px solid rgba(109,18,32,0.5); padding-bottom: 2px;">github.com/dharanyathiyagu2000</a>
+        </div>
+
+        <div data-line="" style="display: flex; align-items: baseline; gap: 20px;">
+          <span style="flex: none; width: 148px; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10px; letter-spacing: 0.24em; color: rgba(40,26,18,0.72);">LOCATION</span>
+          <span style="font-family: 'EB Garamond', serif; font-size: 19px; line-height: 1.3; color: #241a15;">Gothenburg, Sweden</span>
+        </div>
+
+        <div data-line="" style="display: flex; align-items: baseline; gap: 20px;">
+          <span style="flex: none; width: 148px; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10px; letter-spacing: 0.24em; color: rgba(40,26,18,0.72);">AVAILABILITY</span>
+          <span style="font-family: 'EB Garamond', serif; font-size: 19px; line-height: 1.3; color: #241a15;">Available immediately · Eligible to work in Sweden · No sponsorship required</span>
+        </div>
+
+      </div>
+
+      <a data-next="" href="skills.html" style="position: absolute; left: 56px; right: 74px; bottom: 62px; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 10px 18px; border: 1px solid rgba(28,20,16,0.6); background: rgba(255,248,230,0.4); z-index: 4;" style-hover="background: rgba(109,18,32,0.1);">
+        <span aria-hidden="true" style="font-family: 'Oswald', sans-serif; font-size: 26px; color: #4d0f18; animation: og-arrow 3.4s ease-in-out infinite reverse;">←</span>
+        <span style="display: flex; align-items: baseline; gap: 14px;">
+          <span style="font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: 0.02em; color: #4d0f18; white-space: nowrap;">04 THE TOOLKIT</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10.5px; letter-spacing: 0.2em; color: #4d0f18; background: rgba(109,18,32,0.12); box-shadow: inset 2px 0 0 #6d1220; padding: 3px 7px 3px 8px; display: inline-block; white-space: nowrap;">PREVIOUS CHAPTER</span>
+        </span>
+      </a>
+
+      <div data-rule="" aria-hidden="true" style="position: absolute; left: 56px; right: 74px; bottom: 44px; height: 2px; background: rgba(28,20,16,0.6); transform-origin: left; z-index: 4;"></div>
+      <p style="position: absolute; left: 56px; bottom: 18px; margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: rgba(40,26,18,0.8); z-index: 4;">GOTHENBURG · 2026</p>
+      <a data-next data-cover href="index.html" title="Back to the cover" style="position: absolute; left: 214px; bottom: 12px; z-index: 8; display: flex; align-items: center; gap: 9px; padding: 4px 10px 4px 8px; border: 1px solid rgba(28,20,16,0.5); background: rgba(255,248,230,0.42);">
+        <span aria-hidden="true" style="font-family: 'Oswald', sans-serif; font-size: 15px; line-height: 1; color: #4d0f18;">&#8592;</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 9.5px; letter-spacing: 0.2em; color: #4d0f18; white-space: nowrap;">COVER</span>
+      </a>
+      <span aria-hidden="true" style="position: absolute; left: 46px; top: 700px; z-index: 7; transform: rotate(-90deg); transform-origin: left bottom; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.28em; color: rgba(40,26,18,0.5); white-space: nowrap;">WRITE IN · REPLIES GUARANTEED</span>
+
+      <div data-pagestack-l="" aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 26px; z-index: 6; pointer-events: none;">
+        <span style="position: absolute; left: 0px; top: 5px; bottom: 5px; width: 7px; background: linear-gradient(270deg, rgba(20,14,10,0.3) 0 1px, #efe2c6 1px, #efe2c6 78%, rgba(255,248,230,0.9));"></span>
+        <span style="position: absolute; left: 6px; top: 11px; bottom: 11px; width: 7px; background: linear-gradient(270deg, rgba(20,14,10,0.28) 0 1px, #e4d4b4 1px, #e4d4b4 80%, rgba(255,248,230,0.8));"></span>
+        <span style="position: absolute; left: 12px; top: 17px; bottom: 17px; width: 7px; background: linear-gradient(270deg, rgba(20,14,10,0.26) 0 1px, #d7c49f 1px, #d7c49f 80%, rgba(255,248,230,0.7));"></span>
+      </div>
+    </div>
+
+    <div data-gutter="" aria-hidden="true" style="position: relative; width: 20px; height: 100%; z-index: 8; background: linear-gradient(90deg, rgba(30,18,8,0.55), rgba(30,18,8,0.9) 45%, rgba(30,18,8,0.55)); background-image: radial-gradient(ellipse 9px 12px at 50% 50%, rgba(0,0,0,0) 42%, #d8d1c3 46%, #8e867a 66%, rgba(0,0,0,0) 72%), linear-gradient(90deg, rgba(30,18,8,0.5), rgba(30,18,8,0.92) 45%, rgba(30,18,8,0.5)); background-size: 20px 58px, 100% 100%; background-repeat: repeat-y, no-repeat;"></div>
+
+    <div data-page="" style="position: relative; width: 850px; height: 100%; overflow: hidden; background: #e5d2b2; background-image: radial-gradient(120% 90% at 80% 0%, rgba(255,246,228,0.5), rgba(0,0,0,0) 62%), linear-gradient(270deg, rgba(255,250,238,0.28), rgba(0,0,0,0) 30%), linear-gradient(90deg, rgba(70,44,20,0.26), rgba(0,0,0,0) 16%); box-shadow: inset 0 0 90px rgba(74,46,20,0.22);">
+      <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5; mix-blend-mode: multiply; background-image: repeating-linear-gradient(0deg, rgba(120,84,42,0.055) 0 1px, rgba(0,0,0,0) 1px 3px), repeating-linear-gradient(90deg, rgba(120,84,42,0.05) 0 1px, rgba(0,0,0,0) 1px 4px); animation: og-grain 9s ease-in-out infinite, og-fibre 90s linear infinite;"></div>
+      <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;">
+        <span style="position: absolute; top: 0; bottom: 0; left: 0; width: 34%; background: linear-gradient(100deg, rgba(255,246,226,0) 0%, rgba(255,249,232,0.85) 45%, rgba(255,246,226,0) 100%); mix-blend-mode: soft-light; animation: og-sweep 21s linear 3s infinite;"></span>
+      </div>
+
+      <div style="position: absolute; left: 74px; right: 56px; top: 30px; display: flex; align-items: baseline; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 12px; letter-spacing: 0.24em; color: #241a15; white-space: nowrap; z-index: 4;">
+        <span>THE REPLY SLIP</span>
+        <span>15</span>
+      </div>
+      <div data-rule="" aria-hidden="true" style="position: absolute; left: 74px; right: 56px; top: 52px; height: 2px; background: rgba(28,20,16,0.6); transform-origin: right; z-index: 4;"></div>
+
+      <form data-slip="" onSubmit="{{ send }}" style="position: absolute; left: 74px; right: 56px; top: 84px; bottom: 128px; z-index: 4; border: 2px solid rgba(28,20,16,0.6); background: rgba(255,248,230,0.42); box-shadow: 7px 7px 0 rgba(40,26,18,0.18); padding: 22px 26px 24px; display: flex; flex-direction: column;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; border-bottom: 2px solid rgba(28,20,16,0.6); padding-bottom: 11px;">
+          <p style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 27px; letter-spacing: 0.02em; color: #14100e;">REPLY SLIP</p>
+          <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 9.5px; letter-spacing: 0.22em; color: rgba(40,26,18,0.7);">NO. 01 / 2026</p>
+        </div>
+
+        <svg aria-hidden="true" viewBox="0 0 300 8" width="170" height="8" style="display: block; margin-top: 14px; overflow: visible;">
+          <path d="M0 4h300" stroke="rgba(28,20,16,0.3)" stroke-width="1" fill="none"></path>
+          <path d="M0 4h300" stroke="#6d1220" stroke-width="1.4" fill="none" stroke-dasharray="8 14" style="animation: lb-thread 1.8s linear infinite;"></path>
+        </svg>
+
+        <div data-field="" style="margin-top: 16px;">
+          <label for="lb-name" style="display: block; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 9.5px; letter-spacing: 0.24em; color: rgba(40,26,18,0.72);">YOUR NAME</label>
+          <input id="lb-name" name="name" required placeholder="Full name" style="margin-top: 6px; width: 100%; border: none; border-bottom: 1px solid rgba(28,20,16,0.4); background: transparent; padding: 7px 2px; font-family: 'EB Garamond', serif; font-size: 19px; color: #241a15; outline: none;">
+        </div>
+
+        <div data-field="" style="margin-top: 16px;">
+          <label for="lb-email" style="display: block; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 9.5px; letter-spacing: 0.24em; color: rgba(40,26,18,0.72);">RETURN ADDRESS</label>
+          <input id="lb-email" name="email" type="email" required placeholder="you@company.com" style="margin-top: 6px; width: 100%; border: none; border-bottom: 1px solid rgba(28,20,16,0.4); background: transparent; padding: 7px 2px; font-family: 'EB Garamond', serif; font-size: 19px; color: #241a15; outline: none;">
+        </div>
+
+        <div data-field="" style="margin-top: 16px;">
+          <label for="lb-subject" style="display: block; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 9.5px; letter-spacing: 0.24em; color: rgba(40,26,18,0.72);">SUBJECT</label>
+          <input id="lb-subject" name="subject" placeholder="Role, project or idea" style="margin-top: 6px; width: 100%; border: none; border-bottom: 1px solid rgba(28,20,16,0.4); background: transparent; padding: 7px 2px; font-family: 'EB Garamond', serif; font-size: 19px; color: #241a15; outline: none;">
+        </div>
+
+        <div data-field="" style="margin-top: 16px; flex: 1; display: flex; flex-direction: column; min-height: 0;">
+          <label for="lb-message" style="display: block; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 9.5px; letter-spacing: 0.24em; color: rgba(40,26,18,0.72);">YOUR LETTER</label>
+          <textarea id="lb-message" name="message" required placeholder="Tell me what you are building." style="margin-top: 6px; flex: 1; width: 100%; min-height: 96px; resize: none; border: none; border-bottom: 1px solid rgba(28,20,16,0.4); background: transparent; padding: 7px 2px; font-family: 'EB Garamond', serif; font-size: 19px; line-height: 1.4; color: #241a15; outline: none;"></textarea>
+        </div>
+
+        <button data-post="" type="submit" style="margin-top: 18px; width: 100%; cursor: pointer; border: 2px solid #14100e; background: #6d1220; color: #f5ead1; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: 0.08em; padding: 12px 16px; display: flex; align-items: center; justify-content: center; gap: 12px;" style-hover="background: #14100e;">
+          POST THE LETTER
+          <span aria-hidden="true" style="animation: og-arrow 3.4s ease-in-out infinite;">→</span>
+        </button>
+
+        <p data-status="" aria-live="polite" style="margin: 10px 0 0; min-height: 16px; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10px; letter-spacing: 0.2em; color: #6d1220;"></p>
+      </form>
+
+      <span data-postmark="" aria-hidden="true" style="position: absolute; right: 92px; top: 250px; z-index: 9; opacity: 0; transform: rotate(-9deg) scale(1.6); border: 2.5px solid rgba(109,18,32,0.65); color: rgba(109,18,32,0.8); font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 15px; letter-spacing: 0.24em; padding: 10px 14px; background: rgba(255,248,230,0.35);">POSTED</span>
+
+      <a data-next href="end.html" style="position: absolute; left: 74px; right: 56px; bottom: 118px; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 9px 18px; border: 1px solid rgba(28,20,16,0.6); background: rgba(255,248,230,0.4); z-index: 4;">
+        <span style="display: flex; align-items: baseline; gap: 14px;">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10.5px; letter-spacing: 0.2em; color: #4d0f18; background: rgba(109,18,32,0.12); box-shadow: inset 2px 0 0 #6d1220; padding: 3px 7px 3px 8px; display: inline-block; white-space: nowrap;">CLOSING PAGE</span>
+          <span style="font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: 0.02em; color: #4d0f18; white-space: nowrap;">THANKS FOR READING</span>
+        </span>
+        <span aria-hidden="true" style="font-family: 'Oswald', sans-serif; font-size: 26px; color: #4d0f18; animation: og-arrow 3.4s ease-in-out infinite;">→</span>
+      </a>
+
+      <div data-rule="" aria-hidden="true" style="position: absolute; left: 74px; right: 56px; bottom: 96px; height: 1px; background: rgba(28,20,16,0.45); transform-origin: right; z-index: 4;"></div>
+      <div style="position: absolute; left: 74px; right: 56px; bottom: 48px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; z-index: 4;">
+        <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10px; letter-spacing: 0.2em; color: rgba(40,26,18,0.72);">END OF ISSUE 01 · THE ENGINEERING EDITION</p>
+        <span data-barcode="" aria-hidden="true" style="display: flex; align-items: flex-end; gap: 2px; height: 34px;">
+          <span style="width: 2px; height: 100%; background: #241a15;"></span>
+          <span style="width: 4px; height: 76%; background: #241a15;"></span>
+          <span style="width: 2px; height: 100%; background: #241a15;"></span>
+          <span style="width: 3px; height: 62%; background: #241a15;"></span>
+          <span style="width: 5px; height: 100%; background: #241a15;"></span>
+          <span style="width: 2px; height: 80%; background: #241a15;"></span>
+          <span style="width: 3px; height: 100%; background: #241a15;"></span>
+          <span style="width: 2px; height: 58%; background: #241a15;"></span>
+          <span style="width: 4px; height: 100%; background: #241a15;"></span>
+          <span style="width: 2px; height: 72%; background: #241a15;"></span>
+          <span style="width: 3px; height: 100%; background: #241a15;"></span>
+        </span>
+      </div>
+
+      <div data-rule="" aria-hidden="true" style="position: absolute; left: 74px; right: 56px; bottom: 22px; height: 2px; background: rgba(28,20,16,0.6); transform-origin: left; z-index: 4;"></div>
+      <p style="position: absolute; right: 56px; bottom: 4px; margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: rgba(40,26,18,0.8); white-space: nowrap; z-index: 4;">END OF CHAPTER 05</p>
+      <span data-fold="" aria-hidden="true" style="position: absolute; right: 0; bottom: 0; width: 54px; height: 54px; z-index: 7; background: linear-gradient(135deg, rgba(0,0,0,0) 49%, rgba(120,84,42,0.35) 50%, #f0e3c7 52%); box-shadow: -3px -3px 8px rgba(60,34,14,0.14); transition: width 0.5s cubic-bezier(0.16,1,0.3,1), height 0.5s cubic-bezier(0.16,1,0.3,1);"></span>
+    </div>
+
+  </div>
+</div>
+
+<template id="__bundler_thumbnail" data-bg-color="#efe6d2">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#e5d2b2"></rect>
+    <text x="600" y="380" text-anchor="middle" font-family="Anton, sans-serif" font-size="200" fill="#6d1220">05</text>
+    <text x="600" y="500" text-anchor="middle" font-family="monospace" font-size="44" letter-spacing="14" fill="#241a15">LET'S BUILD</text>
+  </svg>
+</template>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    const root = this.el || document;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const spread = root.querySelector('[data-spread]');
+
+    /* This used to bail on a fine pointer, because the rAF loop below re-wrote the sheet's
+       transform every frame anyway and would have fought it. That loop no longer touches
+       the transform (the per-frame 3D tilt was removed — it was repainting a filtered
+       1796x1010 element 60 times a second for no visible gain), so this is now the ONLY
+       thing that scales the sheet. Bailing here left it at full size, overflowing the
+       window on every desktop. */
+    this._fit = () => {
+      if (!spread) return;
+      spread.style.transform = window.SheetFit.scale(1796, 1010);
+    };
+    this._fit();
+    this._onResize = () => this._fit();
+    window.addEventListener('resize', this._onResize);
+    if (window.PageTurn) { window.PageTurn.wire(root); window.PageTurn.dropCurtain(); }
+
+    // the desk: same lighting rig as the rest of the issue
+    /* The crosshair AND the light that travels with it — spotlight, loupe, halftone and
+       the warm layer — all belong to /pointer-hub.js. Every chapter built its own copy
+       before this, with its own opacities, its own follow speed and its own rAF loop, and
+       the colophon had no rig at all; that is what made this page's cursor read as a
+       different cursor. One call, identical everywhere, nothing page-specific left. */
+    this._hub = window.PointerHub.init({ root });
+
+    if (reduced) return;
+
+    root.querySelectorAll('[data-rule]').forEach((r, i) => {
+      r.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+        { duration: 780, delay: 80 + i * 70, easing: 'cubic-bezier(0.22,0.61,0.36,1)', fill: 'backwards' });
+    });
+    root.querySelectorAll('[data-head], [data-quote], [data-line], [data-slip]').forEach((n, i) => {
+      n.animate([{ opacity: 0, transform: 'translateY(15px)', filter: 'blur(5px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
+        { duration: 660, delay: 140 + i * 76, easing: 'cubic-bezier(0.22,0.61,0.36,1)', fill: 'backwards' });
+    });
+
+    // each contact line rules itself under as the reader passes
+    root.querySelectorAll('[data-line]').forEach((line) => {
+      const key = line.firstElementChild;
+      line.addEventListener('pointerenter', () => {
+        line.style.transition = 'transform 0.4s cubic-bezier(0.16,1,0.3,1)';
+        line.style.transform = 'translateX(9px)';
+        if (key) { key.style.transition = 'color 0.3s ease'; key.style.color = '#6d1220'; }
+      });
+      line.addEventListener('pointerleave', () => {
+        line.style.transform = '';
+        if (key) key.style.color = 'rgba(40,26,18,0.72)';
+      });
+    });
+
+    // the slip: fields ink their rule as they take focus
+    root.querySelectorAll('[data-slip] input, [data-slip] textarea').forEach((f) => {
+      f.addEventListener('focus', () => { f.style.transition = 'border-color 0.3s ease'; f.style.borderBottomColor = '#6d1220'; f.style.borderBottomWidth = '2px'; });
+      f.addEventListener('blur', () => { f.style.borderBottomColor = 'rgba(28,20,16,0.4)'; f.style.borderBottomWidth = '1px'; });
+    });
+
+    const fold = root.querySelector('[data-fold]');
+    if (fold) {
+      const page = fold.parentElement;
+      page.addEventListener('pointermove', (e) => {
+        const r = page.getBoundingClientRect();
+        const near = (e.clientX > r.right - 190) && (e.clientY > r.bottom - 190);
+        fold.style.width = near ? '92px' : '54px';
+        fold.style.height = near ? '92px' : '54px';
+      });
+      page.addEventListener('pointerleave', () => { fold.style.width = '54px'; fold.style.height = '54px'; });
+    }
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('resize', this._onResize);
+    if (this._rescale) window.removeEventListener('resize', this._rescale);
+    // the hub owns the crosshair, its listeners and the hidden system cursor
+    if (this._hub) this._hub.destroy();
+    cancelAnimationFrame(this._raf);
+    clearTimeout(this._idleT);
+  }
+
+  renderVals() {
+    return {
+      // the slip hands the letter to the reader's own mail client
+      send: (e) => {
+        e.preventDefault();
+        const root = this.el || document;
+        const val = (id) => (root.querySelector(id) || {}).value || '';
+        const name = val('#lb-name'), from = val('#lb-email');
+        const subject = val('#lb-subject') || 'Letter from the issue';
+        const body = val('#lb-message') + '\n\n— ' + name + '\n' + from;
+        const status = root.querySelector('[data-status]');
+        const mark = root.querySelector('[data-postmark]');
+
+        if (mark && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          mark.animate([
+            { opacity: 0, transform: 'rotate(-9deg) scale(1.6)' },
+            { opacity: 1, transform: 'rotate(-9deg) scale(0.94)', offset: 0.45 },
+            { opacity: 1, transform: 'rotate(-9deg) scale(1)', offset: 0.6 },
+            { opacity: 0.9, transform: 'rotate(-9deg) scale(1)' }
+          ], { duration: 620, easing: 'cubic-bezier(0.3,1.4,0.5,1)', fill: 'forwards' });
+        }
+        if (status) status.textContent = 'POSTED — YOUR MAIL CLIENT SHOULD BE OPEN';
+
+        window.location.href = 'mailto:dharanyathiyagarajan@gmail.com?subject=' +
+          encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

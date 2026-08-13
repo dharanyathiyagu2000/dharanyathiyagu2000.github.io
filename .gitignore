@@ -1,0 +1,9 @@
+node_modules
+dist
+src/routeTree.gen.ts
+.DS_Store
+.tanstack
+*.local
+.env
+.env.*
+!.env.example
