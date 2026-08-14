@@ -18,6 +18,40 @@
   box-sizing: border-box;
 }
 
+/* The designed edition is a fixed sheet scaled to the window: nothing scrolls, and the
+   chapter documents each assert the same thing in their own <helmet>. */
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* The plain edition is a document, and a document has to scroll. Without this the mobile
+   pages render at full height inside a viewport that refuses to move — the reader sees the
+   masthead and nothing else, with no way to reach the rest.
+
+   Keep this breakpoint in step with NARROW_MAX in src/edition/useIsNarrow.ts. */
+@media (max-width: 899px) {
+  html,
+  body,
+  #root {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  /* Paper on all three, not just body. index.html paints #root dark for the pre-stylesheet
+     frame, and #root wraps the whole edition — left dark it shows as a strip through the
+     first element's top margin, and again below a chapter shorter than the screen. */
+  html,
+  body,
+  #root {
+    background: #f0e7d4;
+  }
+}
+
 a {
   color: #6d1220;
   text-decoration: none;

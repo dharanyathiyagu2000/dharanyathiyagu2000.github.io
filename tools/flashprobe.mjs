@@ -27,7 +27,8 @@ const TOLERANCE = 26; // per-channel; the desk gradient sits just above the flat
    at the top — and sailed straight through, so this probe reported "no dark frames" while
    the reader was plainly seeing one. Anything approaching half the page is a defect. */
 const DARK_FRACTION = 0.4;
-const SETTLE_MS = 3200;
+// Matches tools/accept.mjs: must outlast ChapterHost's 3s patience timeout.
+const SETTLE_MS = 5000;
 
 /* The reported path, by default. It has to run in one session without reloading: the
    failure depends on animation load accumulated across hops and does not reproduce on a
@@ -116,7 +117,9 @@ const run = async () => {
   for (const hop of WALK) {
     marks.push({ at: Date.now() - t0, label: hop.label });
     await page
-      .frameLocator("iframe")
+      // The frame the reader is looking at. During a hand-off two exist as siblings — the
+    // replacement is inserted BEFORE the live one, so the visible frame is the last child.
+    .frameLocator("#chapter-host > iframe:last-of-type")
       .locator(`a[data-next][href="${hop.href}"]`)
       .first()
       .click();

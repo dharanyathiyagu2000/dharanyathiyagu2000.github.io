@@ -32,6 +32,41 @@
   @keyframes mg-arrow-l { 0%, 100% { transform: translateX(0) } 50% { transform: translateX(-7px) } }
   @keyframes mg-wave { 0% { transform: rotate(-8deg) } 100% { transform: rotate(7deg) } }
   @keyframes mg-breathe { 0%, 100% { opacity: 0.55 } 50% { opacity: 1 } }
+
+  /* The contents rows are the cover's only navigation, and at rest they were a number and
+     a title over bare paper — nothing said "press me" until the pointer was already on
+     them, and on a touchscreen nothing said it at all. They now sit on their own tinted
+     plate with a crimson edge and a slow glow, so they read as controls from across the
+     page. The hover treatment still layers on top of this. */
+  [data-chap] {
+    background: rgba(109, 18, 32, 0.05);
+    box-shadow: inset 3px 0 0 #6d1220, 0 0 0 1px rgba(109, 18, 32, 0.22);
+    animation: mg-chapglow 3.8s ease-in-out infinite;
+  }
+  /* Staggered so the column pulses like a run of lights rather than one slab. Keyed on the
+     destination rather than :nth-of-type, because that counts div siblings — not
+     [data-chap] ones — and the five rows are split across two columns, which gave two of
+     them the same delay. */
+  [data-chap][data-href="experience.html"] { animation-delay: 0.4s }
+  [data-chap][data-href="work.html"]       { animation-delay: 0.8s }
+  [data-chap][data-href="skills.html"]     { animation-delay: 1.2s }
+  [data-chap][data-href="contact.html"]    { animation-delay: 1.6s }
+
+  @keyframes mg-chapglow {
+    0%, 100% { box-shadow: inset 3px 0 0 #6d1220, 0 0 0 1px rgba(109,18,32,0.22), 0 0 0 rgba(109,18,32,0) }
+    50%      { box-shadow: inset 3px 0 0 #6d1220, 0 0 0 1px rgba(109,18,32,0.42), 0 0 16px rgba(109,18,32,0.30) }
+  }
+
+  /* The arrow was the affordance and it was nearly invisible at rest. */
+  [data-chap] [data-arrow] {
+    opacity: 0.85;
+    animation: mg-arrow-r 2.6s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-chap] { animation: none }
+    [data-chap] [data-arrow] { animation: none }
+  }
   @keyframes mg-sweep { 0% { transform: translateX(-60%) skewX(-8deg) } 100% { transform: translateX(160%) skewX(-8deg) } }
   @keyframes mg-grain { 0%, 100% { background-position: 0 0, 0 0; opacity: 0.5 } 50% { background-position: 3px 2px, 2px 3px; opacity: 0.62 } }
   @keyframes mg-mote-a { 0% { transform: translate(0, 0); opacity: 0 } 12% { opacity: 0.5 } 88% { opacity: 0.45 } 100% { transform: translate(38px, -190px); opacity: 0 } }
@@ -498,8 +533,87 @@ class Component extends DCLogic {
         hand.style.opacity = '0';
         hand.style.animation = 'none';
       };
-      figCell.addEventListener('pointermove', (e) => { if (this._onHer(e)) raise(); else lower(); });
-      figCell.addEventListener('pointerleave', lower);
+      /* Teaching the wave.
+         A hover-only flourish announces itself only to readers who were already going to
+         hover, so almost nobody found this. She now demonstrates it once, and a tag rides
+         the pointer as it approaches her. Both retire permanently once she has actually
+         been waved at — a hint that keeps reappearing after it has been understood is
+         nagging, and returning to the cover between chapters is normal here.
+
+         Both are gated on `fine` further down: on a touchscreen the desktop cover cannot
+         wave at all (there is no pointermove over the silhouette), and prompting for an
+         impossible gesture is worse than saying nothing. The mobile edition has its own
+         self-waving portrait in src/mobile/Portrait.tsx. */
+      /* Where "she has been waved at" is remembered.
+         The shell window, not sessionStorage. The distinction matters: the shell survives
+         moving between chapters — so coming back to the cover mid-read does not re-prompt
+         — but it dies on a reload, so a genuinely fresh visit gets the demonstration again.
+         sessionStorage got this wrong by surviving reloads too, which meant that once a
+         reader had waved they could never see it again without closing the tab.
+         Falls back to this window when the chapter is opened on its own. */
+      const store = () => {
+        try {
+          return window.parent && window.parent !== window ? window.parent : window;
+        } catch (e) {
+          return window;
+        }
+      };
+      const learnt = () => { try { return !!store().__issueWaveLearnt; } catch (e) { return false; } };
+      const remember = () => { try { store().__issueWaveLearnt = true; } catch (e) {} };
+
+      let tag = null;
+      const showTag = (e) => {
+        if (!fine || learnt()) return;
+        if (!tag) {
+          tag = document.createElement('span');
+          tag.setAttribute('aria-hidden', 'true');
+          /* Built here rather than authored in markup: it is ephemeral chrome, and a
+             text-bearing node among the stage's children is something bare() and the block
+             collectors would then have to reason about during a turn.
+             z-index sits just under PointerHub's 2147483000 so the crosshair stays on top,
+             and pointer-events:none keeps it from ever blocking her. */
+          tag.style.cssText = 'position:fixed;z-index:2147482990;pointer-events:none;' +
+            'padding:5px 9px;background:rgba(255,248,230,0.92);border:1px solid rgba(109,18,32,0.55);' +
+            "box-shadow:2px 2px 0 rgba(40,26,18,0.18);font-family:'IBM Plex Mono',monospace;" +
+            'font-weight:600;font-size:10.5px;letter-spacing:0.2em;color:#6d1220;white-space:nowrap;' +
+            'opacity:0;transition:opacity 0.18s ease;';
+          tag.textContent = 'HOVER — SHE WAVES BACK';
+          document.body.appendChild(tag);
+          this._waveTag = tag; // so componentWillUnmount can take it away again
+        }
+        // Offset clear of the crosshair, and flipped near the right edge so it never
+        // runs off the window.
+        const flip = e.clientX > window.innerWidth - 220;
+        tag.style.left = (e.clientX + (flip ? -206 : 24)) + 'px';
+        tag.style.top = (e.clientY - 34) + 'px';
+        tag.style.opacity = '1';
+      };
+      const hideTag = () => { if (tag) tag.style.opacity = '0'; };
+
+      figCell.addEventListener('pointermove', (e) => {
+        if (this._onHer(e)) {
+          // Discovered. Stop advertising it, now and for the rest of the session.
+          if (!learnt()) remember();
+          clearTimeout(this._demoT);
+          hideTag();
+          raise();
+        } else {
+          lower();
+          showTag(e);
+        }
+      });
+      figCell.addEventListener('pointerleave', () => { lower(); hideTag(); });
+
+      /* One unprompted wave, after the cover's entry has settled (mg-figure runs 0.6s,
+         the staggered columns finish around 1.4s). Cancelled if the reader gets to her
+         first — a scripted wave on top of a real one reads as a glitch. */
+      if (fine && !learnt()) {
+        this._demoT = setTimeout(() => {
+          if (this._waving) return;
+          raise();
+          this._demoT = setTimeout(lower, 2200);
+        }, 2200);
+      }
     }
 
     // the portrait behaves like a lit model: it turns toward the cursor and the light moves with it
@@ -628,6 +742,11 @@ class Component extends DCLogic {
     if (this._hub) this._hub.destroy();
     if (this._raf) cancelAnimationFrame(this._raf);
     clearTimeout(this._blinkTimer); clearTimeout(this._b1); clearTimeout(this._b2); clearTimeout(this._b3);
+    /* The demonstration wave must not fire after the reader has left: leaving starts
+       openCover, and a wave underneath a lifting board is wasted motion. The hint tag is
+       appended to document.body rather than the stage, so it does not leave with it. */
+    clearTimeout(this._demoT);
+    if (this._waveTag && this._waveTag.parentNode) this._waveTag.parentNode.removeChild(this._waveTag);
   }
 
   renderVals() { return {}; }

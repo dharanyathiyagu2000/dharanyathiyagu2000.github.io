@@ -23,7 +23,16 @@ import { mkdirSync } from "node:fs";
 const BASE = process.env.BASE ?? "http://localhost:4173";
 // Not "." — that scattered 1.1MB screenshots across the repo root.
 const OUT = process.env.OUT ?? ".artifacts";
-const SETTLE_MS = 3200;
+/* Must exceed the worst-case hand-off, or this suite fails intermittently on a swap that
+   was going to complete anyway. ChapterHost's PATIENCE_MS is 3000ms and its clock starts
+   when the turn lands — roughly 1.5s after the click — so the last possible retirement is
+   around 4.5s. 5s measures the settled state instead of racing it. */
+const SETTLE_MS = 5000;
+
+/* The frame the reader is looking at. Two exist as siblings during a hand-off, and a bare
+   "iframe" selector is ambiguous then — Playwright rejects it outright. The replacement is
+   inserted BEFORE the live one, so the visible frame is the last child. */
+const LIVE_FRAME = "#chapter-host > iframe:last-of-type";
 
 const inspect = (page) =>
   page.evaluate(() => {
@@ -63,12 +72,15 @@ const report = async (page, label) => {
   return { depth, heading, path, hostFrames };
 };
 
-const hop = async (page, linkText, label) => {
-  await page
-    .frameLocator("iframe")
-    .locator("a[data-next]", { hasText: linkText })
-    .first()
-    .click();
+const hop = async (page, linkText, label, selector) => {
+  /* The cover's chapter entries are NOT anchors — they are div[data-chap][data-href] given
+     role="link" at runtime and wired to PageTurn.openCover (index.html:358-376). So a
+     selector override is needed to exercise the cover paths at all, which is why they went
+     unverified for so long. */
+  const target = selector
+    ? page.frameLocator(LIVE_FRAME).locator(selector)
+    : page.frameLocator(LIVE_FRAME).locator("a[data-next]", { hasText: linkText });
+  await target.first().click();
   await page.waitForTimeout(SETTLE_MS);
   const r = await report(page, label);
   await page.screenshot({ path: `${OUT}/after-${label}.png` });
@@ -107,10 +119,31 @@ const run = async () => {
   results.push(await hop(page, "THE CONTACT SHEET", "skills-to-contact"));
   results.push(await hop(page, "THE TOOLKIT", "contact-to-skills"));
 
+  /* Back must land on the PREVIOUS chapter, not sit still. It used to sit still: the turn
+     only replaceState'd, so the session history never grew. */
   const from = new URL(page.url()).pathname;
   await page.goBack();
   await page.waitForTimeout(SETTLE_MS);
-  results.push(await report(page, `back from ${from}`));
+  const back = await report(page, `back from ${from}`);
+  results.push(back);
+  const backWorked = back.path !== from;
+  console.log(
+    `   back moved: ${backWorked ? `yes, ${from} -> ${back.path}` : `NO — still on ${from}`}`,
+  );
+
+  /* The two cover paths, never measured until now. openCover is the front board lifting;
+     closeCover is it swinging shut over a spread. Both are separate code paths from the
+     leaf turn and neither was covered by any probe. */
+  await page.goto(`${BASE}/`);
+  await page.waitForTimeout(2500);
+  results.push(await report(page, "cover start"));
+  results.push(
+    await hop(page, null, "cover-open-to-skills", '[data-chap][data-href="skills.html"]'),
+  );
+  results.push(await hop(page, "COVER", "cover-close-from-skills"));
+  results.push(
+    await hop(page, null, "cover-open-to-about", '[data-chap][data-href="about.html"]'),
+  );
 
   console.log("");
   const badLinks = await deepLinks(browser);

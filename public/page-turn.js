@@ -337,7 +337,16 @@
           if (n !== r.frame && !n._live && n.parentNode) n.parentNode.removeChild(n);
         });
 
-        try { TOP.history.pushState({ chapter: href }, '', href); } catch (e) {}
+        /* Only when this document owns the address bar. Inside the React shell it does
+           not: TOP is the chapter frame, so this pushed '/chapters/skills.html' onto the
+           FRAME's history — entries that belong to no chapter the reader can see, and that
+           the browser's Back button consumes before it ever reaches the previous chapter.
+           The shell is told by postMessage immediately below and pushes the real route. */
+        try {
+          if (!TOP.parent || TOP.parent === TOP) {
+            TOP.history.pushState({ chapter: href }, '', href);
+          }
+        } catch (e) {}
         /* The shell hosting the issue keeps the address bar in step with the chapter on
            screen. pushState fires no event a parent can hear, so tell it outright —
            otherwise the only way for it to notice is to poll this document's location

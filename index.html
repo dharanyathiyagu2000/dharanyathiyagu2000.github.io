@@ -21,8 +21,13 @@
     <script src="/sheet-fit.js"></script>
     <script src="/pointer-hub.js"></script>
     <script src="/image-slot.js"></script>
+    <!-- Delivery key for the reply slip, shared with the designed edition. -->
+    <script src="/form-config.js"></script>
+    <!-- Pre-stylesheet paint only, so the first frame is dark rather than white. The
+         authoritative rules — including whether the document is allowed to scroll — live in
+         src/styles/paper.css, because that answer differs between the two editions. -->
     <style>
-      html, body, #root { margin: 0; padding: 0; height: 100%; background: #17110d; overflow: hidden; }
+      html, body, #root { margin: 0; padding: 0; background: #17110d; }
     </style>
   </head>
   <body>

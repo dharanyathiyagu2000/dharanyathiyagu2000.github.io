@@ -33,6 +33,8 @@
   @keyframes lb-thread { to { stroke-dashoffset: -22 } }
 </style>
 <script src="/page-turn.js"></script>
+<!-- The reply slip's delivery key. See public/form-config.js. -->
+<script src="/form-config.js"></script>
 </helmet>
 
 <div data-fitwrap="" style="position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(120% 100% at 50% 0%, #241a13, #100c09 70%);">
@@ -141,7 +143,11 @@
       </div>
       <div data-rule="" aria-hidden="true" style="position: absolute; left: 74px; right: 56px; top: 52px; height: 2px; background: rgba(28,20,16,0.6); transform-origin: right; z-index: 4;"></div>
 
-      <form data-slip="" onSubmit="{{ send }}" style="position: absolute; left: 74px; right: 56px; top: 84px; bottom: 128px; z-index: 4; border: 2px solid rgba(28,20,16,0.6); background: rgba(255,248,230,0.42); box-shadow: 7px 7px 0 rgba(40,26,18,0.18); padding: 22px 26px 24px; display: flex; flex-direction: column;">
+      <!-- bottom: 205px, not the original 128px. The closing-page link below sits at
+           bottom:118px and measures 65px tall in page units, so it reaches 183px — at 128px
+           the slip's lower edge cut straight through it and the two read as one merged
+           block. 205 leaves ~22px of clear paper between them. -->
+      <form data-slip="" onSubmit="{{ send }}" style="position: absolute; left: 74px; right: 56px; top: 84px; bottom: 205px; z-index: 4; border: 2px solid rgba(28,20,16,0.6); background: rgba(255,248,230,0.42); box-shadow: 7px 7px 0 rgba(40,26,18,0.18); padding: 22px 26px 24px; display: flex; flex-direction: column;">
         <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; border-bottom: 2px solid rgba(28,20,16,0.6); padding-bottom: 11px;">
           <p style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 27px; letter-spacing: 0.02em; color: #14100e;">REPLY SLIP</p>
           <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 9.5px; letter-spacing: 0.22em; color: rgba(40,26,18,0.7);">NO. 01 / 2026</p>
@@ -182,7 +188,10 @@
 
       <span data-postmark="" aria-hidden="true" style="position: absolute; right: 92px; top: 250px; z-index: 9; opacity: 0; transform: rotate(-9deg) scale(1.6); border: 2.5px solid rgba(109,18,32,0.65); color: rgba(109,18,32,0.8); font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 15px; letter-spacing: 0.24em; padding: 10px 14px; background: rgba(255,248,230,0.35);">POSTED</span>
 
-      <a data-next href="end.html" style="position: absolute; left: 74px; right: 56px; bottom: 118px; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 9px 18px; border: 1px solid rgba(28,20,16,0.6); background: rgba(255,248,230,0.4); z-index: 4;">
+      <!-- Its own plate, not a hairline over paper: a 2px rule, opaque stock and an offset
+           shadow, so it reads as a control standing clear of the slip above it rather than
+           as the slip's last row. -->
+      <a data-next href="end.html" style="position: absolute; left: 74px; right: 56px; bottom: 118px; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 11px 18px; border: 2px solid rgba(28,20,16,0.7); background: rgba(255,248,230,0.82); box-shadow: 5px 5px 0 rgba(40,26,18,0.18); z-index: 5;">
         <span style="display: flex; align-items: baseline; gap: 14px;">
           <span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10.5px; letter-spacing: 0.2em; color: #4d0f18; background: rgba(109,18,32,0.12); box-shadow: inset 2px 0 0 #6d1220; padding: 3px 7px 3px 8px; display: inline-block; white-space: nowrap;">CLOSING PAGE</span>
           <span style="font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: 0.02em; color: #4d0f18; white-space: nowrap;">THANKS FOR READING</span>
@@ -310,29 +319,71 @@ class Component extends DCLogic {
 
   renderVals() {
     return {
-      // the slip hands the letter to the reader's own mail client
-      send: (e) => {
+      /* The slip is posted, not handed over. It used to set window.location to a mailto:,
+         which only works if the reader has a mail client configured — on a machine that
+         does not, the letter simply vanished and the page said POSTED anyway.
+
+         Now it posts to the forwarding service in /form-config.js and reports what actually
+         happened. If no key is configured, or the request fails, it falls back to the
+         mailto so the letter is never lost. */
+      send: async (e) => {
         e.preventDefault();
         const root = this.el || document;
         const val = (id) => (root.querySelector(id) || {}).value || '';
         const name = val('#lb-name'), from = val('#lb-email');
         const subject = val('#lb-subject') || 'Letter from the issue';
-        const body = val('#lb-message') + '\n\n— ' + name + '\n' + from;
+        const message = val('#lb-message');
+        const body = message + '\n\n— ' + name + '\n' + from;
         const status = root.querySelector('[data-status]');
+        const button = root.querySelector('[data-post]');
         const mark = root.querySelector('[data-postmark]');
+        const say = (t) => { if (status) status.textContent = t; };
 
-        if (mark && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const stamp = () => {
+          if (!mark || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
           mark.animate([
             { opacity: 0, transform: 'rotate(-9deg) scale(1.6)' },
             { opacity: 1, transform: 'rotate(-9deg) scale(0.94)', offset: 0.45 },
             { opacity: 1, transform: 'rotate(-9deg) scale(1)', offset: 0.6 },
             { opacity: 0.9, transform: 'rotate(-9deg) scale(1)' }
           ], { duration: 620, easing: 'cubic-bezier(0.3,1.4,0.5,1)', fill: 'forwards' });
-        }
-        if (status) status.textContent = 'POSTED — YOUR MAIL CLIENT SHOULD BE OPEN';
+        };
 
-        window.location.href = 'mailto:dharanyathiyagarajan@gmail.com?subject=' +
-          encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        const handOver = (why) => {
+          say(why);
+          window.location.href = 'mailto:dharanyathiyagarajan@gmail.com?subject=' +
+            encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        };
+
+        const key = window.ISSUE_FORM_KEY;
+        if (!key) return handOver('OPENING YOUR MAIL CLIENT — NO DELIVERY KEY SET');
+
+        if (button) button.disabled = true;
+        say('POSTING…');
+        try {
+          const res = await fetch(window.ISSUE_FORM_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              access_key: key,
+              name: name,
+              email: from,
+              subject: subject,
+              message: message,
+              from_name: 'The Engineering Edition'
+            })
+          });
+          const out = await res.json().catch(() => ({}));
+          if (!res.ok || !out.success) throw new Error(out.message || 'rejected');
+          stamp();
+          say('POSTED — THE LETTER IS ON ITS WAY');
+          const form = root.querySelector('[data-slip]');
+          if (form && form.reset) form.reset();
+        } catch (err) {
+          handOver('COULD NOT POST — OPENING YOUR MAIL CLIENT INSTEAD');
+        } finally {
+          if (button) button.disabled = false;
+        }
       }
     };
   }

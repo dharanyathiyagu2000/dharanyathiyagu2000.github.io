@@ -57,6 +57,10 @@ interface PageTurnApi {
 
 declare global {
   interface Window {
+    /** Set by public/form-config.js, loaded by both editions. Empty until a key is pasted
+     *  in, which is what makes the reply slip fall back to a mailto:. */
+    ISSUE_FORM_KEY?: string;
+    ISSUE_FORM_ENDPOINT?: string;
     SheetFit?: SheetFitApi;
     PointerHub?: PointerHubApi;
     PageTurn?: PageTurnApi;

@@ -1,5 +1,5 @@
 import { Outlet, createRootRoute } from "@tanstack/react-router";
-import { ChapterHost } from "@/components/ChapterHost";
+import { Edition } from "@/edition/Edition";
 
 /* The chapter frame is mounted HERE, not inside a route, so that a route change
    re-renders it instead of replacing it. See the note in ChapterHost: when each route
@@ -10,7 +10,7 @@ import { ChapterHost } from "@/components/ChapterHost";
 export const Route = createRootRoute({
   component: () => (
     <>
-      <ChapterHost />
+      <Edition />
       <Outlet />
     </>
   ),

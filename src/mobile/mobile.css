@@ -1,0 +1,457 @@
+/* The plain reading edition.
+ *
+ * Small on purpose. System fonts, no web-font download, no animation, no texture — the
+ * designed edition carries all of that and this one carries the words. What it does keep is
+ * the palette (paper, ink, crimson), because those are three literals and the alternative
+ * looks like a broken page rather than a deliberate one.
+ *
+ * Every size here is a real device pixel. Nothing on this edition is inside a scaled sheet,
+ * which is the entire reason it exists: the spread's 17.5px body renders at 3.8px on a
+ * 390px-wide phone. */
+
+.m-root {
+  --paper: #f0e7d4;
+  --ink: #14100e;
+  --ink-soft: rgba(20, 16, 14, 0.66);
+  --crimson: #6d1220;
+  --rule: rgba(28, 20, 16, 0.22);
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  min-height: 100%;
+  /* Respect the notch and the home indicator; the extra bottom room also keeps the
+     chapter nav clear of iOS's gesture bar. */
+  padding: 0 max(20px, env(safe-area-inset-left)) calc(48px + env(safe-area-inset-bottom));
+  -webkit-text-size-adjust: 100%;
+}
+
+.m-chapter {
+  /* ~66 characters is the readable measure; on a phone the padding wins and this only
+     matters on a portrait tablet. */
+  max-width: 38rem;
+  margin: 0 auto;
+}
+
+/* ---- the notice ------------------------------------------------------------------ */
+
+.m-notice {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin: 20px auto 0;
+  max-width: 38rem;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--crimson);
+  background: rgba(255, 248, 230, 0.6);
+}
+
+.m-notice p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.m-notice button {
+  flex: none;
+  /* 44px minimum touch target, per the mobile probe's assertion. */
+  min-height: 44px;
+  min-width: 66px;
+  padding: 0 14px;
+  border: 1px solid var(--crimson);
+  background: transparent;
+  color: var(--crimson);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ---- masthead -------------------------------------------------------------------- */
+
+.m-masthead {
+  padding: 40px 0 24px;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 32px;
+}
+
+.m-kicker {
+  margin: 0 0 10px;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+
+.m-masthead h1 {
+  margin: 0;
+  /* Fluid rather than a fixed 148px scaled down: the design squeezes its masthead with
+     scaleX(0.78) to fit a fixed column, and none of that applies once the text can wrap. */
+  font-size: clamp(2.15rem, 11vw, 3.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: var(--crimson);
+}
+
+.m-standfirst {
+  margin: 16px 0 0;
+  font-size: 18.5px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* ---- sections -------------------------------------------------------------------- */
+
+.m-section {
+  margin: 0 0 34px;
+}
+
+.m-section h2 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.m-section p {
+  margin: 0 0 14px;
+}
+
+.m-note {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+.m-list,
+.m-steps,
+.m-metrics,
+.m-tags,
+.m-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.m-list li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 10px;
+}
+
+.m-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  background: var(--crimson);
+}
+
+.m-steps li {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.m-step-no {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--crimson);
+}
+
+.m-pairs {
+  margin: 0;
+}
+
+.m-pairs div {
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.m-pairs dt {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  margin-bottom: 4px;
+}
+
+.m-pairs dd {
+  margin: 0;
+}
+
+.m-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 16px;
+}
+
+.m-metrics strong {
+  display: block;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: var(--crimson);
+}
+
+.m-metrics span {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.m-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.m-tags li {
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  background: rgba(255, 248, 230, 0.55);
+  /* Body size, not label size: on this chapter the tags ARE the content — they are the
+     skills — so they are read, not scanned. */
+  font-size: 16px;
+}
+
+/* ---- the portrait ---------------------------------------------------------------- */
+
+/* The design draws her in a 740x934 figure inside a 740x580 window, so she is cropped at
+   the waist and faded out at the bottom — she emerges from the paper rather than sitting
+   in a box. Both boxes are kept as ratios so the whole thing scales to any phone width. */
+.m-portrait {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 740 / 580;
+  margin: 4px 0 26px;
+  overflow: hidden;
+  /* index.html:155 — the fade that dissolves her lower edge into the page. */
+  -webkit-mask-image: linear-gradient(180deg, #000 0 88%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(180deg, #000 0 88%, rgba(0, 0, 0, 0) 100%);
+  /* She is tappable, and on iOS that otherwise paints a grey box over her. */
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+.m-portrait-stack {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  aspect-ratio: 740 / 934;
+}
+
+.m-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* `fill`, matching the design: every layer is the same canvas and must register exactly
+     on the others, so none of them may letterbox independently. */
+  object-fit: fill;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* The lids are driven imperatively by the blink chain, which writes opacity directly. The
+   transition is what turns four discrete steps into an eyelid. */
+.m-lid {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.045s linear;
+}
+
+/* Only the hand turns, and it turns at the wrist — index.html:163. */
+.m-hand {
+  transform-origin: 26.2% 35.3%;
+}
+
+.m-waving {
+  animation: m-wave 0.62s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+@keyframes m-wave {
+  0% {
+    transform: rotate(-8deg);
+  }
+  100% {
+    transform: rotate(7deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-waving {
+    animation: none;
+  }
+}
+
+.m-figure {
+  margin: 0 0 34px;
+}
+
+.m-figure img {
+  display: block;
+  width: 100%;
+  /* The probe asserts no image exceeds the viewport; this is what guarantees it. */
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+}
+
+.m-figure figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.m-quote {
+  margin: 0 0 34px;
+  padding-left: 16px;
+  border-left: 3px solid var(--crimson);
+  font-size: 19px;
+  line-height: 1.45;
+  color: var(--crimson);
+}
+
+.m-quote p {
+  margin: 0;
+}
+
+.m-links li {
+  border-top: 1px solid var(--rule);
+}
+
+.m-links a {
+  display: block;
+  /* Deliberately generous: these are the contact details, the most likely reason a
+     recruiter opened this on a phone. */
+  padding: 14px 0;
+  min-height: 44px;
+  color: var(--crimson);
+  text-decoration: none;
+}
+
+.m-links .m-note {
+  display: block;
+  padding-bottom: 12px;
+}
+
+/* ---- the reply slip -------------------------------------------------------------- */
+
+.m-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.m-form label {
+  margin-top: 12px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+
+.m-form input,
+.m-form textarea {
+  /* 16px is a hard floor, not a preference: below it iOS Safari zooms the page on focus
+     and leaves the reader stranded inside a magnified fragment of the form. */
+  font: inherit;
+  font-size: 16px;
+  padding: 12px;
+  min-height: 48px;
+  border: 1px solid var(--rule);
+  background: rgba(255, 248, 230, 0.6);
+  color: var(--ink);
+  border-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.m-form textarea {
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.m-form input:focus,
+.m-form textarea:focus {
+  outline: 2px solid var(--crimson);
+  outline-offset: -2px;
+}
+
+.m-form button {
+  margin-top: 20px;
+  min-height: 52px;
+  padding: 14px 18px;
+  border: 2px solid var(--ink);
+  background: var(--crimson);
+  color: #f5ead1;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.m-form button[disabled] {
+  opacity: 0.6;
+}
+
+.m-form button:active {
+  background: var(--ink);
+}
+
+.m-sent {
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--crimson);
+  background: rgba(255, 248, 230, 0.6);
+}
+
+/* ---- chapter navigation ---------------------------------------------------------- */
+
+.m-nav {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 20px;
+  border-top: 2px solid var(--ink);
+}
+
+.m-nav-link {
+  flex: 1 1 0;
+  min-height: 60px;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  background: rgba(255, 248, 230, 0.55);
+  color: var(--crimson);
+  text-decoration: none;
+}
+
+.m-nav-next {
+  text-align: right;
+}
+
+.m-nav-title {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Touch has no hover; a tap needs feedback of its own. */
+.m-nav-link:active,
+.m-links a:active,
+.m-notice button:active {
+  background: rgba(109, 18, 32, 0.1);
+}

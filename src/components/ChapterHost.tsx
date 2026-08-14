@@ -1,5 +1,5 @@
-import { useEffect, useRef } from "react";
-import { useRouterState } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import { useRouter, useRouterState } from "@tanstack/react-router";
 
 /**
  * The one frame the issue is read through.
@@ -100,7 +100,63 @@ const chapterOf = (pathname: string) => {
   return name === "" ? "index" : name;
 };
 
+/** Reading order, so a turn knows which way to swing. */
+const ORDER = ["index", "about", "experience", "work", "skills", "contact", "end"];
+
+/** If the turn never reports back, stop waiting and swap anyway — a reader stuck on the
+ *  wrong chapter is far worse than one who missed an animation. */
+const TURN_GIVE_UP_MS = 4000;
+
+/** Just the three entry points the shell drives. Declared structurally rather than reusing
+ *  the full PageTurn surface, so this states exactly what it depends on. */
+type TurnEngine = {
+  navigate(doc: Document, href: string, backwards?: boolean): void;
+  openCover(doc: Document, sheet: HTMLElement, href: string, backwards?: boolean): void;
+  closeCover(doc: Document, href: string): void;
+};
+
+/* Run the turn INSIDE the chapter currently on screen.
+ *
+ * The frame already loads page-turn.js and is same-origin, so the shell can call its engine
+ * directly — no need for this document to become the issue root first. The frame then does
+ * exactly what it does for a click: renders the destination offscreen, turns the leaf onto
+ * it, and postMessages when it lands.
+ *
+ * Returns false when it cannot run, so the caller falls back to swapping immediately. */
+const playTurn = (frame: HTMLIFrameElement | null, from: string | null, to: string) => {
+  if (!frame || !from) return false;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+
+  let win: (Window & { PageTurn?: TurnEngine }) | null = null;
+  let doc: Document | null = null;
+  try {
+    win = frame.contentWindow as (Window & { PageTurn?: TurnEngine }) | null;
+    doc = frame.contentDocument;
+  } catch {
+    return false;
+  }
+  if (!win?.PageTurn || !doc) return false;
+
+  const href = `${to}.html`;
+  try {
+    // The cover is a board, not a leaf: it lifts on its edge rather than turning on a spine.
+    if (to === "index") {
+      win.PageTurn.closeCover(doc, href);
+    } else if (from === "index") {
+      const sheet = doc.querySelector<HTMLElement>("[data-stage]");
+      if (!sheet) return false;
+      win.PageTurn.openCover(doc, sheet, href);
+    } else {
+      win.PageTurn.navigate(doc, href, ORDER.indexOf(to) < ORDER.indexOf(from));
+    }
+  } catch {
+    return false;
+  }
+  return true;
+};
+
 export function ChapterHost() {
+  const router = useRouter();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const want = chapterOf(pathname);
 
@@ -108,37 +164,89 @@ export function ChapterHost() {
   const liveRef = useRef<HTMLIFrameElement | null>(null);
   const shownRef = useRef<string | null>(null);
 
-  /* The address bar follows the chapter on screen. promote() pushes onto its OWN history
-     (page-turn.js:328) — which, since each chapter frame is its own issue root, is the
-     frame's history, not this one — so it tells us outright rather than leaving us to
-     poll. The iframe load event is the fallback for a turn that fell back to a plain
-     navigation. */
-  useEffect(() => {
-    const write = (file: string) => {
-      if (!file || !file.endsWith(".html")) return;
-      const name = file.replace(/\.html$/, "");
-      const path = !name || name === "index" ? "/" : "/" + name;
-      if (path !== window.location.pathname) {
-        window.history.replaceState({}, "", path);
-      }
-    };
+  /* Telling apart the two ways the route can change.
+   *
+   *   ours   — a link inside a chapter was clicked, the frame ran its own turn, and the
+   *            postMessage below routed us. The turn has already happened.
+   *   theirs — Back, Forward, or a Link elsewhere. Nothing has animated, and cutting
+   *            straight to the destination is what made history navigation feel broken
+   *            even once it worked.
+   *
+   * `expected` records where we sent ourselves; anything else is theirs and earns a turn. */
+  const expectedRef = useRef<string | null>(null);
+  const turningToRef = useRef<string | null>(null);
+  const [landed, setLanded] = useState(0);
 
+  /* The address bar follows the chapter on screen: promote() postMessages this document as
+     the turn lands, and we route from there.
+
+     This used to call history.replaceState, which is why the Back button did nothing —
+     replaceState overwrites the current entry instead of adding one, so after reading five
+     chapters the session history still held exactly one. Going back left the issue
+     entirely, or consumed a stray entry the frame had pushed onto its own history.
+
+     router.navigate pushes a real entry, so Back returns to the previous chapter. It is
+     safe to route here now only because this component lives in __root.tsx rather than
+     inside a route: a route change re-renders it instead of unmounting it, which is the
+     whole reason it was hoisted. Under the old arrangement this call would have destroyed
+     the frame the turn had just promoted. */
+  useEffect(() => {
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== window.location.origin) return;
       const data = e.data as { source?: string; chapter?: string } | null;
       if (!data || data.source !== "page-turn" || !data.chapter) return;
-      write(data.chapter.split("/").pop() ?? "");
+
+      const file = data.chapter.split("/").pop() ?? "";
+      if (!file.endsWith(".html")) return;
+      const name = file.replace(/\.html$/, "") || "index";
+
+      /* A turn WE started for a history navigation. The address bar is already correct —
+         routing again here would push a duplicate entry and make Back need two presses.
+         Just release the frame swap that was held back for the animation. */
+      if (turningToRef.current === name) {
+        /* Deliberately NOT cleared here. The effect re-run triggered below reads it to know
+           the turn has already happened; clearing it made that pass look like a fresh
+           history navigation and start a SECOND turn, which left the reader one frame
+           deeper each time instead of flattening. The swap path clears it. */
+        setLanded((n) => n + 1);
+        return;
+      }
+
+      const path = name === "index" ? "/" : "/" + name;
+      if (path !== window.location.pathname) {
+        expectedRef.current = name;
+        router.navigate({ to: path });
+      }
     };
 
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     const host = hostRef.current;
     if (!host || shownRef.current === want) return;
 
     const first = !liveRef.current;
+
+    /* A route change nobody animated — Back, Forward, or a Link. Turn the page first, and
+       hold the frame swap until it lands, so history navigation looks like reading rather
+       than like a redirect. `landed` re-runs this effect once the turn reports in; the
+       guard on turningToRef stops it starting a second turn on that pass. */
+    if (!first && expectedRef.current !== want && turningToRef.current !== want) {
+      if (playTurn(liveRef.current, shownRef.current, want)) {
+        turningToRef.current = want;
+        // If the turn goes quiet, swap anyway rather than stranding the reader.
+        // Same reasoning as above: leave the marker set, or the retry re-turns.
+        const bail = window.setTimeout(() => {
+          if (turningToRef.current === want) setLanded((n) => n + 1);
+        }, TURN_GIVE_UP_MS);
+        return () => window.clearTimeout(bail);
+      }
+    }
+
+    expectedRef.current = null;
+    turningToRef.current = null;
     shownRef.current = want;
 
     const frame = document.createElement("iframe");
@@ -227,7 +335,9 @@ export function ChapterHost() {
         shownRef.current = liveRef.current?.getAttribute("data-chapter") ?? null;
       }
     };
-  }, [want]);
+    // `landed` is the second trigger: a history-driven turn finished and the swap it was
+    // holding back can now run.
+  }, [want, landed]);
 
   // The id is for instrumentation: frames live here as SIBLINGS, so a nesting-depth check
   // cannot see them accumulating. tools/dimprobe.mjs counts this container's children.
